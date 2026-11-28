@@ -15,17 +15,6 @@
     --shadow:0 1px 2px rgba(32,36,43,.05), 0 4px 14px rgba(32,36,43,.06);
     --shadow-lift:0 2px 4px rgba(32,36,43,.07), 0 10px 28px rgba(32,36,43,.10);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#14161b; --card:#1d2027; --card2:#23262f; --border:#31353f; --border2:#3d424e;
-      --ink:#e9ebee; --muted:#9aa0aa; --soft:#7e848f;
-      --accent:#3fbf85; --accent-soft:#1d332a;
-      --twk:#3fbf85; --verbal:#5b8fd9; --numerik:#d9a04b; --figural:#a07ee0;
-      --good:#3fbf85; --bad:#e06c6c; --flag:#d9a04b;
-      --shadow:0 1px 2px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.22);
-      --shadow-lift:0 2px 4px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
-    }
-  }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
@@ -189,6 +178,29 @@
     animation:fall 2.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 
+  /* ---------- dashboard ---------- */
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+  .stat .v{font-size:26px;font-weight:700;font-family:"Bahnschrift","Segoe UI Semibold","Segoe UI"}
+  .stat .v small{font-size:13px;color:var(--muted);font-weight:400}
+  .stat .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-top:2px}
+  .dashcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+  .dashcard h3{margin:0 0 12px;font-size:15px}
+  .dbar{display:grid;grid-template-columns:minmax(120px,170px) 1fr minmax(86px,auto);gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}
+  .dbar .bar{height:9px;border-radius:5px;background:var(--border);overflow:hidden}
+  .dbar .bar span{display:block;height:100%;border-radius:5px}
+  .dbar .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+  .trend{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:6px}
+  .trend .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+  .trend .colbar{border-radius:6px 6px 3px 3px;min-height:3px}
+  .trend .collab{font-size:10px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .days7{display:flex;gap:8px;align-items:flex-end;height:80px}
+  .days7 .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .days7 .d i{display:block;width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:var(--accent);opacity:.85;min-height:2px}
+  .days7 .d em{font-style:normal;font-size:10.5px;color:var(--soft)}
+  .focusline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .empty{color:var(--muted);font-size:14px;padding:6px 0}
+
   .hidden{display:none!important}
   @media (max-width:640px){
     main{padding:18px 12px 60px}
@@ -207,6 +219,7 @@
     <div class="topbar">
       <div class="wordmark"><span class="logo">CP</span><span>Latihan CPNS<small>Trainer SKD &middot; latihan swasta, bukan soal resmi BKN</small></span></div>
       <div class="chips">
+        <button class="chip" id="btnDash" style="cursor:pointer">📊 <b>Dashboard performa</b></button>
         <span class="chip streak" id="streakChip"></span>
         <span class="chip" id="bankChip"></span>
       </div>
@@ -217,7 +230,6 @@
         <h2 id="hello">Selamat datang.</h2>
         <p>Pilih kategori untuk latihan bebas dengan pembahasan langsung, atau ambil simulasi berwaktu. Soal yang paling jarang Anda kerjakan selalu dinaikkan ke depan.</p>
       </div>
-      <div class="quick" id="quickCard"></div>
     </div>
 
     <div class="catlist" id="menuCards"></div>
@@ -237,7 +249,39 @@
       Bank soal gagal dimuat. Jika membuka file langsung: jalankan <b>start.bat</b> di folder <b>cpns_trainer</b>, lalu buka <b>http://localhost:8010</b>.
     </div>
 
-    <p class="footnote">Progres dan streak tersimpan di browser ini. Pintasan di sesi latihan: <b>1&ndash;4</b> memilih jawaban, <b>&larr;/&rarr;</b> pindah soal, <b>F</b> tandai ragu-ragu.</p>
+    <div class="footnote" style="margin-top:16px">Progres dan streak tersimpan di browser ini. Pintasan di sesi latihan: <b>1&ndash;4</b> memilih jawaban, <b>&larr;/&rarr;</b> pindah soal, <b>F</b> tandai ragu-ragu.</p>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="dash" class="hidden">
+    <div class="topbar">
+      <div class="wordmark"><span class="logo" style="background:var(--numerik)">📊</span><span>Dashboard performa<small>Pantau perkembangan latihan Anda</small></span></div>
+      <div class="chips">
+        <button class="primary" id="btnDashHome">&larr; Kembali ke menu</button>
+      </div>
+    </div>
+
+    <div class="statgrid" id="statGrid"></div>
+
+    <div class="dashcard">
+      <h3>Akurasi per kategori</h3>
+      <div id="dashBars"></div>
+    </div>
+
+    <div class="dashcard">
+      <h3>Tren skor latihan terakhir</h3>
+      <div class="trend" id="dashTrend"></div>
+    </div>
+
+    <div class="dashcard">
+      <h3>Aktivitas 7 hari terakhir</h3>
+      <div class="days7" id="dashDays"></div>
+    </div>
+
+    <div class="dashcard">
+      <h3>Fokus belajar berikutnya</h3>
+      <div class="focusline" id="dashFocus"></div>
+    </div>
   </section>
 
   <section id="quiz" class="hidden">
@@ -372,10 +416,19 @@ const store = {
   data: JSON.parse(localStorage.getItem("cpns_progress_v1")||"{}"),
   seen: JSON.parse(localStorage.getItem("cpns_seen_v1")||"{}"),
   streak: JSON.parse(localStorage.getItem("cpns_streak_v1")||'{"last":null,"count":0}'),
+  log: JSON.parse(localStorage.getItem("cpns_log_v1")||"[]"),
+  day: JSON.parse(localStorage.getItem("cpns_day_v1")||"{}"),
   save(){ localStorage.setItem("cpns_progress_v1", JSON.stringify(this.data)); },
   saveSeen(){ localStorage.setItem("cpns_seen_v1", JSON.stringify(this.seen)); },
   record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
   markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); },
+  todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
+  bumpDay(){ const k=this.todayKey(); this.day[k]=(this.day[k]||0)+1; localStorage.setItem("cpns_day_v1", JSON.stringify(this.day)); },
+  logSession(catKey, mode, pct, ok, n, per){
+    this.log.push({t:Date.now(), mode, cat:catKey, pct, ok, n, per});
+    if(this.log.length>60) this.log=this.log.slice(-60);
+    localStorage.setItem("cpns_log_v1", JSON.stringify(this.log));
+  },
   touchStreak(){
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -436,24 +489,6 @@ function renderMenu(){
   $("bankChip").innerHTML = `<b>${BANK.length}</b> soal`;
   const st = store.streak.count||0;
   $("streakChip").innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="var(--flag)"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.8-2.6-.8-2.6S17 10 17 13.5A5.5 5.5 0 0 1 6 13.5C6 7.5 12 6.5 12 2z"/></svg> <b>${st} hari</b>&nbsp;beruntun`;
-  const last = JSON.parse(localStorage.getItem("cpns_last_v1")||"null");
-  const quick = $("quickCard");
-  if(last){
-    quick.innerHTML = `<div class="label">Lanjutkan</div>
-      <div class="mode">${last.label}</div>
-      <div class="meta">${last.meta}</div>
-      <button class="primary" id="btnQuick">Lanjutkan</button>`;
-    $("btnQuick").onclick = ()=>startQuiz(last.cat, last.sim);
-  } else {
-    quick.innerHTML = `<div class="label">Mulai cepat</div>
-      <div class="mode">Latihan singkat</div>
-      <div class="meta">10 soal acak lintas kategori, pembahasan langsung.</div>
-      <button class="primary" id="btnQuick">Mulai 10 soal</button>`;
-    $("btnQuick").onclick = ()=>{
-      const qs = pickLeastSeen(BANK, 10).map(instance);
-      openSession({mode:"drill", catLabel:"Latihan singkat", catKey:"all", questions:qs, timeLeft:null});
-    };
-  }
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
@@ -526,7 +561,7 @@ function tick(){
   if(session.timeLeft<=0){ clearInterval(session.timerId); finish(); }
 }
 function show(id){
-  ["menu","quiz","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
+  ["menu","quiz","result","dash"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
 }
 function renderTrack(){
   const t = $("track"); t.innerHTML="";
@@ -590,6 +625,7 @@ function answer(i){
     store.record(q.cat, i===q.a);
     store.markSeen(q.id);
     store.touchStreak();
+    store.bumpDay();
     const sp = $("streakPill");
     sp.textContent = `${store.streak.count} hari beruntun`;
     sp.classList.remove("hidden");
@@ -623,6 +659,84 @@ function renderGrid(){
     b.onclick = ()=>{ session.idx=i; renderQ(); };
     g.appendChild(b);
   });
+}
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+  if(!BANK) return;
+  const tot = catStats(["TWK","verbal","numerik","figural"]);
+  const covPct = BANK.length ? Math.round(Object.keys(store.seen).filter(id=>BANK.some(q=>q.id===id)).length/BANK.length*100) : 0;
+  const sims = store.log.filter(l=>l.mode==="sim");
+  const lastSim = sims.length ? sims[sims.length-1] : null;
+  const stats = [
+    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi keseluruhan"},
+    {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
+    {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
+    {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
+    {v: sims.length, k:"Simulasi selesai"},
+    {v: lastSim ? lastSim.pct+"<small>%</small>" : "–", k:"Skor simulasi akhir"},
+  ];
+  $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
+
+  const bars = ["TWK","verbal","numerik","figural"].map(cat=>{
+    const st = catStats([cat]);
+    const p = st.pct===null ? 0 : st.pct;
+    const label = st.pct===null ? "belum" : `${st.ok}/${st.n} · ${st.pct}%`;
+    return `<div class="dbar">
+      <span><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT_COLOR[cat]};margin-right:8px"></span>${CAT_FULL[cat]}</span>
+      <span class="bar"><span style="width:${p}%;background:${CAT_COLOR[cat]}"></span></span>
+      <span class="n">${label}</span>
+    </div>`;
+  }).join("");
+  $("dashBars").innerHTML = bars || `<div class="empty">Belum ada data.</div>`;
+
+  const recent = store.log.slice(-12);
+  if(recent.length){
+    const maxPct = 100;
+    $("dashTrend").innerHTML = recent.map(l=>{
+      const h = Math.round(l.pct/100*88);
+      const good = l.pct>=61;
+      const name = l.mode==="sim" ? "SIM" : (CAT_LABEL[l.cat]||l.cat||"?").slice(0,4).toUpperCase();
+      return `<div class="col" title="${l.ok}/${l.n} benar · ${new Date(l.t).toLocaleString("id-ID")}">
+        <div class="colbar" style="height:${Math.max(h,4)}px;background:${good?"var(--good)":"var(--bad)"}"></div>
+        <div class="collab">${l.pct}%</div>
+        <div class="collab">${name}</div>
+      </div>`;
+    }).join("");
+  } else {
+    $("dashTrend").innerHTML = `<div class="empty">Selesaikan satu sesi latihan, lalu trennya muncul di sini.</div>`;
+  }
+
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const n = store.day[k]||0;
+    const label = i===0 ? "Hari ini" : d.toLocaleDateString("id-ID",{weekday:"short"});
+    days.push({n, label});
+  }
+  const maxDay = Math.max(10, ...days.map(d=>d.n));
+  $("dashDays").innerHTML = days.map(d=>
+    `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${d.label}</em></div>`
+  ).join("");
+
+  const ranked = ["TWK","verbal","numerik","figural"]
+    .map(cat=>({cat, st:catStats([cat]), pool:BANK.filter(q=>q.cat===cat).length}))
+    .filter(x=>x.st.n>=5)
+    .sort((a,b)=>(a.st.pct??100)-(b.st.pct??100));
+  const f = $("dashFocus");
+  if(!ranked.length){
+    f.innerHTML = `<div class="empty">Kerjakan setidaknya lima soal per kategori, lalu saya tunjukkan kategori mana yang paling perlu dilatih.</div>`;
+  } else {
+    const w = ranked[0];
+    const diff = ranked.length>1 ? ranked[ranked.length-1].st.pct - w.st.pct : null;
+    f.innerHTML = `<div>
+      <div style="font-size:15px"><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT_COLOR[w.cat]};margin-right:8px"></span><b>${CAT_FULL[w.cat]}</b> — akurasi ${w.st.pct}% (${w.st.ok}/${w.st.n}).</div>
+      <div style="color:var(--muted);font-size:13.5px;margin-top:4px">${diff!==null && diff>0 ? `Selisih ${diff} poin dari kategori terkuat Anda.` : "Terus ulangi kategori ini sampai akurasinya naik."} Klik tombol di samping untuk langsung berlatih.</div>
+    </div>
+    <button class="primary" data-cat="${w.cat}">Latihan ${CAT_LABEL[w.cat]} sekarang</button>`;
+    f.querySelector("button[data-cat]").onclick = ()=>startQuiz(w.cat, false);
+  }
 }
 
 /* ---------- result ---------- */
@@ -678,6 +792,7 @@ function finish(){
       <td><span class="mini"><span class="bar"><span style="width:${p}%;background:${CAT_COLOR[c]}"></span></span>${p}%</span></td></tr>`;
   });
   $("resTable").innerHTML = rows;
+  store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
   if(passed) confetti();
 }
@@ -686,6 +801,8 @@ function finish(){
 $("btnSim").onclick = ()=>startQuiz(null,true);
 $("btnHome").onclick = goHome;
 $("btnHome2").onclick = goHome;
+$("btnDash").onclick = ()=>{ renderDash(); show("dash"); };
+$("btnDashHome").onclick = goHome;
 function goHome(){
   if(session && session.timerId) clearInterval(session.timerId);
   session = null; renderMenu(); show("menu");
