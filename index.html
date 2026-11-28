@@ -201,6 +201,28 @@
   .focusline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .empty{color:var(--muted);font-size:14px;padding:6px 0}
 
+  /* ---------- tips ---------- */
+  .tipsrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:14px;
+    background:linear-gradient(0deg, color-mix(in srgb, var(--verbal) 6%, var(--card)), var(--card));
+    border:1px solid color-mix(in srgb, var(--verbal) 35%, var(--border));border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .tipsrow .badge{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb, var(--verbal) 16%, transparent);
+    display:flex;align-items:center;justify-content:center}
+  .tipsrow h3{margin:0 0 2px;font-size:16.5px}
+  .tipsrow .sub{font-size:13px;color:var(--muted)}
+  .tiptabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tiptab{border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600}
+  .tiptab.active{color:#fff;border-color:transparent}
+  .tipintro{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:14px 18px;font-size:14.5px;color:var(--muted);margin-bottom:16px;border-left:4px solid var(--accent)}
+  .tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .tipcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .tipcard h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .tipcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .tipcard li{position:relative;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink)}
+  .tipcard li::before{content:"";position:absolute;left:4px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--border2)}
+  .tipcard li b{color:var(--ink)}
+
   .hidden{display:none!important}
   @media (max-width:640px){
     main{padding:18px 12px 60px}
@@ -220,6 +242,7 @@
       <div class="wordmark"><span class="logo">CP</span><span>Latihan CPNS<small>Trainer SKD &middot; latihan swasta, bukan soal resmi BKN</small></span></div>
       <div class="chips">
         <button class="chip" id="btnDash" style="cursor:pointer">📊 <b>Dashboard performa</b></button>
+        <button class="chip" id="btnTips" style="cursor:pointer">💡 <b>Tips &amp; trik</b></button>
         <span class="chip streak" id="streakChip"></span>
         <span class="chip" id="bankChip"></span>
       </div>
@@ -250,6 +273,24 @@
     </div>
 
     <div class="footnote" style="margin-top:16px">Progres dan streak tersimpan di browser ini. Pintasan di sesi latihan: <b>1&ndash;4</b> memilih jawaban, <b>&larr;/&rarr;</b> pindah soal, <b>F</b> tandai ragu-ragu.</p>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section id="tips" class="hidden">
+    <div class="topbar">
+      <div class="wordmark"><span class="logo" style="background:var(--verbal)">💡</span><span>Tips &amp; Trik<small>Strategi menjawab per jenis tes</small></span></div>
+      <div class="chips">
+        <button class="primary" id="btnTipsHome">&larr; Kembali ke menu</button>
+      </div>
+    </div>
+
+    <div class="tiptabs" id="tipTabs">
+      <button class="tiptab" data-t="twk">TWK</button>
+      <button class="tiptab" data-t="tiu">TIU</button>
+      <button class="tiptab" data-t="tkp">TKP</button>
+    </div>
+    <div class="tipintro" id="tipIntro"></div>
+    <div class="tipgrid" id="tipGrid"></div>
   </section>
 
   <!-- ================= DASHBOARD ================= -->
@@ -561,7 +602,7 @@ function tick(){
   if(session.timeLeft<=0){ clearInterval(session.timerId); finish(); }
 }
 function show(id){
-  ["menu","quiz","result","dash"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
+  ["menu","quiz","result","dash","tips"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
 }
 function renderTrack(){
   const t = $("track"); t.innerHTML="";
@@ -739,6 +780,118 @@ function renderDash(){
   }
 }
 
+/* ---------- tips ---------- */
+const TIPS = {
+  twk: {
+    color: "var(--twk)",
+    label: "TWK — Wawasan Kebangsaan",
+    intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah perjuangan bangsa, dan kebahasaan. Cakupannya luas, jadi strateginya bukan menghafal semuanya, tapi menguasai bagian yang paling sering keluar.",
+    cards: [
+      {t:"Kuasai papan skor", items:[
+        "<b>Pancasila</b>: makna tiap sila + contoh perilaku sehari-hari (favorit soal).",
+        "<b>UUD 1945</b>: pasal populer — 27, 28A-E, 29, 31, 33, 34 — plus AMDEM (pasal 35-54).",
+        "<b>Sejarah kunci</b>: BPUPKI → PPKI → Proklamasi → pemerintahan awal.",
+        "<b>Lembaga negara</b>: tugas & kewenangan MPR, DPR, Presiden, MA, MK, KY, BPK, DPD."
+      ]},
+      {t:"Bedakan sidang dan lembaga", items:[
+        "BPUPKI sidang I (29 Mei–1 Juni 1945): dasar negara; sidang II (10–17 Juli 1945): rancangan UUD.",
+        "PPKI (18 Agustus 1945): mengesahkan UUD dan melantik presiden-wakil presiden.",
+        "Tanggal sering dijadikan jebakan: 1 Juni (lahir Pancasila), 17 Agustus (proklamasi), 18 Agustus (UUD disahkan).",
+        "Ingat siapa ketuanya: BPUPKI = Radjiman, PPKI = Soekarno."
+      ]},
+      {t:"Kelola waktu", items:[
+        "Dalam SKD asli: 110 soal / 100 menit — jangan lebih dari sekitar 1 menit untuk satu soal TWK.",
+        "Kalau terlalu lama mengingat, tandai ragu-ragu dan lewati dulu — rata-rata butuh 30 detik kalau materinya dikuasai.",
+        "Latihan rutin lebih penting daripada baca panjang sekali sehari."
+      ]},
+      {t:"Waspadai jebakan pilihan", items:[
+        "Opsi dengan kata terlalu mutlak seperti <b>hanya</b>, <b>selalu</b>, <b>wajib semua</b> sering kali bukan jawaban terbaik.",
+        "Opsi campuran (setengah benar setengah salah) adalah jebakan klasik — cek setiap potongannya.",
+        "Pilih yang <b>paling tepat</b> untuk pertanyaan, bukan yang sekadar benar secara umum."
+      ]}
+    ]
+  },
+  tiu: {
+    color: "var(--verbal)",
+    label: "TIU — Tes Intelegensia Umum",
+    intro: "TIU menguji kemampuan verbal, numerik, dan figural. Kuncinya dua: mengenali pola soal dengan cepat, dan berani pindah soal saat satu nomor menguras waktu.",
+    cards: [
+      {t:"Verbal — relasi kata", items:[
+        "Analogi: temukan dulu relasinya (fungsi, sebab-akibat, bagian-keseluruhan, tempat), lalu terapkan <b>persis</b> relasi yang sama ke semua opsi.",
+        "Jangan tergoda opsi yang sinonim tapi relasinya beda jenis.",
+        "Silogisme: tulis ringkas dengan simbol (semua A = B; B ≠ C), jangan dikepala saja.",
+        "Sinonim-antonim: kalau ragu, buat satu kalimat contoh dengan kata itu."
+      ]},
+      {t:"Numerik — jalan pintas", items:[
+        "Deret angka: cek <b>selisih</b> dulu (+/−), lalu <b>rasio</b> (×/÷), terakhir dua pola berselang-seling.",
+        "Membandingkan pecahan: samakan penyebut atau ubah ke desimal, jangan hitung penuh.",
+        "Persamaan yang rumit: substitusikan opsi satu per satu — sering lebih cepat dari mencari x.",
+        "Perkalian/pembagian 10, 100, 0,1: cukup geser komanya."
+      ]},
+      {t:"Figural — pola visual", items:[
+        "Periksa satu dimensi tiap langkah: jumlah sisi/titik, rotasi, pencerminan, atau posisi titik.",
+        "Kalau dua opsi terasa benar, cari perbedaan kecil: arah rotasi, titik di dalam vs di luar bangun.",
+        "Gambar di opsi diacak posisinya tiap sesi di aplikasi ini — fokus ke polanya, bukan posisi huruf A/B/C/D.",
+        "Batas sehat ±45 detik; sudah itu tandai ragu dan lanjut."
+      ]},
+      {t:"Strategi sesi TIU", items:[
+        "Mulai dari subtes terkuat Anda untuk mengunci poin awal dengan percaya diri.",
+        "Gunakan peta soal untuk lompat ke nomor yang ditandai ragu sebelum waktu habis.",
+        "Eliminasi dulu 2 opsi yang jelas salah, baru pilih dari sisa dua — peluang naik dari 25% ke 50%."
+      ]}
+    ]
+  },
+  tkp: {
+    color: "var(--figural)",
+    label: "TKP — Karakteristik Pribadi",
+    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1–5 sesuai kesesuaian. Trainer ini berfokus latihan TWK & TIU, namun strategi di bawah tetap berguna untuk persiapan TKP.",
+    cards: [
+      {t:"Kenali nilai dasar ASN", items:[
+        "Melayani bangsa dan negara.",
+        "Antikorupsi: jujur, transparan, tegas pada kecurangan.",
+        "Nasionalisme: menjaga persatuan, mengutamakan kepentingan bangsa.",
+        "Mutu: berorientasi hasil dan perbaikan berkelanjutan.",
+        "Loyalitas & komitmen: konsisten pada tugas dan instansi.",
+        "Kolaborasi: gotong royong, mudah bekerja dengan siapa pun.",
+        "Saat menjawab, cermati nilai mana yang diuji soal, lalu pilih perilaku yang paling mencerminkannya."
+      ]},
+      {t:"Pilih aksi, bukan pasrah", items:[
+        "Jawaban bernilai tinggi biasanya: berinisiatif nyata, solutif, melibatkan orang lain secara positif, berorientasi kepentingan umum.",
+        "Kurang bernilai: menunggu perintah, menghindar, menyalahkan pihak lain, atau diam saja.",
+        "Ada opsi \"meminta bantuan\" vs \"berusaha sendiri lalu meminta bantuan bila perlu\" — yang kedua biasanya lebih tinggi nilainya."
+      ]},
+      {t:"Konsisten arah, fleksibel situasi", items:[
+        "Jawab sesuai konteks tiap soal — jangan asal pilih yang terdengar paling mulia tanpa membaca situasinya.",
+        "Arah karakternya tetap: pro-aktif, jujur, gotong royong.",
+        "Jawab jujur sesuai kecenderungan; jawaban yang dipaksakan justru sering tidak konsisten antar-butir."
+      ]},
+      {t:"Kelola waktu dan kepala", items:[
+        "Dalam SKD asli: TKP 40 soal / sekitar 40 menit — cukup 1 menit per soal.",
+        "Jangan menimbang terlalu lama; insting jujur Anda biasanya sudah tepat.",
+        "Tetap jawab SEMUA nomor — butir kosong otomatis bernilai rendah."
+      ]}
+    ]
+  }
+};
+let tipTab = "twk";
+function renderTips(){
+  const d = TIPS[tipTab];
+  document.querySelectorAll(".tiptab").forEach(b=>{
+    const on = b.dataset.t === tipTab;
+    b.classList.toggle("active", on);
+    b.style.background = on ? d.color : "var(--card)";
+    b.style.color = on ? "#fff" : "var(--muted)";
+    b.style.borderColor = on ? "transparent" : "var(--border2)";
+  });
+  $("tipIntro").innerHTML = d.intro;
+  $("tipIntro").style.borderLeftColor = d.color;
+  $("tipGrid").innerHTML = d.cards.map(c=>
+    `<div class="tipcard"><h3><span style="width:9px;height:9px;border-radius:50%;background:${d.color};display:inline-block;flex:none"></span>${c.t}</h3>
+      <ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`
+  ).join("");
+}
+function goTips(){ renderTips(); show("tips"); }
+
 /* ---------- result ---------- */
 function confetti(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -803,6 +956,11 @@ $("btnHome").onclick = goHome;
 $("btnHome2").onclick = goHome;
 $("btnDash").onclick = ()=>{ renderDash(); show("dash"); };
 $("btnDashHome").onclick = goHome;
+$("btnTips").onclick = goTips;
+$("btnTipsHome").onclick = goHome;
+$("tipTabs").querySelectorAll(".tiptab").forEach(b=>{
+  b.onclick = ()=>{ tipTab = b.dataset.t; renderTips(); };
+});
 function goHome(){
   if(session && session.timerId) clearInterval(session.timerId);
   session = null; renderMenu(); show("menu");
