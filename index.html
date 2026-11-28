@@ -222,6 +222,12 @@
   .tipcard li{position:relative;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink)}
   .tipcard li::before{content:"";position:absolute;left:4px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--border2)}
   .tipcard li b{color:var(--ink)}
+  .tipvis{margin:2px 0 12px}
+  .tipvis svg{display:block;width:100%;height:auto;background:var(--card2);border:1px solid var(--border);border-radius:10px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .vscol{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+  .vscol.bad{background:color-mix(in srgb, var(--bad) 8%, var(--card2));border:1px solid color-mix(in srgb, var(--bad) 30%, var(--border))}
+  .vscol.good{background:color-mix(in srgb, var(--good) 9%, var(--card2));border:1px solid color-mix(in srgb, var(--good) 30%, var(--border))}
 
   .hidden{display:none!important}
   @media (max-width:640px){
@@ -263,7 +269,7 @@
       </div>
       <div>
         <h3>Simulasi SKD &middot; 30 soal, 30 menit</h3>
-        <div class="sub">Campuran keempat kategori, papan skor per kategori di akhir. SKD asli: 110 soal / 100 menit, passing grade 305.</div>
+        <div class="sub">Campuran keempat kategori, papan skor per kategori di akhir. SKD asli: 105 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 40), passing grade 305.</div>
       </div>
       <button class="primary" id="btnSim">Mulai simulasi</button>
     </div>
@@ -285,6 +291,7 @@
     </div>
 
     <div class="tiptabs" id="tipTabs">
+      <button class="tiptab" data-t="skd">SKD</button>
       <button class="tiptab" data-t="twk">TWK</button>
       <button class="tiptab" data-t="tiu">TIU</button>
       <button class="tiptab" data-t="tkp">TKP</button>
@@ -782,71 +789,174 @@ function renderDash(){
 
 /* ---------- tips ---------- */
 const TIPS = {
+  skd: {
+    color: "var(--accent)",
+    label: "Ikhtisar SKD",
+    intro: "SKD terdiri dari tiga tes dengan karakter berbeda: TWK dan TIU dinilai dari jawaban benar, sedangkan TKP dinilai 1\u20135 per butir. Untuk lulus Anda harus memenuhi passing grade tiap tes DAN nilai total minimal 305.",
+    cards: [
+      {t:"Peta tes & passing grade", visual: `<svg viewBox="0 0 340 86" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="8" width="97" height="26" rx="6" fill="#1e8e5a"/>
+        <rect x="101" y="8" width="113" height="26" rx="6" fill="#2b6cb0"/>
+        <rect x="218" y="8" width="122" height="26" rx="6" fill="#7048b6"/>
+        <text x="48" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TWK 30</text>
+        <text x="157" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TIU 35</text>
+        <text x="279" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 40</text>
+        <text x="48" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 65</text>
+        <text x="157" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 80</text>
+        <text x="279" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 166</text>
+        <text x="170" y="78" font-size="11" fill="#20242b" font-weight="600" text-anchor="middle">105 soal \u00b7 100 menit \u00b7 PG = passing grade tiap tes</text>
+      </svg>`, items:[
+        "<b>TWK</b> 30 soal \u2014 passing grade 65.",
+        "<b>TIU</b> 35 soal \u2014 passing grade 80.",
+        "<b>TKP</b> 40 butir \u2014 passing grade 166.",
+        "PG tiap tes wajib terpenuhi dan nilai total minimal 305 \u2014 dua syarat terpisah, kekuatan di satu tes tidak menutup kelemahan di tes lain."
+      ]},
+      {t:"Membagi 100 menit", items:[
+        "<b>TWK \u00b125 menit</b> \u2192 sekitar 50 detik per soal.",
+        "<b>TIU \u00b140 menit</b> \u2192 \u00b168 detik per soal; figural dikejar cepat, numerik boleh sedikit lebih lama.",
+        "<b>TKP \u00b130 menit</b> \u2192 45 detik per butir; pakai insting, jangan berpangku lama.",
+        "Sisakan \u00b15 menit untuk kembali ke nomor yang ditandai ragu."
+      ]},
+      {t:"Aturan main yang perlu diingat", items:[
+        "Jawaban salah tidak mengurangi skor \u2014 setelah eliminasi, berani tebak.",
+        "TKP: jawab SEMUA butir \u2014 butir kosong otomatis bernilai rendah.",
+        "Komposisi dan passing grade di atas mengikuti pola SKD terakhir; selalu cek pengumuman resmi BKN untuk periode Anda.",
+        "Biasakan latihan memakai timer penuh (tombol simulasi) supaya peka terhadap laju 100 menit."
+      ]},
+      {t:"Urutan mengerjakan yang disarankan", items:[
+        "<b>TWK dulu</b>: berbasis hafalan, menghidupkan kepala dan mengunci skor cepat.",
+        "<b>TIU di tengah</b>: butuh fokus penuh \u2014 kerjakan sesuai kekuatan (verbal \u2192 numerik \u2192 figural).",
+        "<b>TKP terakhir</b>: insting tetap tajam walau mulai lelah.",
+        "Aturan pribadi: satu soal mentok 1 menit \u2192 tandai ragu, pindah."
+      ]}
+    ]
+  },
   twk: {
     color: "var(--twk)",
-    label: "TWK — Wawasan Kebangsaan",
+    label: "TWK \u2014 Wawasan Kebangsaan",
     intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah perjuangan bangsa, dan kebahasaan. Cakupannya luas, jadi strateginya bukan menghafal semuanya, tapi menguasai bagian yang paling sering keluar.",
     cards: [
       {t:"Kuasai papan skor", items:[
         "<b>Pancasila</b>: makna tiap sila + contoh perilaku sehari-hari (favorit soal).",
-        "<b>UUD 1945</b>: pasal populer — 27, 28A-E, 29, 31, 33, 34 — plus AMDEM (pasal 35-54).",
-        "<b>Sejarah kunci</b>: BPUPKI → PPKI → Proklamasi → pemerintahan awal.",
+        "<b>UUD 1945</b>: pasal populer \u2014 27, 28A-E, 29, 31, 33, 34 \u2014 plus AMDEM (pasal 35-54).",
+        "<b>Sejarah kunci</b>: BPUPKI \u2192 PPKI \u2192 Proklamasi \u2192 pemerintahan awal.",
         "<b>Lembaga negara</b>: tugas & kewenangan MPR, DPR, Presiden, MA, MK, KY, BPK, DPD."
       ]},
-      {t:"Bedakan sidang dan lembaga", items:[
-        "BPUPKI sidang I (29 Mei–1 Juni 1945): dasar negara; sidang II (10–17 Juli 1945): rancangan UUD.",
+      {t:"Bedakan sidang dan lembaga", visual: `<svg viewBox="0 0 340 94" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="48" x2="320" y2="48" stroke="#d3cec0" stroke-width="2"/>
+        <circle cx="38" cy="48" r="6" fill="#1e8e5a"/><circle cx="126" cy="48" r="6" fill="#1e8e5a"/>
+        <circle cx="214" cy="48" r="6" fill="#1e8e5a"/><circle cx="302" cy="48" r="6" fill="#1e8e5a"/>
+        <text x="38" y="28" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">29 Mei\u20131 Jun</text>
+        <text x="38" y="16" font-size="8.5" fill="#6b7280" text-anchor="middle">Sidang I: dasar negara</text>
+        <text x="126" y="74" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">22 Juni</text>
+        <text x="126" y="86" font-size="8.5" fill="#6b7280" text-anchor="middle">Piagam Jakarta</text>
+        <text x="214" y="28" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">10\u201317 Juli</text>
+        <text x="214" y="16" font-size="8.5" fill="#6b7280" text-anchor="middle">Sidang II: rancangan UUD</text>
+        <text x="302" y="74" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">17\u201318 Agustus</text>
+        <text x="302" y="86" font-size="8.5" fill="#6b7280" text-anchor="middle">Proklamasi \u00b7 UUD disahkan</text>
+      </svg>`, items:[
+        "BPUPKI sidang I (29 Mei\u20131 Juni 1945): dasar negara; sidang II (10\u201317 Juli 1945): rancangan UUD.",
         "PPKI (18 Agustus 1945): mengesahkan UUD dan melantik presiden-wakil presiden.",
         "Tanggal sering dijadikan jebakan: 1 Juni (lahir Pancasila), 17 Agustus (proklamasi), 18 Agustus (UUD disahkan).",
         "Ingat siapa ketuanya: BPUPKI = Radjiman, PPKI = Soekarno."
       ]},
       {t:"Kelola waktu", items:[
-        "Dalam SKD asli: 110 soal / 100 menit — jangan lebih dari sekitar 1 menit untuk satu soal TWK.",
-        "Kalau terlalu lama mengingat, tandai ragu-ragu dan lewati dulu — rata-rata butuh 30 detik kalau materinya dikuasai.",
+        "Dalam SKD asli: TWK 30 soal dalam \u00b125 menit \u2014 sekitar 50 detik per soal.",
+        "Kalau terlalu lama mengingat, tandai ragu-ragu dan lewati dulu \u2014 rata-rata butuh 30 detik kalau materinya dikuasai.",
         "Latihan rutin lebih penting daripada baca panjang sekali sehari."
       ]},
       {t:"Waspadai jebakan pilihan", items:[
         "Opsi dengan kata terlalu mutlak seperti <b>hanya</b>, <b>selalu</b>, <b>wajib semua</b> sering kali bukan jawaban terbaik.",
-        "Opsi campuran (setengah benar setengah salah) adalah jebakan klasik — cek setiap potongannya.",
+        "Opsi campuran (setengah benar setengah salah) adalah jebakan klasik \u2014 cek setiap potongannya.",
         "Pilih yang <b>paling tepat</b> untuk pertanyaan, bukan yang sekadar benar secara umum."
       ]}
     ]
   },
   tiu: {
     color: "var(--verbal)",
-    label: "TIU — Tes Intelegensia Umum",
+    label: "TIU \u2014 Tes Intelegensia Umum",
     intro: "TIU menguji kemampuan verbal, numerik, dan figural. Kuncinya dua: mengenali pola soal dengan cepat, dan berani pindah soal saat satu nomor menguras waktu.",
     cards: [
-      {t:"Verbal — relasi kata", items:[
+      {t:"Verbal \u2014 relasi kata", items:[
         "Analogi: temukan dulu relasinya (fungsi, sebab-akibat, bagian-keseluruhan, tempat), lalu terapkan <b>persis</b> relasi yang sama ke semua opsi.",
         "Jangan tergoda opsi yang sinonim tapi relasinya beda jenis.",
-        "Silogisme: tulis ringkas dengan simbol (semua A = B; B ≠ C), jangan dikepala saja.",
+        "Silogisme: tulis ringkas dengan simbol (semua A = B; B \u2260 C), jangan dikepala saja.",
         "Sinonim-antonim: kalau ragu, buat satu kalimat contoh dengan kata itu."
       ]},
-      {t:"Numerik — jalan pintas", items:[
-        "Deret angka: cek <b>selisih</b> dulu (+/−), lalu <b>rasio</b> (×/÷), terakhir dua pola berselang-seling.",
+      {t:"Numerik \u2014 jalan pintas", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
+        <text x="34" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">2</text>
+        <text x="106" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">6</text>
+        <text x="178" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">18</text>
+        <text x="250" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">54</text>
+        <text x="308" y="48" font-size="17" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
+        <path d="M44 34 Q70 14 96 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+        <text x="70" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
+        <path d="M116 34 Q142 14 168 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+        <text x="142" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
+        <path d="M188 34 Q214 14 240 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+        <text x="214" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
+        <path d="M260 34 Q282 14 298 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
+        <text x="280" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
+        <text x="170" y="70" font-size="10" fill="#6b7280" text-anchor="middle">Selisih tidak tetap? Cek rasio: 2 \u2192 6 \u2192 18 \u2192 54 (\u00d73) \u2192 jawaban 162</text>
+      </svg>`, items:[
+        "Deret angka: cek <b>selisih</b> dulu (+/\u2212), lalu <b>rasio</b> (\u00d7/\u00f7), terakhir dua pola berselang-seling.",
         "Membandingkan pecahan: samakan penyebut atau ubah ke desimal, jangan hitung penuh.",
-        "Persamaan yang rumit: substitusikan opsi satu per satu — sering lebih cepat dari mencari x.",
+        "Persamaan yang rumit: substitusikan opsi satu per satu \u2014 sering lebih cepat dari mencari x.",
         "Perkalian/pembagian 10, 100, 0,1: cukup geser komanya."
       ]},
-      {t:"Figural — pola visual", items:[
+      {t:"Figural \u2014 pola visual", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
+        <text x="170" y="11" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur: sisi bertambah 1 tiap langkah</text>
+        <rect x="20" y="24" width="30" height="30" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="35" y="70" font-size="10" fill="#6b7280" text-anchor="middle">4 sisi</text>
+        <polygon points="118,20 137,34 130,56 106,56 99,34" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="118" y="70" font-size="10" fill="#6b7280" text-anchor="middle">5 sisi</text>
+        <polygon points="196,24 226,24 240,39 226,54 196,54 182,39" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="211" y="70" font-size="10" fill="#6b7280" text-anchor="middle">6 sisi</text>
+        <rect x="272" y="22" width="38" height="34" rx="7" fill="none" stroke="#d3cec0" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="291" y="45" font-size="16" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
+        <text x="291" y="70" font-size="10" fill="#b7791f" text-anchor="middle">segi 7</text>
+      </svg>`, items:[
         "Periksa satu dimensi tiap langkah: jumlah sisi/titik, rotasi, pencerminan, atau posisi titik.",
         "Kalau dua opsi terasa benar, cari perbedaan kecil: arah rotasi, titik di dalam vs di luar bangun.",
-        "Gambar di opsi diacak posisinya tiap sesi di aplikasi ini — fokus ke polanya, bukan posisi huruf A/B/C/D.",
-        "Batas sehat ±45 detik; sudah itu tandai ragu dan lanjut."
+        "Gambar di opsi diacak posisinya tiap sesi di aplikasi ini \u2014 fokus ke polanya, bukan posisi huruf A/B/C/D.",
+        "Batas sehat \u00b145 detik; sudah itu tandai ragu dan lanjut."
       ]},
-      {t:"Strategi sesi TIU", items:[
+      {t:"Strategi sesi TIU", visual: `<svg viewBox="0 0 340 72" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="32" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
+        <text x="46" y="37" font-size="12" font-weight="700" fill="#1e8e5a" text-anchor="middle">A</text>
+        <circle cx="118" cy="32" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
+        <text x="118" y="37" font-size="12" font-weight="700" fill="#1e8e5a" text-anchor="middle">B</text>
+        <circle cx="190" cy="32" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
+        <text x="190" y="37" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">C</text>
+        <line x1="179" y1="21" x2="201" y2="43" stroke="#c94040" stroke-width="2.5"/>
+        <line x1="201" y1="21" x2="179" y2="43" stroke="#c94040" stroke-width="2.5"/>
+        <circle cx="262" cy="32" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
+        <text x="262" y="37" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">D</text>
+        <line x1="251" y1="21" x2="273" y2="43" stroke="#c94040" stroke-width="2.5"/>
+        <line x1="273" y1="21" x2="251" y2="43" stroke="#c94040" stroke-width="2.5"/>
+        <text x="170" y="66" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi yang jelas salah \u2192 pilihan tinggal 2, peluang naik ke 50%</text>
+      </svg>`, items:[
         "Mulai dari subtes terkuat Anda untuk mengunci poin awal dengan percaya diri.",
         "Gunakan peta soal untuk lompat ke nomor yang ditandai ragu sebelum waktu habis.",
-        "Eliminasi dulu 2 opsi yang jelas salah, baru pilih dari sisa dua — peluang naik dari 25% ke 50%."
+        "Eliminasi dulu 2 opsi yang jelas salah, baru pilih dari sisa dua \u2014 peluang naik dari 25% ke 50%."
       ]}
     ]
   },
   tkp: {
     color: "var(--figural)",
-    label: "TKP — Karakteristik Pribadi",
-    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1–5 sesuai kesesuaian. Trainer ini berfokus latihan TWK & TIU, namun strategi di bawah tetap berguna untuk persiapan TKP.",
+    label: "TKP \u2014 Karakteristik Pribadi",
+    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini berfokus latihan TWK & TIU, namun strategi di bawah tetap berguna untuk persiapan TKP.",
     cards: [
-      {t:"Kenali nilai dasar ASN", items:[
+      {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 64" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#c94040"/><stop offset="0.5" stop-color="#d9a04b"/><stop offset="1" stop-color="#1e8e5a"/>
+        </linearGradient></defs>
+        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Tiap butir dinilai 1\u20135 \u2014 cari perilaku PALING bernilai, bukan yang aman-aman saja</text>
+        <rect x="20" y="22" width="300" height="14" rx="7" fill="url(#gtkp)"/>
+        <text x="20" y="54" font-size="10" fill="#6b7280" text-anchor="middle">nilai 1</text>
+        <text x="170" y="54" font-size="10" fill="#6b7280" text-anchor="middle">3</text>
+        <text x="320" y="54" font-size="10" fill="#6b7280" text-anchor="middle">nilai 5</text>
+      </svg>`, items:[
         "Melayani bangsa dan negara.",
         "Antikorupsi: jujur, transparan, tegas pada kecurangan.",
         "Nasionalisme: menjaga persatuan, mengutamakan kepentingan bangsa.",
@@ -855,25 +965,28 @@ const TIPS = {
         "Kolaborasi: gotong royong, mudah bekerja dengan siapa pun.",
         "Saat menjawab, cermati nilai mana yang diuji soal, lalu pilih perilaku yang paling mencerminkannya."
       ]},
-      {t:"Pilih aksi, bukan pasrah", items:[
+      {t:"Pilih aksi, bukan pasrah", visual: `<div class="vs">
+        <div class="vscol bad">\u274c <b>Pasrah:</b> menunggu perintah \u00b7 diam \u00b7 menyalahkan keadaan</div>
+        <div class="vscol good">\u2705 <b>Aksi:</b> inisiatif nyata \u00b7 solutif \u00b7 mengajak orang lain</div>
+      </div>`, items:[
         "Jawaban bernilai tinggi biasanya: berinisiatif nyata, solutif, melibatkan orang lain secara positif, berorientasi kepentingan umum.",
         "Kurang bernilai: menunggu perintah, menghindar, menyalahkan pihak lain, atau diam saja.",
-        "Ada opsi \"meminta bantuan\" vs \"berusaha sendiri lalu meminta bantuan bila perlu\" — yang kedua biasanya lebih tinggi nilainya."
+        "Ada opsi \u201cmeminta bantuan\u201d vs \u201cberusaha sendiri lalu meminta bantuan bila perlu\u201d \u2014 yang kedua biasanya lebih tinggi nilainya."
       ]},
       {t:"Konsisten arah, fleksibel situasi", items:[
-        "Jawab sesuai konteks tiap soal — jangan asal pilih yang terdengar paling mulia tanpa membaca situasinya.",
+        "Jawab sesuai konteks tiap soal \u2014 jangan asal pilih yang terdengar paling mulia tanpa membaca situasinya.",
         "Arah karakternya tetap: pro-aktif, jujur, gotong royong.",
         "Jawab jujur sesuai kecenderungan; jawaban yang dipaksakan justru sering tidak konsisten antar-butir."
       ]},
       {t:"Kelola waktu dan kepala", items:[
-        "Dalam SKD asli: TKP 40 soal / sekitar 40 menit — cukup 1 menit per soal.",
+        "Dalam SKD asli: TKP 40 butir / sekitar 40 menit \u2014 cukup 1 menit per butir.",
         "Jangan menimbang terlalu lama; insting jujur Anda biasanya sudah tepat.",
-        "Tetap jawab SEMUA nomor — butir kosong otomatis bernilai rendah."
+        "Tetap jawab SEMUA nomor \u2014 butir kosong otomatis bernilai rendah."
       ]}
     ]
   }
 };
-let tipTab = "twk";
+let tipTab = "skd";
 function renderTips(){
   const d = TIPS[tipTab];
   document.querySelectorAll(".tiptab").forEach(b=>{
@@ -886,8 +999,9 @@ function renderTips(){
   $("tipIntro").innerHTML = d.intro;
   $("tipIntro").style.borderLeftColor = d.color;
   $("tipGrid").innerHTML = d.cards.map(c=>
-    `<div class="tipcard"><h3><span style="width:9px;height:9px;border-radius:50%;background:${d.color};display:inline-block;flex:none"></span>${c.t}</h3>
-      <ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`
+    `<div class="tipcard"><h3><span style="width:9px;height:9px;border-radius:50%;background:${d.color};display:inline-block;flex:none"></span>${c.t}</h3>` +
+    (c.visual ? `<div class="tipvis">${c.visual}</div>` : "") +
+    `<ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`
   ).join("");
 }
 function goTips(){ renderTips(); show("tips"); }
