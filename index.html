@@ -92,7 +92,7 @@
       Jalankan <b>start.bat</b> di folder <b>cpns_trainer</b>, lalu buka
       <b>http://localhost:8010</b> di browser.
     </div>
-    <p class="note" style="margin-top:18px">Progres tersimpan otomatis di browser ini (localStorage), per kategori: jumlah dijawab, benar, dan akurasi.</p>
+    <p class="note" style="margin-top:18px">Progres tersimpan otomatis di browser ini (localStorage), per kategori: jumlah dijawab, benar, dan akurasi. Tiap sesi memprioritaskan soal yang belum atau paling jarang Anda kerjakan, dan posisi pilihan jawaban diacak setiap sesi.</p>
   </section>
 
   <!-- ================= QUIZ ================= -->
@@ -139,8 +139,11 @@
 let BANK = null;
 const CAT_LABEL = {TWK:"TWK — Wawasan Kebangsaan", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural", all:"Semua kategori"};
 
-fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
-  BANK = data; renderMenu();
+Promise.all([
+  fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
+  fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()})
+]).then(([a,b])=>{
+  BANK = [...a, ...b]; renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
 });
@@ -195,8 +198,11 @@ function renderRich(text){
 const store = {
   key:"cpns_progress_v1",
   data: JSON.parse(localStorage.getItem("cpns_progress_v1")||"{}"),
+  seen: JSON.parse(localStorage.getItem("cpns_seen_v1")||"{}"),
   save(){ localStorage.setItem(this.key, JSON.stringify(this.data)); },
-  record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); }
+  saveSeen(){ localStorage.setItem("cpns_seen_v1", JSON.stringify(this.seen)); },
+  record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
+  markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); }
 };
 
 /* ---------- menu ---------- */
@@ -232,15 +238,46 @@ const LETTERS = ["A","B","C","D"];
 
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+/* --- rotasi soal: utamakan yang paling jarang dikerjakan --- */
+function seenCount(q){ return store.seen[q.id]||0; }
+function pickLeastSeen(pool, k){
+  const arr = [...pool];
+  const out = [];
+  while(out.length < k && arr.length){
+    const take = Math.min(4, arr.length);
+    const idxs = [];
+    while(idxs.length < take){
+      const i = Math.floor(Math.random()*arr.length);
+      if(!idxs.includes(i)) idxs.push(i);
+    }
+    let best = idxs[0];
+    idxs.forEach(i=>{ if(seenCount(arr[i]) < seenCount(arr[best])) best = i; });
+    out.push(arr[best]);
+    arr.splice(best,1);
+  }
+  return out;
+}
+/* --- salinan per sesi: posisi jawaban diacak --- */
+function instance(q){
+  const order = shuffle([0,1,2,3]);
+  return {
+    id:q.id, cat:q.cat, q:q.q, fig:q.fig, exp:q.exp,
+    opts: order.map(i=>q.opts[i]),
+    a: order.indexOf(q.a)
+  };
+}
+
 function startQuiz(cat, sim){
   let qs;
   if(sim){
-    const pick = c => shuffle(BANK.filter(q=>q.cat===c)).slice(0, c==="TWK"?12: c==="verbal"?6 : c==="numerik"?6 : 6);
+    const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), c==="TWK"?12:6);
     qs = [...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural")];
     qs = shuffle(qs);
   } else {
-    qs = cat==="all" ? shuffle(BANK) : shuffle(BANK.filter(q=>q.cat===cat));
+    const pool = cat==="all" ? BANK : BANK.filter(q=>q.cat===cat);
+    qs = pickLeastSeen(pool, pool.length);
   }
+  qs = qs.map(instance);
   session = {
     mode: sim? "sim" : "drill",
     catLabel: sim? "Simulasi SKD" : CAT_LABEL[cat],
@@ -318,6 +355,7 @@ function answer(i){
   if(!session.review){
     const q = session.questions[session.idx];
     store.record(q.cat, i===q.a);
+    store.markSeen(q.id);
   }
   renderQ();
 }
