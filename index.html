@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan CPNS — SKD Trainer</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b27; --panel2:#1c2333; --border:#2a3247;
+    --text:#e8ecf4; --muted:#9aa4bb; --accent:#58d68d; --accent2:#5b9cf5;
+    --red:#ef6666; --yellow:#e9b44c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Segoe UI",Arial,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px}
+  header h1{font-size:22px;margin:0}
+  header .sub{color:var(--muted);font-size:13px}
+  button{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);
+    border-radius:8px;padding:10px 16px;font-size:14px;transition:background .15s}
+  button:hover{background:#242d42}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#08130c;font-weight:600}
+  button.primary:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.45;cursor:default}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+  .card h3{margin:0 0 4px;font-size:15px}
+  .card .desc{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .stats{font-size:12px;color:var(--muted)}
+  .bar{height:6px;border-radius:3px;background:#262f45;margin-top:8px;overflow:hidden}
+  .bar>span{display:block;height:100%;background:var(--accent)}
+  .simcard{border-color:#3a2f1c}
+  .simcard h3{color:var(--yellow)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .pill{background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px}
+  .pill.timer{font-variant-numeric:tabular-nums}
+  .pill.timer.low{color:var(--red);border-color:var(--red)}
+  .qmeta{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .qtext{font-size:16px;white-space:pre-line;margin-bottom:16px}
+  .figrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  .figrow svg{background:#11151f;border:1px solid var(--border);border-radius:8px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:12px 14px;cursor:pointer;transition:background .12s}
+  .opt:hover{background:#242d42}
+  .opt .letter{width:26px;height:26px;flex:none;border-radius:6px;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .opt.sel{border-color:var(--accent2)}
+  .opt.sel .letter{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+  .opt.correct{border-color:var(--accent)}
+  .opt.correct .letter{background:var(--accent);color:#08130c;border-color:var(--accent)}
+  .opt.wrong{border-color:var(--red)}
+  .opt.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
+  .explain{margin-top:14px;background:var(--panel);border-left:3px solid var(--accent2);
+    border-radius:0 10px 10px 0;padding:12px 16px;color:#c9d3e8;font-size:14px}
+  .explain b{color:var(--text)}
+  .nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+  .spacer{flex:1}
+  .grid-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px;margin:10px 0}
+  .qbtn{padding:0;height:38px;border-radius:8px;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .qbtn.ans{background:#1d3a2a;border-color:#2c6a45}
+  .qbtn.flag{border-color:var(--yellow)}
+  .qbtn.cur{outline:2px solid var(--accent2)}
+  .result-big{font-size:44px;font-weight:700;margin:8px 0}
+  .pass{color:var(--accent)} .fail{color:var(--red)}
+  table.score{width:100%;border-collapse:collapse;margin:14px 0}
+  table.score td,table.score th{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;font-size:14px}
+  table.score th{color:var(--muted);font-weight:600}
+  .note{color:var(--muted);font-size:13px}
+  .warn{background:#2a1f1f;border:1px solid #5a3434;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:14px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <!-- ================= MENU ================= -->
+  <section id="menu">
+    <header>
+      <h1>Latihan CPNS</h1>
+      <div class="sub">Trainer SKD pribadi &middot; soal gaya SKD, bukan soal resmi BKN</div>
+    </header>
+    <div class="cards" id="menuCards"></div>
+    <div class="card simcard" style="margin-top:12px">
+      <h3>Simulasi SKD (30 soal &middot; 30 menit)</h3>
+      <div class="desc">Campuran TWK, verbal, numerik, figural dengan pembagian acak. Timer berjalan, jawaban bisa diubah, ada penanda ragu-ragu, hasil dinilai per kategori.</div>
+      <button class="primary" id="btnSim">Mulai simulasi</button>
+      <span class="note" style="margin-left:10px">SKD asli: 110 soal / 100 menit, passing grade 305.</span>
+    </div>
+    <div class="warn hidden" id="fileWarn">
+      Halaman ini dibuka langsung sebagai file, jadi bank soal tidak bisa dimuat.
+      Jalankan <b>start.bat</b> di folder <b>cpns_trainer</b>, lalu buka
+      <b>http://localhost:8010</b> di browser.
+    </div>
+    <p class="note" style="margin-top:18px">Progres tersimpan otomatis di browser ini (localStorage), per kategori: jumlah dijawab, benar, dan akurasi.</p>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="ghost" id="btnHome">&larr; Menu</button>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="pill" id="modePill"></span>
+        <span class="pill timer" id="timerPill"></span>
+      </div>
+    </div>
+    <div class="qmeta" id="qmeta"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="explain hidden" id="explain"></div>
+    <div class="nav">
+      <button id="btnPrev">&larr; Sebelumnya</button>
+      <button id="btnFlag" class="ghost">Tandai ragu-ragu</button>
+      <div class="spacer"></div>
+      <button id="btnNext">Berikutnya &rarr;</button>
+      <button class="primary hidden" id="btnFinish">Selesai &amp; lihat hasil</button>
+    </div>
+    <div class="grid-nav" id="gridNav"></div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="hidden">
+    <header><h1>Hasil</h1><div class="sub" id="resMode"></div></header>
+    <div class="result-big" id="resScore"></div>
+    <div id="resPass"></div>
+    <table class="score" id="resTable"></table>
+    <div class="nav">
+      <button id="btnReview">&lt; &gt; Tinjau jawaban &amp; pembahasan</button>
+      <div class="spacer"></div>
+      <button id="btnAgain">Ulangi sesi baru</button>
+      <button class="primary" id="btnHome2">Kembali ke menu</button>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+/* ---------- load bank ---------- */
+let BANK = null;
+const CAT_LABEL = {TWK:"TWK — Wawasan Kebangsaan", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural", all:"Semua kategori"};
+
+fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{
+  BANK = data; renderMenu();
+}).catch(()=>{
+  document.getElementById("fileWarn").classList.remove("hidden");
+});
+
+/* ---------- figure tokens ---------- */
+const S = (inner,w=72,h=72)=>`<svg width="${w}" height="${h}" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const C = "#4ea3f0", RD = "#e06060", GR = "#58d68d";
+function dot(x,y,r=6,fill=C){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`}
+const FIG = {
+  ARROW_0:   ()=>S(`<g stroke="${RD}" stroke-width="7" stroke-linecap="round"><line x1="12" y1="36" x2="52" y2="36"/><polyline points="42,26 54,36 42,46" fill="none"/></g>`),
+  ARROW_90:  ()=>S(`<g transform="rotate(90 36 36)">${FIG.ARROW_0_raw()}</g>`),
+  ARROW_180: ()=>S(`<g transform="rotate(180 36 36)">${FIG.ARROW_0_raw()}</g>`),
+  ARROW_270: ()=>S(`<g transform="rotate(270 36 36)">${FIG.ARROW_0_raw()}</g>`),
+  CIRCLE:    ()=>S(`<circle cx="36" cy="36" r="24" fill="none" stroke="${C}" stroke-width="3"/>`),
+  SQUARE:    ()=>S(`<rect x="14" y="14" width="44" height="44" fill="none" stroke="${C}" stroke-width="3"/>`),
+  TRI_EQUIL: ()=>S(`<polygon points="36,12 60,54 12,54" fill="none" stroke="${C}" stroke-width="3"/>`),
+  TRI_RIGHT: ()=>S(`<polygon points="16,56 56,56 16,16" fill="none" stroke="${C}" stroke-width="3"/>`),
+  PENTAGON:  ()=>S(`<polygon points="36,10 60,29 51,58 21,58 12,29" fill="none" stroke="${C}" stroke-width="3"/>`),
+  HEXAGON:   ()=>S(`<polygon points="24,14 48,14 60,36 48,58 24,58 12,36" fill="none" stroke="${C}" stroke-width="3"/>`),
+  HEPTAGON:  ()=>S(`<polygon points="36,10 55,20 62,40 52,58 36,64 20,58 10,40 17,20" fill="none" stroke="${C}" stroke-width="3"/>`),
+  DOT1: ()=>S(dot(36,36)),
+  DOT2: ()=>S(dot(26,36)+dot(46,36)),
+  DOT3: ()=>S(dot(36,22)+dot(24,44)+dot(48,44)),
+  DOT4: ()=>S(dot(26,26)+dot(46,26)+dot(26,46)+dot(46,46)),
+  DOT5: ()=>S(dot(26,26)+dot(46,26)+dot(36,36)+dot(26,46)+dot(46,46)),
+  TWO_DOTS: ()=>S(dot(36,24)+dot(36,48)),
+  DOT_ON_EDGE: ()=>S(`<circle cx="36" cy="36" r="22" fill="none" stroke="${C}" stroke-width="3"/>`+dot(36,14)),
+  INSIDE_CIRCLE: ()=>S(`<circle cx="36" cy="36" r="24" fill="none" stroke="${C}" stroke-width="3"/>`+dot(36,36,6,GR)),
+  INSIDE_TRIANGLE: ()=>S(`<polygon points="36,12 60,54 12,54" fill="none" stroke="${C}" stroke-width="3"/>`+dot(36,42,6,GR)),
+  OUTSIDE_TRIANGLE: ()=>S(`<polygon points="36,12 60,54 12,54" fill="none" stroke="${C}" stroke-width="3"/>`+dot(36,64,6,GR)),
+  BARS_20_32_44: ()=>S([20,32,44].map((v,i)=>`<rect x="${12+i*20}" y="${64-v}" width="12" height="${v}" fill="${C}"/>`).join(""),88,72),
+  BAR_56: ()=>S(`<rect x="24" y="8" width="14" height="56" fill="${C}"/>`,72,72),
+  BAR_44: ()=>S(`<rect x="24" y="20" width="14" height="44" fill="${C}"/>`,72,72),
+  BAR_52: ()=>S(`<rect x="24" y="12" width="14" height="52" fill="${C}"/>`,72,72),
+  BAR_20: ()=>S(`<rect x="24" y="44" width="14" height="20" fill="${C}"/>`,72,72),
+  POS_TL: ()=>gridPos(0,0), POS_TR: ()=>gridPos(1,0), POS_BR: ()=>gridPos(1,1), POS_BL: ()=>gridPos(0,1),
+  LETTER_F: ()=>S(`<text x="24" y="52" font-size="42" font-family="Arial" font-weight="bold" fill="${C}">F</text>`),
+  LETTER_F_MIR: ()=>S(`<g transform="scale(-1,1) translate(-72,0)"><text x="24" y="52" font-size="42" font-family="Arial" font-weight="bold" fill="${C}">F</text></g>`),
+  LETTER_F_UP: ()=>S(`<g transform="rotate(180 36 36)"><text x="24" y="52" font-size="42" font-family="Arial" font-weight="bold" fill="${C}">F</text></g>`),
+  LETTER_F_ROT: ()=>S(`<g transform="rotate(90 36 36)"><text x="24" y="52" font-size="42" font-family="Arial" font-weight="bold" fill="${C}">F</text></g>`),
+  NEEDLE_0:  ()=>needle(0), NEEDLE_45: ()=>needle(45), NEEDLE_90: ()=>needle(90), NEEDLE_135: ()=>needle(135), NEEDLE_180: ()=>needle(180),
+};
+FIG.ARROW_0_raw = ()=>`<g stroke="${RD}" stroke-width="7" stroke-linecap="round"><line x1="12" y1="36" x2="52" y2="36"/><polyline points="42,26 54,36 42,46" fill="none"/></g>`;
+function gridPos(cx,cy){let g="";for(let x=0;x<2;x++)for(let y=0;y<2;y++)g+=`<rect x="${10+x*26}" y="${10+y*26}" width="26" height="26" fill="none" stroke="#3a4360"/>`;
+  return S(g+dot(10+cx*26+13,10+cy*26+13));}
+function needle(deg){return S(`<circle cx="36" cy="36" r="22" fill="none" stroke="#3a4360"/><g transform="rotate(${deg} 36 36)"><line x1="36" y1="36" x2="36" y2="14" stroke="${GR}" stroke-width="4" stroke-linecap="round"/>${dot(36,36,4,GR)}</g>`)}
+function renderRich(text){
+  return text.replace(/[A-Z][A-Z0-9_]{2,}/g, tok=>FIG[tok] ? FIG[tok]() : tok);
+}
+
+/* ---------- progress store ---------- */
+const store = {
+  key:"cpns_progress_v1",
+  data: JSON.parse(localStorage.getItem("cpns_progress_v1")||"{}"),
+  save(){ localStorage.setItem(this.key, JSON.stringify(this.data)); },
+  record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); }
+};
+
+/* ---------- menu ---------- */
+function catStats(cat){
+  const ids = cat==="all" ? BANK.map(q=>q.cat) : BANK.filter(q=>q.cat===cat).map(q=>q.cat);
+  const uniq = [...new Set(ids)];
+  let n=0, ok=0;
+  uniq.forEach(c=>{const d=store.data[c]; if(d){n+=d.n; ok+=d.ok;}});
+  return {n, ok, pct: n? Math.round(ok/n*100) : null};
+}
+function renderMenu(){
+  const wrap = document.getElementById("menuCards");
+  wrap.innerHTML = "";
+  const cats = ["TWK","verbal","numerik","figural","all"];
+  cats.forEach(cat=>{
+    const count = cat==="all"? BANK.length : BANK.filter(q=>q.cat===cat).length;
+    const st = catStats(cat);
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3>${CAT_LABEL[cat].split("—")[0].trim()}</h3>
+      <div class="desc">${CAT_LABEL[cat].split("—")[1]||"Semua kategori campuran"} &middot; ${count} soal</div>
+      <div class="stats">${st.n? `${st.ok}/${st.n} benar · akurasi ${st.pct}%` : "Belum pernah dilatih"}</div>
+      <div class="bar"><span style="width:${st.pct||0}%"></span></div>
+      <div style="margin-top:12px"><button class="primary" data-cat="${cat}">Latihan</button></div>`;
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll("button[data-cat]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.cat,false));
+}
+
+/* ---------- quiz engine ---------- */
+let session = null; // {mode, questions[], idx, answers[], flags[], timeLeft, timerId}
+const LETTERS = ["A","B","C","D"];
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startQuiz(cat, sim){
+  let qs;
+  if(sim){
+    const pick = c => shuffle(BANK.filter(q=>q.cat===c)).slice(0, c==="TWK"?12: c==="verbal"?6 : c==="numerik"?6 : 6);
+    qs = [...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural")];
+    qs = shuffle(qs);
+  } else {
+    qs = cat==="all" ? shuffle(BANK) : shuffle(BANK.filter(q=>q.cat===cat));
+  }
+  session = {
+    mode: sim? "sim" : "drill",
+    catLabel: sim? "Simulasi SKD" : CAT_LABEL[cat],
+    catKey: cat,
+    questions: qs, idx: 0,
+    answers: qs.map(()=>null), flags: qs.map(()=>false),
+    timeLeft: sim? 30*60 : null,
+    review: false,
+  };
+  if(sim){
+    session.timerId = setInterval(tick, 1000);
+  }
+  show("quiz");
+  renderQ();
+}
+function tick(){
+  session.timeLeft--;
+  const p = document.getElementById("timerPill");
+  const m = Math.floor(session.timeLeft/60), s = session.timeLeft%60;
+  p.textContent = `Sisa ${m}:${String(s).padStart(2,"0")}`;
+  p.classList.toggle("low", session.timeLeft<=120);
+  if(session.timeLeft<=0){ clearInterval(session.timerId); finish(); }
+}
+function show(id){
+  ["menu","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden", x!==id));
+}
+function renderQ(){
+  const q = session.questions[session.idx];
+  const drill = session.mode==="drill";
+  document.getElementById("modePill").textContent = `${session.catLabel} · Soal ${session.idx+1}/${session.questions.length}`;
+  document.getElementById("timerPill").textContent = session.mode==="sim" ? "" : "Mode latihan";
+  document.getElementById("timerPill").classList.remove("low");
+  if(session.mode==="sim") tickLabel();
+  document.getElementById("qmeta").textContent = `${q.cat.toUpperCase()} · ${q.id}`;
+  document.getElementById("qtext").innerHTML = renderRich(q.q);
+  const opts = document.getElementById("opts");
+  opts.innerHTML = "";
+  q.opts.forEach((o,i)=>{
+    const div = document.createElement("div");
+    div.className = "opt" + (session.answers[session.idx]===i ? " sel":"");
+    div.innerHTML = `<div class="letter">${LETTERS[i]}</div><div>${renderRich(String(o))}</div>`;
+    div.onclick = ()=>answer(i);
+    opts.appendChild(div);
+  });
+  const ex = document.getElementById("explain");
+  ex.classList.add("hidden");
+  if((drill || session.review) && session.answers[session.idx]!==null) showExplain(q);
+  document.getElementById("btnFlag").textContent = session.flags[session.idx] ? "★ Ditandai ragu-ragu" : "Tandai ragu-ragu";
+  document.getElementById("btnPrev").disabled = session.idx===0;
+  document.getElementById("btnNext").classList.toggle("hidden", session.idx===session.questions.length-1);
+  document.getElementById("btnFinish").classList.toggle("hidden", session.idx!==session.questions.length-1 && !allAnswered());
+  renderGrid();
+  updateFinishBtn();
+}
+function tickLabel(){
+  const m = Math.floor(session.timeLeft/60), s = session.timeLeft%60;
+  const p = document.getElementById("timerPill");
+  p.textContent = `Sisa ${m}:${String(s).padStart(2,"0")}`;
+  p.classList.toggle("low", session.timeLeft<=120);
+}
+function allAnswered(){ return session.answers.every(a=>a!==null); }
+function updateFinishBtn(){
+  const done = allAnswered();
+  document.getElementById("btnFinish").classList.toggle("hidden", !done && session.idx!==session.questions.length-1);
+  if(done && session.mode==="sim"){
+    const b = document.getElementById("btnFinish");
+    b.classList.remove("hidden");
+    b.textContent = session.idx===session.questions.length-1 ? "Selesai & lihat hasil" : "Semua terjawab — sekarang";
+  }
+}
+function answer(i){
+  const drill = session.mode==="drill";
+  session.answers[session.idx] = i;
+  if(drill) showExplain(session.questions[session.idx]);
+  if(!session.review){
+    const q = session.questions[session.idx];
+    store.record(q.cat, i===q.a);
+  }
+  renderQ();
+}
+function showExplain(q){
+  const ex = document.getElementById("explain");
+  const sel = session.answers[session.idx];
+  const ok = sel===q.a;
+  ex.innerHTML = `<b>${ok?"Benar.":`Kurang tepat. Jawaban: ${LETTERS[q.a]}.`}</b> ${q.exp}`;
+  ex.classList.remove("hidden");
+  document.querySelectorAll("#opts .opt").forEach((el,i)=>{
+    if(i===q.a) el.classList.add("correct");
+    if(i===sel && sel!==q.a) el.classList.add("wrong");
+  });
+}
+function renderGrid(){
+  const g = document.getElementById("gridNav");
+  g.innerHTML = "";
+  session.questions.forEach((q,i)=>{
+    const b = document.createElement("button");
+    b.className = "qbtn" + (session.answers[i]!==null?" ans":"") + (session.flags[i]?" flag":"") + (i===session.idx?" cur":"");
+    b.textContent = i+1;
+    b.onclick = ()=>{ session.idx=i; renderQ(); };
+    g.appendChild(b);
+  });
+}
+function finish(){
+  if(session.timerId) clearInterval(session.timerId);
+  const per = {};
+  let total=0, ok=0;
+  session.questions.forEach((q,i)=>{
+    const d = per[q.cat] || (per[q.cat]={n:0,ok:0});
+    d.n++; total++;
+    if(session.answers[i]===q.a){ d.ok++; ok++; }
+  });
+  const score = total ? Math.round(ok/total*550) : 0;
+  const passed = ok/total >= 0.61;
+  document.getElementById("resMode").textContent = session.catLabel;
+  const big = document.getElementById("resScore");
+  big.textContent = `${ok}/${total} benar · skor ${score}/550`;
+  big.className = "result-big " + (passed?"pass":"fail");
+  document.getElementById("resPass").innerHTML = passed
+    ? `<span class="pass">Lewat ambang latihan (61%). Pertahankan.</span>`
+    : `<span class="fail">Di bawah ambang latihan 61%. Ulangi kategori yang lemah.</span>`;
+  let rows = `<tr><th>Kategori</th><th>Benar</th><th>Dijawab</th><th>Akurasi</th></tr>`;
+  Object.entries(per).forEach(([c,d])=>{
+    rows += `<tr><td>${CAT_LABEL[c]||c}</td><td>${d.ok}</td><td>${d.n}</td><td>${Math.round(d.ok/d.n*100)}%</td></tr>`;
+  });
+  document.getElementById("resTable").innerHTML = rows;
+  session.result = {per, ok, total, score};
+  show("result");
+}
+
+/* ---------- wiring ---------- */
+document.getElementById("btnSim").onclick = ()=>startQuiz(null,true);
+document.getElementById("btnHome").onclick = goHome;
+document.getElementById("btnHome2").onclick = goHome;
+function goHome(){
+  if(session && session.timerId) clearInterval(session.timerId);
+  session = null; renderMenu(); show("menu");
+}
+document.getElementById("btnPrev").onclick = ()=>{ if(session.idx>0){session.idx--; renderQ();} };
+document.getElementById("btnNext").onclick = ()=>{ if(session.idx<session.questions.length-1){session.idx++; renderQ();} };
+document.getElementById("btnFlag").onclick = ()=>{
+  session.flags[session.idx] = !session.flags[session.idx]; renderQ();
+};
+document.getElementById("btnFinish").onclick = ()=>{
+  if(session.mode==="sim" && !allAnswered()){
+    const un = session.answers.filter(a=>a===null).length;
+    if(!confirm(`Masih ada ${un} soal kosong. Selesai sekarang?`)) return;
+  }
+  finish();
+};
+document.getElementById("btnAgain").onclick = ()=>{
+  startQuiz(session.catKey, session.catKey===null);
+};
+document.getElementById("btnReview").onclick = ()=>{
+  show("quiz");
+  session.idx = 0;
+  session.review = true;   // pembahasan tampil untuk semua soal yang sudah dijawab
+  renderQ();
+};
+</script>
+</body>
+</html>
