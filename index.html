@@ -10,7 +10,7 @@
     --ink:#20242b; --muted:#6b7280; --soft:#8b9099;
     --accent:#1e8e5a; --accent-soft:#e2f3ea;
     --twk:#1e8e5a; --verbal:#2b6cb0; --numerik:#b7791f; --figural:#7048b6;
-    --good:#1e8e5a; --bad:#c94040; --flag:#b7791f;
+    --good:#1e8e5a; --bad:#c94040; --flag:#b7791f; --tkp:#b8437a;
     --radius:14px; --radius-sm:10px;
     --shadow:0 1px 2px rgba(32,36,43,.05), 0 4px 14px rgba(32,36,43,.06);
     --shadow-lift:0 2px 4px rgba(32,36,43,.07), 0 10px 28px rgba(32,36,43,.10);
@@ -275,7 +275,7 @@
       </div>
       <div>
         <h3>Simulasi SKD &middot; 30 soal, 30 menit</h3>
-        <div class="sub">Campuran keempat kategori, papan skor per kategori di akhir. SKD asli: 105 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 40), passing grade 305.</div>
+        <div class="sub">Campuran TWK, TIU, dan TKP dengan papan skor per kategori di akhir. SKD asli: 105 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 40), passing grade 305.</div>
       </div>
       <button class="primary" id="btnSim">Mulai simulasi</button>
     </div>
@@ -397,16 +397,17 @@
 <script>
 "use strict";
 let BANK = null;
-const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", all:"Campuran"};
-const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural"};
-const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
+const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", all:"Campuran"};
+const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural"};
+const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
 
 Promise.all([
   fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
   fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
-  fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
-]).then(([a,b,c])=>{
-  BANK = [...a, ...b, ...c]; renderMenu();
+  fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
+  fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
+]).then(([a,b,c,d])=>{
+  BANK = [...a, ...b, ...c, ...d]; renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
 });
@@ -514,7 +515,7 @@ function pickLeastSeen(pool, k){
 }
 function instance(q){
   const order = shuffle([0,1,2,3]);
-  return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, hot:q.hot, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
+  return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, hot:q.hot, w:q.w ? order.map(i=>q.w[i]) : null, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
 }
 function catStats(cats){
   let n=0, ok=0;
@@ -550,9 +551,9 @@ function renderMenu(){
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
-  ["TWK","tiu","verbal","numerik","figural"].forEach(cat=>{
+  ["TWK","tiu","tkp","verbal","numerik","figural"].forEach(cat=>{
     const isTiu = cat==="tiu";
-    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK") : BANK.filter(q=>q.cat===cat);
+    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat);
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
     const unseen = pool.filter(q=>!store.seen[q.id]).length;
     const row = document.createElement("div");
@@ -597,10 +598,12 @@ function openSession(cfg){
 function startQuiz(cat, sim){
   let qs;
   if(sim){
-    const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), c==="TWK"?12:6);
-    qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural")]);
+    const n = {TWK:8, verbal:5, numerik:5, figural:5, tkp:7};
+    const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), n[c]);
+    qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural"), ...pick("tkp")]);
   } else if(cat==="tiu"){
-    qs = pickLeastSeen(BANK.filter(q=>q.cat!=="TWK"), BANK.filter(q=>q.cat!=="TWK").length);
+    const pool = BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp");
+    qs = pickLeastSeen(pool, pool.length);
   } else {
     const pool = cat==="all" ? BANK : BANK.filter(q=>q.cat===cat);
     qs = pickLeastSeen(pool, pool.length);
@@ -682,8 +685,10 @@ function answer(i){
   const first = session.answers[session.idx]===null;
   session.answers[session.idx] = i;
   const q = session.questions[session.idx];
+  const wSel = q.w ? q.w[i] : null;
+  const isBest = (wSel!==null) ? (wSel===5) : (i===q.a);
   if(!session.review && session.mode!=="sim" && first){
-    store.record(q.cat, i===q.a);
+    store.record(q.cat, isBest);
     store.markSeen(q.id);
     store.touchStreak();
     store.bumpDay();
@@ -697,9 +702,15 @@ function answer(i){
 function showExplain(q){
   const ex = $("explain");
   const sel = session.answers[session.idx];
-  const ok = sel===q.a;
+  const tkp = !!q.w;
+  const wSel = tkp && sel!==null ? q.w[sel] : null;
+  const ok = tkp ? (wSel===5) : (sel===q.a);
   ex.className = "explain " + (ok?"ok":"no");
-  const mark = ok
+  const mark = tkp
+    ? (wSel===5
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21.5 12 17 5.5 21.5 7.5 14 2 9.3 9 9"/></svg> Pilihan terbaik — bernilai 5 dari 5.`
+        : `Bernilai ${wSel!==null?wSel:"–"} dari 5 — masih ada pilihan yang lebih bernilai.`)
+    : ok
     ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Benar.`
     : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Kurang tepat — jawaban: ${LETTERS[q.a]}.`;
   ex.innerHTML = `<div class="verdict">${mark}</div><div>${q.exp}</div>`;
@@ -725,17 +736,17 @@ function renderGrid(){
 /* ---------- dashboard ---------- */
 function renderDash(){
   if(!BANK) return;
-  const tot = catStats(["TWK","verbal","numerik","figural"]);
+  const tot = catStats(["TWK","verbal","numerik","figural","tkp"]);
   const covPct = BANK.length ? Math.round(Object.keys(store.seen).filter(id=>BANK.some(q=>q.id===id)).length/BANK.length*100) : 0;
   const stats = [
-    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi TWK + TIU"},
+    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi TWK + TIU + TKP"},
     {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
     {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
     {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
-  const bars = ["TWK","tiu"].map(cat=>{
+  const bars = ["TWK","tiu","tkp"].map(cat=>{
     const isTiu = cat==="tiu";
     const st = catStats(isTiu ? ["verbal","numerik","figural"] : [cat]);
     const p = st.pct===null ? 0 : st.pct;
@@ -778,10 +789,11 @@ function renderDash(){
     `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${d.label}</em></div>`
   ).join("");
 
-  const ranked = ["TWK","tiu"]
+  const ranked = ["TWK","tiu","tkp"]
     .map(cat=>{
-      const pool = cat==="tiu" ? BANK.filter(q=>q.cat!=="TWK") : BANK.filter(q=>q.cat===cat);
-      return {cat, st:catStats(cat==="tiu"?["verbal","numerik","figural"]:[cat]), pool:pool.length};
+      const cats = cat==="tiu" ? ["verbal","numerik","figural"] : [cat];
+      const pool = cat==="tiu" ? BANK.filter(q=>cats.includes(q.cat)) : BANK.filter(q=>q.cat===cat);
+      return {cat, st:catStats(cats), pool:pool.length};
     })
     .filter(x=>x.st.n>=5)
     .sort((a,b)=>(a.st.pct??100)-(b.st.pct??100));
@@ -958,7 +970,7 @@ const TIPS = {
   tkp: {
     color: "var(--figural)",
     label: "TKP \u2014 Karakteristik Pribadi",
-    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini berfokus latihan TWK & TIU, namun strategi di bawah tetap berguna untuk persiapan TKP.",
+    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini menyediakan 20 butir latihan TKP: tiap pilihan dinilai 1–5, dan targetnya memilih perilaku bernilai 5.",
     cards: [
       {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 64" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
@@ -1071,6 +1083,9 @@ function finish(){
       <td>${d.ok} / ${d.n}</td>
       <td><span class="mini"><span class="bar"><span style="width:${p}%;background:${CAT_COLOR[c]}"></span></span>${p}%</span></td></tr>`;
   });
+  let tkpSum=0, tkpMax=0;
+  session.questions.forEach((q,i)=>{ if(q.w && session.answers[i]!==null){ tkpSum+=q.w[session.answers[i]]; tkpMax+=5; } });
+  if(tkpMax>0) rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan skor TKP sesi ini: <b>${tkpSum}/${tkpMax}</b> — setiap pilihan dinilai 1–5, statistik menghitung pilihan bernilai 5 sebagai benar.</td></tr>`;
   $("resTable").innerHTML = rows;
   if(session.mode!=="sim" && !session.review) store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
