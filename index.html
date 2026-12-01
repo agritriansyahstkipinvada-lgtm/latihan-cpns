@@ -398,7 +398,7 @@
 "use strict";
 let BANK = null;
 const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", all:"Campuran"};
-const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural"};
+const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
 const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
 
 Promise.all([
@@ -551,7 +551,7 @@ function renderMenu(){
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
-  ["TWK","tiu","tkp","verbal","numerik","figural"].forEach(cat=>{
+  ["TWK","tiu","tkp"].forEach(cat=>{
     const isTiu = cat==="tiu";
     const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat);
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
@@ -1076,12 +1076,21 @@ function finish(){
   v.textContent = passed
     ? "Lewat ambang latihan 61%. Pertahankan ritmenya."
     : "Di bawah ambang 61%. Ulangi kategori yang masih merah.";
-  let rows = `<tr><th>Kategori</th><th>Benar / dijawab</th><th style="width:36%">Akurasi</th></tr>`;
+  const grp = {};
   Object.entries(per).forEach(([c,d])=>{
+    const k = c==="TWK" ? "TWK" : (c==="tkp" ? "tkp" : "tiu");
+    grp[k] = grp[k] || {n:0, ok:0};
+    grp[k].n += d.n; grp[k].ok += d.ok;
+  });
+  const GRP_META = {TWK:["TWK — Wawasan Kebangsaan","var(--twk)"], tiu:["TIU — Tes Intelegensia Umum","var(--verbal)"], tkp:["TKP — Karakteristik Pribadi","var(--tkp)"]};
+  let rows = `<tr><th>Kategori</th><th>Benar / dijawab</th><th style="width:36%">Akurasi</th></tr>`;
+  ["TWK","tiu","tkp"].forEach(k=>{
+    const d = grp[k]; if(!d) return;
     const p = Math.round(d.ok/d.n*100);
-    rows += `<tr><td><span class="mini"><span class="dot" style="background:${CAT_COLOR[c]}"></span>${CAT_FULL[c]||c}</span></td>
+    const [label, color] = GRP_META[k];
+    rows += `<tr><td><span class="mini"><span class="dot" style="background:${color}"></span>${label}</span></td>
       <td>${d.ok} / ${d.n}</td>
-      <td><span class="mini"><span class="bar"><span style="width:${p}%;background:${CAT_COLOR[c]}"></span></span>${p}%</span></td></tr>`;
+      <td><span class="mini"><span class="bar"><span style="width:${p}%;background:${color}"></span></span>${p}%</span></td></tr>`;
   });
   let tkpSum=0, tkpMax=0;
   session.questions.forEach((q,i)=>{ if(q.w && session.answers[i]!==null){ tkpSum+=q.w[session.answers[i]]; tkpMax+=5; } });
