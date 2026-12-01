@@ -40,12 +40,12 @@
   button.ghost:hover{color:var(--ink);border-color:var(--border);box-shadow:none}
   button:disabled{opacity:.4;cursor:default;box-shadow:none}
 
-  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-  .wordmark{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .wordmark{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;min-width:0}
   .wordmark .logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
     display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:none}
   .wordmark small{display:block;font-family:"Segoe UI";font-size:11.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
-  .chips{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .chips{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);
     border-radius:999px;padding:6px 13px;font-size:13px;color:var(--muted)}
   .chip b{color:var(--ink)}
@@ -222,6 +222,13 @@
   .tipcard li{position:relative;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink)}
   .tipcard li::before{content:"";position:absolute;left:4px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--border2)}
   .tipcard li b{color:var(--ink)}
+  .chipbtn{cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}
+  .chipbtn:hover{border-color:var(--accent);color:var(--ink)}
+  .herostats{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .hchip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .hchip b{color:var(--ink)}
+  .hotchip{font-size:10.5px;font-weight:600;color:var(--flag);border:1px solid color-mix(in srgb, var(--flag) 40%, var(--border));border-radius:999px;padding:2px 9px;background:color-mix(in srgb, var(--flag) 7%, var(--card));letter-spacing:.03em;vertical-align:1px}
+  .dbar.mut .bar{opacity:.35}
   .tipvis{margin:2px 0 12px}
   .tipvis svg{display:block;width:100%;height:auto;background:var(--card2);border:1px solid var(--border);border-radius:10px}
   .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
@@ -234,7 +241,7 @@
     main{padding:18px 12px 60px}
     .qcard{padding:18px 16px}
     .result-hero{padding:20px}
-    .chips{display:none}
+    .chips{margin-left:0;width:100%;order:3;justify-content:flex-start}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
@@ -247,10 +254,8 @@
     <div class="topbar">
       <div class="wordmark"><span class="logo">CP</span><span>Latihan CPNS<small>Trainer SKD &middot; latihan swasta, bukan soal resmi BKN</small></span></div>
       <div class="chips">
-        <button class="chip" id="btnDash" style="cursor:pointer">📊 <b>Dashboard performa</b></button>
-        <button class="chip" id="btnTips" style="cursor:pointer">💡 <b>Tips &amp; trik</b></button>
-        <span class="chip streak" id="streakChip"></span>
-        <span class="chip" id="bankChip"></span>
+        <button class="chip chipbtn" id="btnDash">📊 <b>Dashboard</b></button>
+        <button class="chip chipbtn" id="btnTips">💡 <b>Tips &amp; trik</b></button>
       </div>
     </div>
 
@@ -258,6 +263,7 @@
       <div class="hero-copy">
         <h2 id="hello">Selamat datang.</h2>
         <p>Pilih kategori untuk latihan bebas dengan pembahasan langsung, atau ambil simulasi berwaktu. Soal yang paling jarang Anda kerjakan selalu dinaikkan ke depan.</p>
+        <div class="herostats" id="heroStats"></div>
       </div>
     </div>
 
@@ -317,7 +323,7 @@
     </div>
 
     <div class="dashcard">
-      <h3>Tren skor latihan terakhir</h3>
+      <h3>Tren skor latihan terakhir <span style="font-weight:400;color:var(--muted);font-size:12.5px">&middot; sesi latihan, di luar simulasi</span></h3>
       <div class="trend" id="dashTrend"></div>
     </div>
 
@@ -391,15 +397,16 @@
 <script>
 "use strict";
 let BANK = null;
-const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", all:"Semua kategori"};
-const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural"};
-const CAT_COLOR = {TWK:"var(--twk)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
+const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", all:"Campuran"};
+const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", verbal:"TKU Verbal", numerik:"TKU Numerik", figural:"TKU Figural"};
+const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
 
 Promise.all([
   fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
-  fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()})
-]).then(([a,b])=>{
-  BANK = [...a, ...b]; renderMenu();
+  fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
+  fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
+]).then(([a,b,c])=>{
+  BANK = [...a, ...b, ...c]; renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
 });
@@ -507,7 +514,7 @@ function pickLeastSeen(pool, k){
 }
 function instance(q){
   const order = shuffle([0,1,2,3]);
-  return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
+  return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, hot:q.hot, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
 }
 function catStats(cats){
   let n=0, ok=0;
@@ -534,15 +541,19 @@ function greeting(){
 function renderMenu(){
   if(!BANK) return;
   $("hello").textContent = greeting();
-  $("bankChip").innerHTML = `<b>${BANK.length}</b> soal`;
   const st = store.streak.count||0;
-  $("streakChip").innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="var(--flag)"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.8-2.6-.8-2.6S17 10 17 13.5A5.5 5.5 0 0 1 6 13.5C6 7.5 12 6.5 12 2z"/></svg> <b>${st} hari</b>&nbsp;beruntun`;
+  const hotTot = BANK.filter(q=>q.hot).length;
+  $("heroStats").innerHTML =
+    `<span class="hchip"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--flag)"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.8-2.6-.8-2.6S17 10 17 13.5A5.5 5.5 0 0 1 6 13.5C6 7.5 12 6.5 12 2z"/></svg> <b>${st}</b>&nbsp;hari beruntun</span>` +
+    `<span class="hchip"><b>${BANK.length}</b>&nbsp;soal siap</span>` +
+    `<span class="hchip">★ <b>${hotTot}</b>&nbsp;soal sering keluar</span>`;
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
-  ["TWK","verbal","numerik","figural"].forEach(cat=>{
-    const pool = BANK.filter(q=>q.cat===cat);
-    const st2 = catStats([cat]);
+  ["TWK","tiu","verbal","numerik","figural"].forEach(cat=>{
+    const isTiu = cat==="tiu";
+    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK") : BANK.filter(q=>q.cat===cat);
+    const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
     const unseen = pool.filter(q=>!store.seen[q.id]).length;
     const row = document.createElement("div");
     row.className = "catrow";
@@ -550,7 +561,7 @@ function renderMenu(){
       <div class="ring">${ringSVG(CAT_COLOR[cat])}<div class="pct">${st2.pct===null?"–":st2.pct+"%"}</div></div>
       <div class="info">
         <h3><span class="dot" style="background:${CAT_COLOR[cat]}"></span>${CAT_FULL[cat]}</h3>
-        <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh`:""}</div>
+        <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh`:""}${pool.some(q=>q.hot)? ` · <span class="hotchip">★ ${pool.filter(q=>q.hot).length} sering keluar</span>`:""}</div>
       </div>
       <div class="act">
         <span class="count">${pool.length} soal</span>
@@ -588,6 +599,8 @@ function startQuiz(cat, sim){
   if(sim){
     const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), c==="TWK"?12:6);
     qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural")]);
+  } else if(cat==="tiu"){
+    qs = pickLeastSeen(BANK.filter(q=>q.cat!=="TWK"), BANK.filter(q=>q.cat!=="TWK").length);
   } else {
     const pool = cat==="all" ? BANK : BANK.filter(q=>q.cat===cat);
     qs = pickLeastSeen(pool, pool.length);
@@ -632,9 +645,9 @@ function renderQ(){
   sp.classList.toggle("hidden", !sk);
   const tp = $("timerPill");
   if(session.mode==="sim"){ tickLabel(); } else { tp.textContent = "Mode latihan"; tp.classList.remove("low"); }
-  $("catchip").textContent = q.cat.toUpperCase();
+  $("catchip").textContent = (q.cat==="TWK"||q.cat==="all") ? q.cat.toUpperCase() : ({"verbal":"TIU · Verbal","numerik":"TIU · Numerik","figural":"TIU · Figural"}[q.cat]||q.cat.toUpperCase());
   $("catchip").style.background = CAT_COLOR[q.cat];
-  $("qnum").textContent = `Soal ${session.idx+1} dari ${session.questions.length} · #${q.id}`;
+  $("qnum").innerHTML = `Soal ${session.idx+1} dari ${session.questions.length} · #${q.id}` + (q.hot ? ` · <span class="hotchip">★ sering keluar</span>` : "");
   $("qtext").innerHTML = renderRich(q.q);
   const opts = $("opts"); opts.innerHTML = "";
   const answered = session.answers[session.idx]!==null;
@@ -669,7 +682,7 @@ function answer(i){
   const first = session.answers[session.idx]===null;
   session.answers[session.idx] = i;
   const q = session.questions[session.idx];
-  if(!session.review && first){
+  if(!session.review && session.mode!=="sim" && first){
     store.record(q.cat, i===q.a);
     store.markSeen(q.id);
     store.touchStreak();
@@ -714,20 +727,17 @@ function renderDash(){
   if(!BANK) return;
   const tot = catStats(["TWK","verbal","numerik","figural"]);
   const covPct = BANK.length ? Math.round(Object.keys(store.seen).filter(id=>BANK.some(q=>q.id===id)).length/BANK.length*100) : 0;
-  const sims = store.log.filter(l=>l.mode==="sim");
-  const lastSim = sims.length ? sims[sims.length-1] : null;
   const stats = [
-    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi keseluruhan"},
+    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi TWK + TIU"},
     {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
     {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
     {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
-    {v: sims.length, k:"Simulasi selesai"},
-    {v: lastSim ? lastSim.pct+"<small>%</small>" : "–", k:"Skor simulasi akhir"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
-  const bars = ["TWK","verbal","numerik","figural"].map(cat=>{
-    const st = catStats([cat]);
+  const bars = ["TWK","tiu"].map(cat=>{
+    const isTiu = cat==="tiu";
+    const st = catStats(isTiu ? ["verbal","numerik","figural"] : [cat]);
     const p = st.pct===null ? 0 : st.pct;
     const label = st.pct===null ? "belum" : `${st.ok}/${st.n} · ${st.pct}%`;
     return `<div class="dbar">
@@ -768,13 +778,16 @@ function renderDash(){
     `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${d.label}</em></div>`
   ).join("");
 
-  const ranked = ["TWK","verbal","numerik","figural"]
-    .map(cat=>({cat, st:catStats([cat]), pool:BANK.filter(q=>q.cat===cat).length}))
+  const ranked = ["TWK","tiu"]
+    .map(cat=>{
+      const pool = cat==="tiu" ? BANK.filter(q=>q.cat!=="TWK") : BANK.filter(q=>q.cat===cat);
+      return {cat, st:catStats(cat==="tiu"?["verbal","numerik","figural"]:[cat]), pool:pool.length};
+    })
     .filter(x=>x.st.n>=5)
     .sort((a,b)=>(a.st.pct??100)-(b.st.pct??100));
   const f = $("dashFocus");
   if(!ranked.length){
-    f.innerHTML = `<div class="empty">Kerjakan setidaknya lima soal per kategori, lalu saya tunjukkan kategori mana yang paling perlu dilatih.</div>`;
+    f.innerHTML = `<div class="empty">Kerjakan setidaknya lima soal per kategori, lalu saya tunjukkan bagian mana yang paling perlu dilatih.</div>`;
   } else {
     const w = ranked[0];
     const diff = ranked.length>1 ? ranked[ranked.length-1].st.pct - w.st.pct : null;
@@ -1059,7 +1072,7 @@ function finish(){
       <td><span class="mini"><span class="bar"><span style="width:${p}%;background:${CAT_COLOR[c]}"></span></span>${p}%</span></td></tr>`;
   });
   $("resTable").innerHTML = rows;
-  store.logSession(session.catKey, session.mode, pct, ok, total, per);
+  if(session.mode!=="sim" && !session.review) store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
   if(passed) confetti();
 }
