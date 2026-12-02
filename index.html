@@ -274,8 +274,8 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--flag)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
       </div>
       <div>
-        <h3>Simulasi SKD &middot; 30 soal, 30 menit</h3>
-        <div class="sub">Campuran TWK, TIU, dan TKP dengan papan skor per kategori di akhir. SKD asli: 110 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 45), nilai maks 550, passing grade 305.</div>
+        <h3>Simulasi SKD &middot; 110 soal, 100 menit</h3>
+        <div class="sub">Campuran TWK, TIU, dan TKP mengikuti komposisi SKD (30/35/45), lengkap dengan perkiraan nilai akhir. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
       </div>
       <button class="primary" id="btnSim">Mulai simulasi</button>
     </div>
@@ -598,7 +598,7 @@ function openSession(cfg){
 function startQuiz(cat, sim){
   let qs;
   if(sim){
-    const n = {TWK:8, verbal:5, numerik:5, figural:5, tkp:7};
+    const n = {TWK:30, verbal:10, numerik:15, figural:10, tkp:45};
     const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), n[c]);
     qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural"), ...pick("tkp")]);
   } else if(cat==="tiu"){
@@ -612,9 +612,9 @@ function startQuiz(cat, sim){
   const label = sim ? "Simulasi SKD" : (cat==="all" ? "Latihan singkat" : CAT_FULL[cat]);
   localStorage.setItem("cpns_last_v1", JSON.stringify({
     cat, sim, label,
-    meta: sim ? "30 soal · 30 menit" : `${qs.length} soal · ${CAT_LABEL[cat]||"campuran"}`
+    meta: sim ? "110 soal · 100 menit" : `${qs.length} soal · ${CAT_LABEL[cat]||"campuran"}`
   }));
-  openSession({mode: sim?"sim":"drill", catLabel:label, catKey:cat, questions:qs, timeLeft: sim?30*60:null});
+  openSession({mode: sim?"sim":"drill", catLabel:label, catKey:cat, questions:qs, timeLeft: sim?100*60:null});
 }
 function tick(){
   session.timeLeft--;
@@ -1095,6 +1095,16 @@ function finish(){
   let tkpSum=0, tkpMax=0;
   session.questions.forEach((q,i)=>{ if(q.w && session.answers[i]!==null){ tkpSum+=q.w[session.answers[i]]; tkpMax+=5; } });
   if(tkpMax>0) rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan skor TKP sesi ini: <b>${tkpSum}/${tkpMax}</b> — setiap pilihan dinilai 1–5, statistik menghitung pilihan bernilai 5 sebagai benar.</td></tr>`;
+  if(session.mode==="sim"){
+    let twkOk=0, tiuOk=0;
+    session.questions.forEach((q,i)=>{
+      const a=session.answers[i]; if(a===null) return;
+      if(q.cat==="TWK"){ if(a===q.a) twkOk++; }
+      else if(q.cat!=="tkp"){ if(a===q.a) tiuOk++; }
+    });
+    const est = twkOk*5 + tiuOk*5 + tkpSum;
+    rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${est}/550</b> (TWK ${twkOk}&times;5 + TIU ${tiuOk}&times;5 + TKP ${tkpSum}/225) &middot; ambang lulus: TWK 65 &middot; TIU 80 &middot; TKP 166 &middot; total 305.</td></tr>`;
+  }
   $("resTable").innerHTML = rows;
   if(session.mode!=="sim" && !session.review) store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
