@@ -1,22 +1,952 @@
 [
-{"id":"TKP01","cat":"tkp","q":"Atasan memberi tugas tambahan yang mendesak, padahal Anda sedang menyelesaikan pekerjaan dengan tenggat hari ini juga. Sikap Anda...","opts":["Menolak halus tugas tambahan agar pekerjaan lama beres","Menyampaikan kondisi beban kerja, meminta arahan prioritas, lalu mengerjakan keduanya sesuai urutan","Mengerjakan keduanya diam-diam tanpa memberi tahu siapa pun","Menunggu atasan menyadari sendiri pekerjaan yang tertunda"],"a":1,"w":[3,5,2,2],"exp":"Nilai mutu dan orientasi hasil: komunikasi dini tentang prioritas menjaga kedua pekerjaan selesai; menolak atau diam membuat salah satu pekerjaan gagal."},
-{"id":"TKP02","cat":"tkp","q":"Anda melihat rekan sejawat sering memakai kendaraan dinas untuk urusan pribadi. Sikap Anda...","opts":["Ikut menumpang karena kesempatan sama-sama ada","Mengingatkan secara personal bahwa itu melanggar ketentuan","Melaporkan sesuai prosedur kepada pejabat yang berwenang","Diam saja agar hubungan kerja tetap baik"],"a":2,"w":[1,3,5,2],"exp":"Nilai antikorupsi: penyala­han penggunaan sarana negara dilaporkan lewat saluran resmi; mengingatkan boleh, tetapi pelaporan prosedural yang mencegah berulang."},
-{"id":"TKP03","cat":"tkp","q":"Saat antrean layanan sedang padat, seorang lanjut usia tampak kebingungan mengisi formulir. Anda...","opts":["Membantu menyelesaikan formulirnya meski belum gilirannya","Menyuruhnya membaca petunjuk yang terpampang","Membiarkannya karena semua warga harus setara dalam antrean","Memintanya kembali di hari lain saat antrean tidak ramai"],"a":0,"w":[5,2,3,1],"exp":"Nilai pelayanan: membantu kelompok rentan tanpa merugikan antrean lain mencerminkan pelayanan publik yang humas dan berorientasi masyarakat."},
-{"id":"TKP04","cat":"tkp","q":"Dalam rapat, rekan kerja menyalahkan Anda di depan peserta atas kesalahan yang sebenarnya berasal dari bagiannya. Anda...","opts":["Menjelaskan tenang dengan data alur pekerjaan yang sebenarnya","Membalas menyalahkannya lebih keras agar tidak kalah","Keluar ruangan karena merasa tidak dihargai","Menyerahkan sepenuhnya pada atasan untuk memutuskan"],"a":0,"w":[5,1,1,3],"exp":"Kolaborasi dan keteladanan: klarifikasi berbasis fakta tanpa menyerang pribadi menyelesaikan masalah dan menjaga suasana kerja."},
-{"id":"TKP05","cat":"tkp","q":"Usulan Anda di rapat ditolak, tetapi minggu berikutnya ide serupa dari rekan lain diterima. Anda...","opts":["Menyampaikan bahwa ide itu awalnya milik Anda dan menuntut pengakuan","Tetap mendukung penuh pelaksanaan ide tersebut demi hasil tim","Mundur dari tim karena merasa tidak dihargai","Mengerjakan separuh saja karena tidak sesuai keinginan"],"a":1,"w":[2,5,1,2],"exp":"Loyalitas dan orientasi hasil: kepentingan layanan di atas ego; pengakuan pribadi tidak boleh menghambat pekerjaan organisasi."},
-{"id":"TKP06","cat":"tkp","q":"Kinerja tim Anda menurun karena salah satu anggota sering absen tanpa keterangan jelas. Anda...","opts":["Melaporkan langsung kepada atasan agar ia ditegur","Mengambil alih seluruh tugasnya agar target tetap tercapai","Mengajaknya bicara empat mata untuk mengetahui kendala dan mencari solusi","Membiarkannya karena bukan wewenang Anda menegur"],"a":2,"w":[3,2,5,1],"exp":"Kolaborasi: pendekatan person-to-person menyelesaikan akar masalah; pelaporan bisa menyusul bila tidak ada perbaikan."},
-{"id":"TKP07","cat":"tkp","q":"Seorang warga mengomel karena layanan lambat, padahal Anda bukan petugas di loket tersebut. Anda...","opts":["Menjelaskan bahwa urusan itu bukan bagian Anda","Mendengarkan keluhannya, membantu arahkan, dan menyampaikan masukan ke petugas terkait","Memintanya mengantre ulang dari awal","Sambil menonton karena itu wajar di kantor pemerintah"],"a":1,"w":[1,5,2,1],"exp":"Pelayanan publik: ASN adalah wajah institusi di mana pun berada; mendengarkan dan mengarahkan menenangkan warga sekaligus memperbaiki layanan."},
-{"id":"TKP08","cat":"tkp","q":"Anda menemukan prosedur di unit kerja Anda membuat layanan jadi lambat. Sikap Anda...","opts":["Mengikuti prosedur itu saja karena aturan tetap aturan","Mengubah langkah kerja diam-diam agar lebih cepat","Menyusun usulan penyederhanaan beserta datanya untuk atasan","Sering mengeluh kepada rekan kerja saja"],"a":2,"w":[2,1,5,1],"exp":"Nilai mutu: perbaikan proses disampaikan melalui jalur resmi dengan data; mengubah prosedur sendirian justru melanggar ketentuan."},
-{"id":"TKP09","cat":"tkp","q":"Tugas hari itu sudah selesai lebih cepat dan masih ada waktu kerja tersisa. Anda...","opts":["Mengistirahatkan diri penuh karena target sudah tercapai","Membuka media sosial sampai jam pulang","Menawarkan bantuan ke rekan yang sedang padat atau merapikan arsip unit","Meminta pulang lebih awal"],"a":2,"w":[2,1,5,1],"exp":"Orientasi hasil dan dedikasi: sisa waktu dipakai untuk produktivitas unit, bukan untuk diri sendiri."},
-{"id":"TKP10","cat":"tkp","q":"Anda dipasangkan dengan mentor pembimbing yang usianya lebih muda dari Anda. Sikap Anda...","opts":["Mengikuti proses bimbingan dengan hormat dan aktif bertanya","Merasa malu dan menghindari sesi bimbingan","Menegaskan pengalaman Anda agar tidak diarahkan","Hadir tapi pasif sampai masa bimbingan selesai"],"a":0,"w":[5,1,1,2],"exp":"Kolaborasi dan kerendahan hati: hierarki keilmuan bukan soal usia; keterbukaan belajar mempercepat kompetensi Anda."},
-{"id":"TKP11","cat":"tkp","q":"Setelah publikasi data kinerja unit, Anda menemukan satu angka yang keliru dan menguntungkan unit Anda. Anda...","opts":["Membiarkannya karena tak banyak yang memperhatikan","Segera melaporkan kekeliruan pada atasan dan mengusulkan koreksi terbuka","Mengoreksi diam-diam di berkas tanpa memberi tahu siapa pun","Menunggu ada yang mempertanyakannya baru jujur"],"a":1,"w":[1,5,2,1],"exp":"Antikorupsi dan integritas: koreksi transparan menjaga kepercayaan publik; kekeliruan yang menguntungkan justru paling perlu segera diakui."},
-{"id":"TKP12","cat":"tkp","q":"Daerah tempat unit Anda bekerja terdampak banjir dan butuh tenaga sukarela akhir pekan ini. Anda...","opts":["Ikut serta membantu sesuai kemampuan karena kemanusiaan adalah prioritas","Mengikuti hanya jika diperintah atasan","Menolak karena itu bukan tugas kedinasan Anda","Ikut sebentar lalu pergi saat media sudah tidak merekam"],"a":0,"w":[5,3,1,1],"exp":"Nasionalisme dan kepedulian: kehadiran tulus dalam kemanusiaan mencerminkan pengabdian, bukan pencitraan."},
-{"id":"TKP13","cat":"tkp","q":"Atasan meminta ringkasan data yang belum Anda kuasai, dikumpulkan malam ini. Anda...","opts":["Mengisi data perkiraan agar cepat selesai","Mempelajari cepat sumber resminya, menyampaikan batasan data, dan meminta arahan bila perlu","Menolak karena bukan keahlian Anda","Menyerahkan berkas mentah tanpa diolah"],"a":1,"w":[1,5,2,2],"exp":"Mutu dan komitmen: jujur pada keterbatasan sambil berupaya maksimal menjaga kualitas keputusan atasan."},
-{"id":"TKP14","cat":"tkp","q":"Anda merasa hasil kerja Anda selalu melebihi standar, tetapi penilaian kinerja terakhir memuaskan biasa saja. Anda...","opts":["Memprotes atasan bahwa penilaian itu tidak adil","Meminta umpan balik rinci dan menyusun rencana perbaikan yang terukur","Pasrah dan bekerja seperti biasa saja","Meminta pindah ke unit yang penilaiannya lebih lunak"],"a":1,"w":[1,5,2,2],"exp":"Orientasi mutu: umpan balik adalah data, bukan serangan; rencana perbaikan terukur lebih membangun karier daripada protes."},
-{"id":"TKP15","cat":"tkp","q":"Tim Anda ditugaskan bekerja sama dengan unit lain yang gaya kerjanya sangat berbeda. Anda...","opts":["Menuntut mengikuti cara unit Anda agar nyaman","Menginisiasi kesepakatan alur kerja bersama di awal dan menyalur, peran tiap pihak","Bekerja sendiri bagian Anda saja tanpa koordinasi","Mengeluh pada atasan bahwa unit lain sulit"],"a":1,"w":[1,5,2,1],"exp":"Kolaborasi: kesepakatan di awal mencegah konflik; perbedaan gaya dikelola lewat komunikasi, bukan penghindaran."},
-{"id":"TKP16","cat":"tkp","q":"Anda mendapat penugasan di unit terpencil sesuai kebutuhan organisasi. Sikap Anda...","opts":["Menerima dan melayani sepenuhnya karena itu kebutuhan negara","Menerima sambil mencari jalan mutasi secepatnya","Meminta pertimbangan ulang dengan alasan keluarga","Menerima namun bekerja minimum saja"],"a":0,"w":[5,2,3,1],"exp":"Loyalitas dan nasionalisme: kesediaan bertugas di mana pun dibutuhkan adalah bukti pengabdian ASN."},
-{"id":"TKP17","cat":"tkp","q":"Seorang rekan rutin membitawarkan tugasnya kepada Anda hingga beban Anda menumpuk. Anda...","opts":["Terus membantu karena takut dianggap buruk","Menolak keras dan tidak mau berhubungan lagi","Membantu seperlunya di luar tugas utama sambil mendorongnya menyelesaikan sendiri","Melaporkannya langsung tanpa bicara baik-baik"],"a":2,"w":[2,3,5,3],"exp":"Kolaborasi sehat: tolong-menolong ada batasnya; mendorong kemandirian rekan menjaga kinerja tim jangka panjang."},
-{"id":"TKP18","cat":"tkp","q":"Isu negatif tentang instansi Anda viral di media sosial, dan Anda mengetahui konteks sebenarnya. Anda...","opts":["Ikut berkomentar menyalahkan instansi agar terlihat netral","Membagikan klarifikasi resmi yang diterbitkan juru bicara","Ikut berdebat secara personal dengan para pengkritik","Menghapus akun agar tidak dilibatkan"],"a":1,"w":[1,5,2,2],"exp":"Loyalitas dan keteladanan: menyebarkan informasi resmi, bukan menambah kegaduhan; opini pribadi di ruang publik harus menjaga nama institusi."},
-{"id":"TKP19","cat":"tkp","q":"Seorang vendor yang mengikuti pengadaan menawarkan Anda amplop berisi uang untuk memuluskan penawarannya. Anda...","opts":["Menolak tegas, mencatat, dan melaporkan percobaan suap tersebut","Menolaknya secara pribadi tanpa melaporkan siapa pun","Menerima karena nilainya kecil dan tidak merugikan siapa pun","Menerima lalu menyedekahkannya agar tidak dinikmati pribadi"],"a":0,"w":[5,3,1,1],"exp":"Antikorupsi: menolak saja tidak cukup; pelaporan memutus praktik suap dan melindungi proses pengadaan."},
-{"id":"TKP20","cat":"tkp","q":"Anda melihat banyak pekerjaan unit yang berulang dan bisa diotomasi sederhana. Anda...","opts":["Membiarkannya karena pekerjaan sudah berjalan bertahun-tahun","Mempelajari caranya, membuat contoh, dan mengusulkannya kepada atasan","Membuatnya untuk diri sendiri tanpa membagi ke tim","Menyarankan rekan lain yang lebih pandai komputer untuk melakukannya"],"a":1,"w":[1,5,2,2],"exp":"Orientasi mutu dan inovasi: inisiatif perbaikan dibawa lewat jalur resmi dengan contoh nyata agar bermanfaat luas."}
+ {
+  "id": "TKP01",
+  "cat": "tkp",
+  "q": "Atasan memberi tugas tambahan yang mendesak, padahal Anda sedang menyelesaikan pekerjaan dengan tenggat hari ini juga. Sikap Anda...",
+  "opts": [
+   "Menolak halus tugas tambahan agar pekerjaan lama beres",
+   "Menyampaikan kondisi beban kerja, meminta arahan prioritas, lalu mengerjakan keduanya sesuai urutan",
+   "Mengerjakan keduanya diam-diam tanpa memberi tahu siapa pun",
+   "Menunggu atasan menyadari sendiri pekerjaan yang tertunda"
+  ],
+  "a": 1,
+  "w": [
+   3,
+   5,
+   2,
+   2
+  ],
+  "exp": "Nilai mutu dan orientasi hasil: komunikasi dini tentang prioritas menjaga kedua pekerjaan selesai; menolak atau diam membuat salah satu pekerjaan gagal."
+ },
+ {
+  "id": "TKP02",
+  "cat": "tkp",
+  "q": "Anda melihat rekan sejawat sering memakai kendaraan dinas untuk urusan pribadi. Sikap Anda...",
+  "opts": [
+   "Ikut menumpang karena kesempatan sama-sama ada",
+   "Mengingatkan secara personal bahwa itu melanggar ketentuan",
+   "Melaporkan sesuai prosedur kepada pejabat yang berwenang",
+   "Diam saja agar hubungan kerja tetap baik"
+  ],
+  "a": 2,
+  "w": [
+   1,
+   3,
+   5,
+   2
+  ],
+  "exp": "Nilai antikorupsi: penyala­han penggunaan sarana negara dilaporkan lewat saluran resmi; mengingatkan boleh, tetapi pelaporan prosedural yang mencegah berulang."
+ },
+ {
+  "id": "TKP03",
+  "cat": "tkp",
+  "q": "Saat antrean layanan sedang padat, seorang lanjut usia tampak kebingungan mengisi formulir. Anda...",
+  "opts": [
+   "Membantu menyelesaikan formulirnya meski belum gilirannya",
+   "Menyuruhnya membaca petunjuk yang terpampang",
+   "Membiarkannya karena semua warga harus setara dalam antrean",
+   "Memintanya kembali di hari lain saat antrean tidak ramai"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   2,
+   3,
+   1
+  ],
+  "exp": "Nilai pelayanan: membantu kelompok rentan tanpa merugikan antrean lain mencerminkan pelayanan publik yang humas dan berorientasi masyarakat."
+ },
+ {
+  "id": "TKP04",
+  "cat": "tkp",
+  "q": "Dalam rapat, rekan kerja menyalahkan Anda di depan peserta atas kesalahan yang sebenarnya berasal dari bagiannya. Anda...",
+  "opts": [
+   "Menjelaskan tenang dengan data alur pekerjaan yang sebenarnya",
+   "Membalas menyalahkannya lebih keras agar tidak kalah",
+   "Keluar ruangan karena merasa tidak dihargai",
+   "Menyerahkan sepenuhnya pada atasan untuk memutuskan"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   1,
+   1,
+   3
+  ],
+  "exp": "Kolaborasi dan keteladanan: klarifikasi berbasis fakta tanpa menyerang pribadi menyelesaikan masalah dan menjaga suasana kerja."
+ },
+ {
+  "id": "TKP05",
+  "cat": "tkp",
+  "q": "Usulan Anda di rapat ditolak, tetapi minggu berikutnya ide serupa dari rekan lain diterima. Anda...",
+  "opts": [
+   "Menyampaikan bahwa ide itu awalnya milik Anda dan menuntut pengakuan",
+   "Tetap mendukung penuh pelaksanaan ide tersebut demi hasil tim",
+   "Mundur dari tim karena merasa tidak dihargai",
+   "Mengerjakan separuh saja karena tidak sesuai keinginan"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   1,
+   2
+  ],
+  "exp": "Loyalitas dan orientasi hasil: kepentingan layanan di atas ego; pengakuan pribadi tidak boleh menghambat pekerjaan organisasi."
+ },
+ {
+  "id": "TKP06",
+  "cat": "tkp",
+  "q": "Kinerja tim Anda menurun karena salah satu anggota sering absen tanpa keterangan jelas. Anda...",
+  "opts": [
+   "Melaporkan langsung kepada atasan agar ia ditegur",
+   "Mengambil alih seluruh tugasnya agar target tetap tercapai",
+   "Mengajaknya bicara empat mata untuk mengetahui kendala dan mencari solusi",
+   "Membiarkannya karena bukan wewenang Anda menegur"
+  ],
+  "a": 2,
+  "w": [
+   3,
+   2,
+   5,
+   1
+  ],
+  "exp": "Kolaborasi: pendekatan person-to-person menyelesaikan akar masalah; pelaporan bisa menyusul bila tidak ada perbaikan."
+ },
+ {
+  "id": "TKP07",
+  "cat": "tkp",
+  "q": "Seorang warga mengomel karena layanan lambat, padahal Anda bukan petugas di loket tersebut. Anda...",
+  "opts": [
+   "Menjelaskan bahwa urusan itu bukan bagian Anda",
+   "Mendengarkan keluhannya, membantu arahkan, dan menyampaikan masukan ke petugas terkait",
+   "Memintanya mengantre ulang dari awal",
+   "Sambil menonton karena itu wajar di kantor pemerintah"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Pelayanan publik: ASN adalah wajah institusi di mana pun berada; mendengarkan dan mengarahkan menenangkan warga sekaligus memperbaiki layanan."
+ },
+ {
+  "id": "TKP08",
+  "cat": "tkp",
+  "q": "Anda menemukan prosedur di unit kerja Anda membuat layanan jadi lambat. Sikap Anda...",
+  "opts": [
+   "Mengikuti prosedur itu saja karena aturan tetap aturan",
+   "Mengubah langkah kerja diam-diam agar lebih cepat",
+   "Menyusun usulan penyederhanaan beserta datanya untuk atasan",
+   "Sering mengeluh kepada rekan kerja saja"
+  ],
+  "a": 2,
+  "w": [
+   2,
+   1,
+   5,
+   1
+  ],
+  "exp": "Nilai mutu: perbaikan proses disampaikan melalui jalur resmi dengan data; mengubah prosedur sendirian justru melanggar ketentuan."
+ },
+ {
+  "id": "TKP09",
+  "cat": "tkp",
+  "q": "Tugas hari itu sudah selesai lebih cepat dan masih ada waktu kerja tersisa. Anda...",
+  "opts": [
+   "Mengistirahatkan diri penuh karena target sudah tercapai",
+   "Membuka media sosial sampai jam pulang",
+   "Menawarkan bantuan ke rekan yang sedang padat atau merapikan arsip unit",
+   "Meminta pulang lebih awal"
+  ],
+  "a": 2,
+  "w": [
+   2,
+   1,
+   5,
+   1
+  ],
+  "exp": "Orientasi hasil dan dedikasi: sisa waktu dipakai untuk produktivitas unit, bukan untuk diri sendiri."
+ },
+ {
+  "id": "TKP10",
+  "cat": "tkp",
+  "q": "Anda dipasangkan dengan mentor pembimbing yang usianya lebih muda dari Anda. Sikap Anda...",
+  "opts": [
+   "Mengikuti proses bimbingan dengan hormat dan aktif bertanya",
+   "Merasa malu dan menghindari sesi bimbingan",
+   "Menegaskan pengalaman Anda agar tidak diarahkan",
+   "Hadir tapi pasif sampai masa bimbingan selesai"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   1,
+   1,
+   2
+  ],
+  "exp": "Kolaborasi dan kerendahan hati: hierarki keilmuan bukan soal usia; keterbukaan belajar mempercepat kompetensi Anda."
+ },
+ {
+  "id": "TKP11",
+  "cat": "tkp",
+  "q": "Setelah publikasi data kinerja unit, Anda menemukan satu angka yang keliru dan menguntungkan unit Anda. Anda...",
+  "opts": [
+   "Membiarkannya karena tak banyak yang memperhatikan",
+   "Segera melaporkan kekeliruan pada atasan dan mengusulkan koreksi terbuka",
+   "Mengoreksi diam-diam di berkas tanpa memberi tahu siapa pun",
+   "Menunggu ada yang mempertanyakannya baru jujur"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Antikorupsi dan integritas: koreksi transparan menjaga kepercayaan publik; kekeliruan yang menguntungkan justru paling perlu segera diakui."
+ },
+ {
+  "id": "TKP12",
+  "cat": "tkp",
+  "q": "Daerah tempat unit Anda bekerja terdampak banjir dan butuh tenaga sukarela akhir pekan ini. Anda...",
+  "opts": [
+   "Ikut serta membantu sesuai kemampuan karena kemanusiaan adalah prioritas",
+   "Mengikuti hanya jika diperintah atasan",
+   "Menolak karena itu bukan tugas kedinasan Anda",
+   "Ikut sebentar lalu pergi saat media sudah tidak merekam"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   3,
+   1,
+   1
+  ],
+  "exp": "Nasionalisme dan kepedulian: kehadiran tulus dalam kemanusiaan mencerminkan pengabdian, bukan pencitraan."
+ },
+ {
+  "id": "TKP13",
+  "cat": "tkp",
+  "q": "Atasan meminta ringkasan data yang belum Anda kuasai, dikumpulkan malam ini. Anda...",
+  "opts": [
+   "Mengisi data perkiraan agar cepat selesai",
+   "Mempelajari cepat sumber resminya, menyampaikan batasan data, dan meminta arahan bila perlu",
+   "Menolak karena bukan keahlian Anda",
+   "Menyerahkan berkas mentah tanpa diolah"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Mutu dan komitmen: jujur pada keterbatasan sambil berupaya maksimal menjaga kualitas keputusan atasan."
+ },
+ {
+  "id": "TKP14",
+  "cat": "tkp",
+  "q": "Anda merasa hasil kerja Anda selalu melebihi standar, tetapi penilaian kinerja terakhir memuaskan biasa saja. Anda...",
+  "opts": [
+   "Memprotes atasan bahwa penilaian itu tidak adil",
+   "Meminta umpan balik rinci dan menyusun rencana perbaikan yang terukur",
+   "Pasrah dan bekerja seperti biasa saja",
+   "Meminta pindah ke unit yang penilaiannya lebih lunak"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Orientasi mutu: umpan balik adalah data, bukan serangan; rencana perbaikan terukur lebih membangun karier daripada protes."
+ },
+ {
+  "id": "TKP15",
+  "cat": "tkp",
+  "q": "Tim Anda ditugaskan bekerja sama dengan unit lain yang gaya kerjanya sangat berbeda. Anda...",
+  "opts": [
+   "Menuntut mengikuti cara unit Anda agar nyaman",
+   "Menginisiasi kesepakatan alur kerja bersama di awal dan menyalur, peran tiap pihak",
+   "Bekerja sendiri bagian Anda saja tanpa koordinasi",
+   "Mengeluh pada atasan bahwa unit lain sulit"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Kolaborasi: kesepakatan di awal mencegah konflik; perbedaan gaya dikelola lewat komunikasi, bukan penghindaran."
+ },
+ {
+  "id": "TKP16",
+  "cat": "tkp",
+  "q": "Anda mendapat penugasan di unit terpencil sesuai kebutuhan organisasi. Sikap Anda...",
+  "opts": [
+   "Menerima dan melayani sepenuhnya karena itu kebutuhan negara",
+   "Menerima sambil mencari jalan mutasi secepatnya",
+   "Meminta pertimbangan ulang dengan alasan keluarga",
+   "Menerima namun bekerja minimum saja"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   2,
+   3,
+   1
+  ],
+  "exp": "Loyalitas dan nasionalisme: kesediaan bertugas di mana pun dibutuhkan adalah bukti pengabdian ASN."
+ },
+ {
+  "id": "TKP17",
+  "cat": "tkp",
+  "q": "Seorang rekan rutin membitawarkan tugasnya kepada Anda hingga beban Anda menumpuk. Anda...",
+  "opts": [
+   "Terus membantu karena takut dianggap buruk",
+   "Menolak keras dan tidak mau berhubungan lagi",
+   "Membantu seperlunya di luar tugas utama sambil mendorongnya menyelesaikan sendiri",
+   "Melaporkannya langsung tanpa bicara baik-baik"
+  ],
+  "a": 2,
+  "w": [
+   2,
+   3,
+   5,
+   3
+  ],
+  "exp": "Kolaborasi sehat: tolong-menolong ada batasnya; mendorong kemandirian rekan menjaga kinerja tim jangka panjang."
+ },
+ {
+  "id": "TKP18",
+  "cat": "tkp",
+  "q": "Isu negatif tentang instansi Anda viral di media sosial, dan Anda mengetahui konteks sebenarnya. Anda...",
+  "opts": [
+   "Ikut berkomentar menyalahkan instansi agar terlihat netral",
+   "Membagikan klarifikasi resmi yang diterbitkan juru bicara",
+   "Ikut berdebat secara personal dengan para pengkritik",
+   "Menghapus akun agar tidak dilibatkan"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Loyalitas dan keteladanan: menyebarkan informasi resmi, bukan menambah kegaduhan; opini pribadi di ruang publik harus menjaga nama institusi."
+ },
+ {
+  "id": "TKP19",
+  "cat": "tkp",
+  "q": "Seorang vendor yang mengikuti pengadaan menawarkan Anda amplop berisi uang untuk memuluskan penawarannya. Anda...",
+  "opts": [
+   "Menolak tegas, mencatat, dan melaporkan percobaan suap tersebut",
+   "Menolaknya secara pribadi tanpa melaporkan siapa pun",
+   "Menerima karena nilainya kecil dan tidak merugikan siapa pun",
+   "Menerima lalu menyedekahkannya agar tidak dinikmati pribadi"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   3,
+   1,
+   1
+  ],
+  "exp": "Antikorupsi: menolak saja tidak cukup; pelaporan memutus praktik suap dan melindungi proses pengadaan."
+ },
+ {
+  "id": "TKP20",
+  "cat": "tkp",
+  "q": "Anda melihat banyak pekerjaan unit yang berulang dan bisa diotomasi sederhana. Anda...",
+  "opts": [
+   "Membiarkannya karena pekerjaan sudah berjalan bertahun-tahun",
+   "Mempelajari caranya, membuat contoh, dan mengusulkannya kepada atasan",
+   "Membuatnya untuk diri sendiri tanpa membagi ke tim",
+   "Menyarankan rekan lain yang lebih pandai komputer untuk melakukannya"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Orientasi mutu dan inovasi: inisiatif perbaikan dibawa lewat jalur resmi dengan contoh nyata agar bermanfaat luas."
+ },
+ {
+  "id": "TKP21",
+  "cat": "tkp",
+  "q": "Laporan yang menurut Anda sudah baik diminta dikerjakan ulang oleh atasan. Sikap Anda...",
+  "opts": [
+   "Protes karena pekerjaan sudah sesuai standar",
+   "Mengerjakan ulang sambil mencari tahu bagian yang kurang memuaskan",
+   "Mengerjakan ulang setengah saja agar cepat",
+   "Meminta rekan lain yang lebih pandai mengerjakannya"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   1,
+   2
+  ],
+  "exp": "Mutu dan komitmen: permintaan ulang adalah masukan; mencari akar ketidakpuasan menghasilkan pekerjaan yang lebih baik."
+ },
+ {
+  "id": "TKP22",
+  "cat": "tkp",
+  "q": "Anda menemukan kesalahan kecil dari rekan yang belum disadari siapa pun dan tidak berdampak langsung. Anda...",
+  "opts": [
+   "Diam karena dampaknya kecil",
+   "Menyebarkannya ke rekan lain agar diketahui",
+   "Mengingatkannya langsung agar segera diperbaiki dan tidak terulang",
+   "Membiarkan atasan menemukannya sendiri"
+  ],
+  "a": 2,
+  "w": [
+   1,
+   1,
+   5,
+   2
+  ],
+  "exp": "Integritas dan kolaborasi: koreksi langsung yang santun menyelesaikan masalah paling cepat tanpa mempermalukan siapa pun."
+ },
+ {
+  "id": "TKP23",
+  "cat": "tkp",
+  "q": "Aplikasi layanan unit Anda sering error dan komplain warga meningkat. Anda...",
+  "opts": [
+   "Menunggu teknisi pusat memperbaiki",
+   "Mencatat pola kendala, mengusulkan solusi sementara, dan menginformasikan kepada pengguna",
+   "Menyalahkan sistem ke unit lain di depan warga",
+   "Menutup layanan online sampai normal"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Pelayanan dan mutu: mengelola krisis layanan dengan data, solusi sementara, dan komunikasi terbuka kepada pengguna."
+ },
+ {
+  "id": "TKP24",
+  "cat": "tkp",
+  "q": "Besok pagi Anda diminta presentasi mendadak di depan pimpinan. Anda...",
+  "opts": [
+   "Mengeluh bahwa waktu terlalu singkat",
+   "Menyiapkan materi inti semalam, meminta contoh dari senior, dan berlatih singkat",
+   "Presentasi tanpa persiapan dan berimprovisasi",
+   "Meminta ditunda tanpa alasan kuat"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Orientasi mutu dan ketangguhan: tekanan waktu dijawab dengan persiapan cerdas, bukan keluhan."
+ },
+ {
+  "id": "TKP25",
+  "cat": "tkp",
+  "q": "Ada anggota tim baru yang tampak kewalahan beradaptasi. Anda...",
+  "opts": [
+   "Membiarkannya belajar sendiri seperti pengalaman Anda dulu",
+   "Mengajaknya berbicara, membagikan panduan, dan mendampingi awal-awal",
+   "Membludakinya pekerjaan agar cepat jago tanpa bantuan",
+   "Melaporkan kelemahannya kepada atasan"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   1,
+   1
+  ],
+  "exp": "Kolaborasi: keberhasilan anggota baru adalah kepentingan tim; pendampingan mempercepat adaptasi."
+ },
+ {
+  "id": "TKP26",
+  "cat": "tkp",
+  "q": "Seorang warga emosi karena datanya tidak ditemukan setelah sistem diganti. Anda...",
+  "opts": [
+   "Memintanya mencari sendiri karena sistem baru",
+   "Menenangkan, memeriksa berkas lama, menjelaskan langkah pemulihan, dan menjanjikan tindak lanjut",
+   "Menyalahkan sistem lama di depan warga",
+   "Memintanya datang lain waktu tanpa kepastian"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Pelayanan: empati plus tindakan konkret mengembalikan kepercayaan warga pada layanan publik."
+ },
+ {
+  "id": "TKP27",
+  "cat": "tkp",
+  "q": "Sistem kepegawaian keliru mengalirkan tambahan insentif lebih besar dari hak Anda. Anda...",
+  "opts": [
+   "Menggunakannya karena itu kesalahan sistem",
+   "Menunggu sampai ditemukan auditor",
+   "Segera melaporkan kelebihan itu agar diperbaiki",
+   "Menggunakannya sebagian dan menyisihkan sisanya"
+  ],
+  "a": 2,
+  "w": [
+   1,
+   1,
+   5,
+   1
+  ],
+  "exp": "Integritas: menerima hak yang bukan milik adalah bentuk penyimpangan kecil yang membiasakan; pelaporan cepat menutup celah."
+ },
+ {
+  "id": "TKP28",
+  "cat": "tkp",
+  "q": "Seorang rekan kerap memotong penjelasan Anda saat rapat. Anda...",
+  "opts": [
+   "Membalas memotong pembicaraannya juga",
+   "Mendiamkan sampai rapat apa pun berlangsung",
+   "Mengajaknya bicara baik-baik di luar rapat untuk menyepakati cara komunikasi yang sehat",
+   "Keluar dari rapat agar tidak berkonflik"
+  ],
+  "a": 2,
+  "w": [
+   1,
+   2,
+   5,
+   1
+  ],
+  "exp": "Kolaborasi: konflik komunikasi diselesaikan dengan percakapan jujur, bukan pembalasan atau penghindaran."
+ },
+ {
+  "id": "TKP29",
+  "cat": "tkp",
+  "q": "Target unit Anda tidak tercapai dua bulan beruntun. Anda...",
+  "opts": [
+   "Menyalahkan faktor eksternal dalam laporan",
+   "Mengusulkan evaluasi bersama untuk memetakan penyebab dan menyelaraskan strategi",
+   "Bekerja lebih lama sendirian tanpa evaluasi",
+   "Menunggu bulan berikutnya berjalan normal"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Mutu dan orientasi hasil: target yang gagal berulang butuh evaluasi sistemik bersama, bukan jam kerja ekstra tanpa arah."
+ },
+ {
+  "id": "TKP30",
+  "cat": "tkp",
+  "q": "Anda menemukan celah yang membuat berkas tidak lengkap bisa lolos verifikasi dan itu mengangkat angka kinerja unit. Anda...",
+  "opts": [
+   "Membiarkannya demi target unit",
+   "Memperbaiki celah dan melaporkannya, walau angka kinerja turun sementara",
+   "Menggunakannya hanya untuk berkas yang mendesak",
+   "Menulis catatan tanpa memberi tahu siapa pun"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Integritas di atas angka: layanan yang lolos tanpa syarat adalah kelalaian yang membahayakan; koreksi jujur lebih bernilai."
+ },
+ {
+  "id": "TKP31",
+  "cat": "tkp",
+  "q": "Pelatihan yang Anda ikuti ternyata kurang sesuai dengan tugas harian Anda. Anda...",
+  "opts": [
+   "Mengikuti penuh sambil mencari bagian yang tetap bisa diterapkan",
+   "Memilih keluar karena tidak relevan",
+   "Hadir fisik tapi sibuk pekerjaan lain",
+   "Menyuruh rekan menggantikan tanpa izin penyelenggara"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   1,
+   1,
+   1
+  ],
+  "exp": "Komitmen belajar: menuntaskan program dan memanen sebanyak mungkin manfaatnya adalah sikap profesional."
+ },
+ {
+  "id": "TKP32",
+  "cat": "tkp",
+  "q": "Jabatan baru menuntut kemampuan digital yang masih lemah pada diri Anda. Anda...",
+  "opts": [
+   "Menghindari pekerjaan berbasis aplikasi",
+   "Menyusun rencana belajar: kursus singkat, mentoring rekan, latihan pada tugas nyata",
+   "Menyerahkan bagian digital kepada orang lain terus-menerus",
+   "Menunggu pelatihan resmi dari instansi"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Mutu dan orientasi pengembangan diri: kelemahan dijawab dengan rencana belajar konkret, bukan penghindaran."
+ },
+ {
+  "id": "TKP33",
+  "cat": "tkp",
+  "q": "Menjelang hari raya, vendor yang rutin berurusan dengan unit Anda mengirim bingkisan ke rumah Anda. Anda...",
+  "opts": [
+   "Menerimanya karena tradisi biasa",
+   "Menolak dengan sopan dan melaporkannya kepada atasan sesuai ketentuan",
+   "Menerima lalu membagikan kepada seluruh kantor",
+   "Mengembalikan tanpa memberi tahu siapa pun"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Antikorupsi dan keteladanan: hadiah dari pihak yang berurusan resmi berpotensi konflik kepentingan; ketentuan mewajibkan penolakan dan pelaporan."
+ },
+ {
+  "id": "TKP34",
+  "cat": "tkp",
+  "q": "Cara kerja Anda yang efektif mulai dikenal dan rekan meminta dibagikan. Anda...",
+  "opts": [
+   "Membagikan langkahnya terbuka dan menyusun panduan sederhana untuk tim",
+   "Membagikan seperlunya agar tetap unggul",
+   "Menyarankan mereka mencari sendiri di internet",
+   "Menolak dengan alasan sibuk"
+  ],
+  "a": 0,
+  "w": [
+   5,
+   2,
+   1,
+   1
+  ],
+  "exp": "Kolaborasi dan mutu: praktik baik yang dibagikan mengangkat kinerja seluruh unit, bukan hanya diri sendiri."
+ },
+ {
+  "id": "TKP35",
+  "cat": "tkp",
+  "q": "Anda mendengar rumor penyelewengan di unit kerja Anda. Anda...",
+  "opts": [
+   "Menyebarkannya agar masyarakat tahu",
+   "Mengabaikannya total karena hanya rumor",
+   "Mencari fakta dari sumber yang jelas dan bila ada indikasi kuat melaporkan ke saluran resmi",
+   "Mengonfrontasi langsung orang yang diisukan di depan umum"
+  ],
+  "a": 2,
+  "w": [
+   1,
+   2,
+   5,
+   1
+  ],
+  "exp": "Integritas: rumor tidak untuk disebar; verifikasi dan saluran pelaporan resmi melindungi semua pihak."
+ },
+ {
+  "id": "TKP36",
+  "cat": "tkp",
+  "q": "Atasan menginginkan angka laporan yang bagus meski belum sesuai kondisi lapangan, agar laporan cepat selesai. Anda...",
+  "opts": [
+   "Mengikuti karena itu perintah atasan",
+   "Menolak dengan sopan dan menawarkan data resmi walau prosesnya lebih lama",
+   "Mengisi angka perkiraan agar tidak berselisih",
+   "Mengundurkan diri dari tugas pelaporan"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Integritas: laporan harus jujur; penolakan santun disertai alternatif solusi adalah cara paling bertanggung jawab."
+ },
+ {
+  "id": "TKP37",
+  "cat": "tkp",
+  "q": "Anda dan rekan berselisih pendapat soal metode kerja terbaik. Anda...",
+  "opts": [
+   "Mempertahankan usulan sampai diterima",
+   "Uji coba kecil kedua metode lalu bandingkan datanya",
+   "Menyerahkan penuh kepada atasan tanpa usulan",
+   "Bekerja terpisah dengan metode masing-masing"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   3,
+   1
+  ],
+  "exp": "Kolaborasi berbasis mutu: data dari uji coba menyelesaikan perbedaan pendapat secara objektif."
+ },
+ {
+  "id": "TKP38",
+  "cat": "tkp",
+  "q": "Seorang warga mengusulkan perbaikan layanan lewat kanal resmi instansi Anda. Anda...",
+  "opts": [
+   "Mengarsipkan tanpa tindak lanjut",
+   "Mengapresiasi, mengaji kelayakannya, dan mengumumkan hasil kajian kepada warga",
+   "Menolak karena perubahan layanan bukan wewenang Anda",
+   "Menerapkan begitu saja tanpa kajian"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Pelayanan dan mutu: masukan masyarakat adalah sumber perbaikan; kajian dan umpan balik terbuka menjaga kepercayaan."
+ },
+ {
+  "id": "TKP39",
+  "cat": "tkp",
+  "q": "Tugas unit Anda selesai lebih cepat dari jadwal bulan ini. Anda...",
+  "opts": [
+   "Mengistirahatkan tim karena target lunas",
+   "Mengusulkan evaluasi singkat lalu memanfaatkan sisa waktu untuk perbaikan atau beban lain",
+   "Menunda pekerjaan bulan depan ke sekarang tanpa arahan",
+   "Membagi waktu sisa untuk urusan pribadi"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   2,
+   1
+  ],
+  "exp": "Orientasi hasil: kelebihan waktu adalah ruang perbaikan kualitas, bukan sinyal berhenti."
+ },
+ {
+  "id": "TKP40",
+  "cat": "tkp",
+  "q": "Tak sengaja Anda mengirim dokumen internal ke grup peserta pelatihan di luar instansi. Anda...",
+  "opts": [
+   "Menghapus pesan dan berharap tak dibaca",
+   "Segera melaporkan kepada atasan dan meminta pesan ditarik serta menilai risikonya",
+   "Menunggu sampai ada yang menanyakan",
+   "Menyalahkan sistem pesan yang keliru"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   1
+  ],
+  "exp": "Integritas dan tanggung jawab: kecelakaan informasi harus segera transparan agar risikonya bisa dimitigasi."
+ },
+ {
+  "id": "TKP41",
+  "cat": "tkp",
+  "q": "Rekan sebangku sering membuka media sosial saat jam kerja. Anda...",
+  "opts": [
+   "Melaporkannya langsung pada hari itu juga",
+   "Mengingatkan secara personal saat momen tepat dan tetap fokus pada pekerjaan Anda",
+   "Ikut membuka media sosial agar tidak kaku",
+   "Menceritakannya kepada rekan lain"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   1,
+   1
+  ],
+  "exp": "Keteladanan: teguran personal yang santun lebih membangun daripada pelaporan instan atau ikut-ikutan."
+ },
+ {
+  "id": "TKP42",
+  "cat": "tkp",
+  "q": "Di media sosial ramai diperdebatkan kebijakan instansi yang belum Anda pahami lengkap. Anda...",
+  "opts": [
+   "Menulis pendapat pribadi agar terlihat peduli",
+   "Tidak berkomentar spekulatif dan mengarahkan yang bertanya ke kanal resmi instansi",
+   "Membela instansi dengan keras tanpa data",
+   "Ikut mengkritik agar terlihat netral"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Loyalitas dan keteladanan: ASN tidak beropini spekulatif di ruang publik; informasi resmi adalah jawabannya."
+ },
+ {
+  "id": "TKP43",
+  "cat": "tkp",
+  "q": "Rekan Anda sakit di tengah kegiatan akhir pekan yang penting bagi unit. Anda...",
+  "opts": [
+   "Menganggap bukan tanggung jawab Anda",
+   "Menawarkan diri mengambil alih bagian tugasnya sesuai kemampuan",
+   "Menunggu perintah atasan datang lebih dulu",
+   "Mengerjakan sebagian kecil agar terlihat membantu"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   3,
+   2
+  ],
+  "exp": "Kolaborasi: membantu tanpa menunggu diperintah adalah wujud kepedulian dan komitmen pada keberhasilan kegiatan."
+ },
+ {
+  "id": "TKP44",
+  "cat": "tkp",
+  "q": "Rekan meminta Anda mencatatnya hadir padahal ia berhalangan tanpa izin. Anda...",
+  "opts": [
+   "Membantu sesama teman sekali ini",
+   "Menolak dengan sopan dan menyarankan pengajuan izin resmi",
+   "Menolak sekaligus melaporkan pada hari itu juga",
+   "Menolak lalu menceritakan kepada semua rekan"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   3,
+   1
+  ],
+  "exp": "Integritas: presensi adalah dokumen resmi; menolak disertai alternatif yang benar (izin) adalah sikap paling bertanggung jawab."
+ },
+ {
+  "id": "TKP45",
+  "cat": "tkp",
+  "q": "Berkas pekerjaan menumpuk di meja dan sering ada yang keliru prioritas. Anda...",
+  "opts": [
+   "Bekerja sesuai berkas yang paling atas",
+   "Menyusun sistem penandaan dan daftar prioritas harian serta konsisten menjalankannya",
+   "Mengurus yang paling mudah dulu agar cepat berkurang",
+   "Meminta berkas dikurangi oleh atasan"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   2,
+   1
+  ],
+  "exp": "Mutu dan orientasi hasil: sistem kerja sederhana yang konsisten mengalahkan kerja murni berdasarkan kebetulan tumpukan."
+ },
+ {
+  "id": "TKP46",
+  "cat": "tkp",
+  "q": "Usulan kebijakan yang Anda susun dengan sungguh-sungguh ditolak tanpa banyak penjelasan. Anda...",
+  "opts": [
+   "Kecewa dan berhenti mengusulkan apa pun",
+   "Meminta arahan alasan penolakan, memperbaiki usulan, dan mengajukan kembali di waktu tepat",
+   "Menyebarkan ketidaksetujuan kepada rekan lain",
+   "Mengerjakan tugas lain dengan separuh semangat"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Komitmen dan ketangguhan: penolakan bukan akhir; umpan balik membuat usulan berikutnya lebih matang."
+ },
+ {
+  "id": "TKP47",
+  "cat": "tkp",
+  "q": "Anda melihat peluang penghematan kecil pada konsumsi rapat unit. Anda...",
+  "opts": [
+   "Membiarkan karena nilainya sepele",
+   "Menghitung perkiraan penghematannya dan mengusulkan kebijakan sederhana kepada atasan",
+   "Menerapkan sendiri tanpa koordinasi",
+   "Mengeluhkan pemborosan kepada rekan"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   1
+  ],
+  "exp": "Antikorupsi dan mutu: pengelolaan asal negara dimulai dari hal kecil yang diperhitungkan dan diusulkan lewat jalur resmi."
+ },
+ {
+  "id": "TKP48",
+  "cat": "tkp",
+  "q": "Pihak lalu lintas menawarkan sponsor kegiatan dengan syarat promosi berlebihan pada aset instansi. Anda...",
+  "opts": [
+   "Menerima karena dana tambahan selalu baik",
+   "Mengkaji syaratnya terhadap ketentuan dan konflik kepentingan sebelum menyampaikan ke atasan",
+   "Menolak mentah-mentah tanpa kajian",
+   "Menerima dengan syarat ditulis lisan saja"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   2,
+   2
+  ],
+  "exp": "Antikorupsi dan kehati-hatian: sponsor dengan imbalan berlebihan berisiko konflik kepentingan; kaji dulu, putuskan lewat atasan."
+ },
+ {
+  "id": "TKP49",
+  "cat": "tkp",
+  "q": "Seorang jurnalis menghubungi Anda langsung meminta keterangan kebijakan instansi. Anda...",
+  "opts": [
+   "Menjawab semampunya karena transparansi",
+   "Mengarahkan ke juru bicara atau pejabat resmi sesuai prosedur dan menolak berkomentar pribadi",
+   "Menolak keras tanpa penjelasan apa pun",
+   "Memberi komentar pribadi tanpa mencantumkan jabatan"
+  ],
+  "a": 1,
+  "w": [
+   2,
+   5,
+   2,
+   1
+  ],
+  "exp": "Keteladanan dan loyalitas: komunikasi publik instansi dijalankan lewat juru bicara resmi agar konsisten dan akuntabel."
+ },
+ {
+  "id": "TKP50",
+  "cat": "tkp",
+  "q": "Anda merasa jenuh dengan rutinitas tugas yang monoton. Anda...",
+  "opts": [
+   "Bekerja sambil sesekali mengeluh kepada rekan",
+   "Mengusulkan variasi tugas atau pengembangan kompetensi baru kepada atasan",
+   "Mencari pekerjaan lain diam-diam saat jam kerja",
+   "Menunggu rotasi datang sendiri"
+  ],
+  "a": 1,
+  "w": [
+   1,
+   5,
+   1,
+   2
+  ],
+  "exp": "Mutu dan komitmen: kejenuhan dikelola dengan pengembangan diri dan komunikasi ke atasan, bukan menurunkan performa."
+ }
 ]

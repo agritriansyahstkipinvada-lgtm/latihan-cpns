@@ -275,7 +275,7 @@
       </div>
       <div>
         <h3>Simulasi SKD &middot; 30 soal, 30 menit</h3>
-        <div class="sub">Campuran TWK, TIU, dan TKP dengan papan skor per kategori di akhir. SKD asli: 105 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 40), passing grade 305.</div>
+        <div class="sub">Campuran TWK, TIU, dan TKP dengan papan skor per kategori di akhir. SKD asli: 110 soal / 100 menit (TWK 30 &middot; TIU 35 &middot; TKP 45), nilai maks 550, passing grade 305.</div>
       </div>
       <button class="primary" id="btnSim">Mulai simulasi</button>
     </div>
@@ -825,27 +825,27 @@ const TIPS = {
         <rect x="218" y="8" width="122" height="26" rx="6" fill="#7048b6"/>
         <text x="48" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TWK 30</text>
         <text x="157" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TIU 35</text>
-        <text x="279" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 40</text>
+        <text x="279" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 45</text>
         <text x="48" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 65</text>
         <text x="157" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 80</text>
         <text x="279" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 166</text>
-        <text x="170" y="78" font-size="11" fill="#20242b" font-weight="600" text-anchor="middle">105 soal \u00b7 100 menit \u00b7 PG = passing grade tiap tes</text>
+        <text x="170" y="78" font-size="11" fill="#20242b" font-weight="600" text-anchor="middle">110 soal \u00b7 100 menit \u00b7 nilai maks 550 \u00b7 PG = passing grade</text>
       </svg>`, items:[
-        "<b>TWK</b> 30 soal \u2014 passing grade 65.",
-        "<b>TIU</b> 35 soal \u2014 passing grade 80.",
-        "<b>TKP</b> 40 butir \u2014 passing grade 166.",
-        "PG tiap tes wajib terpenuhi dan nilai total minimal 305 \u2014 dua syarat terpisah, kekuatan di satu tes tidak menutup kelemahan di tes lain."
+        "<b>TWK</b> 30 soal \u2014 passing grade 65, nilai maks 150.",
+        "<b>TIU</b> 35 soal \u2014 passing grade 80, nilai maks 175.",
+        "<b>TKP</b> 45 butir \u2014 passing grade 166, nilai maks 225 \u2014 porsi terbesar SKD.",
+        "PG tiap tes wajib terpenuhi dan nilai total minimal 305 (kebutuhan umum) \u2014 dua syarat terpisah; komposisi 30/35/45 mengikuti Kepmen PANRB No. 674/2026, selalu cek pengumuman periode Anda."
       ]},
       {t:"Membagi 100 menit", items:[
         "<b>TWK \u00b125 menit</b> \u2192 sekitar 50 detik per soal.",
         "<b>TIU \u00b140 menit</b> \u2192 \u00b168 detik per soal; figural dikejar cepat, numerik boleh sedikit lebih lama.",
-        "<b>TKP \u00b130 menit</b> \u2192 45 detik per butir; pakai insting, jangan berpangku lama.",
+        "<b>TKP \u00b135 menit</b> \u2192 \u00b145 detik per butir; pakai insting, jangan berpangku lama.",
         "Sisakan \u00b15 menit untuk kembali ke nomor yang ditandai ragu."
       ]},
       {t:"Aturan main yang perlu diingat", items:[
         "Jawaban salah tidak mengurangi skor \u2014 setelah eliminasi, berani tebak.",
         "TKP: jawab SEMUA butir \u2014 butir kosong otomatis bernilai rendah.",
-        "Komposisi dan passing grade di atas mengikuti pola SKD terakhir; selalu cek pengumuman resmi BKN untuk periode Anda.",
+        "Skor maksimal 550: TWK 150 + TIU 175 + TKP 225 \u2014 TKP memberi bobot nilai terbesar, jangan dikerjakan dengan sisa waktu saja.",
         "Biasakan latihan memakai timer penuh (tombol simulasi) supaya peka terhadap laju 100 menit."
       ]},
       {t:"Urutan mengerjakan yang disarankan", items:[
@@ -970,7 +970,7 @@ const TIPS = {
   tkp: {
     color: "var(--figural)",
     label: "TKP \u2014 Karakteristik Pribadi",
-    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini menyediakan 20 butir latihan TKP: tiap pilihan dinilai 1–5, dan targetnya memilih perilaku bernilai 5.",
+    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini menyediakan 50 butir latihan TKP \u2014 porsi terbesar SKD (45 dari 110 soal, nilai maks 225), jadi penentu besar kelulusan.",
     cards: [
       {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 64" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
@@ -1004,7 +1004,7 @@ const TIPS = {
         "Jawab jujur sesuai kecenderungan; jawaban yang dipaksakan justru sering tidak konsisten antar-butir."
       ]},
       {t:"Kelola waktu dan kepala", items:[
-        "Dalam SKD asli: TKP 40 butir / sekitar 40 menit \u2014 cukup 1 menit per butir.",
+        "Dalam SKD asli: TKP 45 butir / sekitar 35 menit \u2014 cukup 45 detik per butir.",
         "Jangan menimbang terlalu lama; insting jujur Anda biasanya sudah tepat.",
         "Tetap jawab SEMUA nomor \u2014 butir kosong otomatis bernilai rendah."
       ]}
