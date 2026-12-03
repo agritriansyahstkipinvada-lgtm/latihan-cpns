@@ -1,13 +1,38 @@
 # Latihan CPNS — Trainer SKD
 
 Aplikasi web statis untuk latihan Seleksi Kompetensi Dasar (SKD) CPNS:
-TWK, TKU verbal, numerik, figural, plus simulasi berwaktu.
+TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 
+## Komposisi mengikuti SKD resmi
+
+- Simulasi: **110 soal / 100 menit** — TWK 30 · TIU 35 · TKP 45
+  (Kepmen PANRB No. 674/2026; komposisi dapat berubah tiap periode — cek pengumuman resmi).
+- Nilai maks 550 (TWK 150 · TIU 175 · TKP 225); papan hasil menampilkan perkiraan nilai SKD.
+- Passing grade formasi umum: TWK 65 · TIU 80 · TKP 166, total minimal 305.
+
+## Fitur
+
+- **Bank 210 soal**: TWK 70 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
+  Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
+- **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.
+- **Simulasi ala SKD**: komposisi & timer persis ujian asli, papan skor per tes + perkiraan nilai /550.
+- **Dashboard performa**: hanya mengukur TWK, TIU, TKP (simulasi tidak dihitung) — akurasi,
+  tren sesi, aktivitas 7 hari, streak, rekomendasi fokus.
+- **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.
+- **Profil multi-pengguna**: beberapa orang bisa latihan di perangkat yang sama,
+  data tiap orang terpisah. Tanpa login, tanpa akun, tanpa server.
+- **Bagikan hasil/progres**: ringkasan tersalin siap tempel ke WhatsApp, lengkap dengan link situs.
+- Tema terang tetap.
+
+## Privasi & data
+
+- Progres latihan tersimpan di browser masing-masing (localStorage), **tidak dikirim ke mana pun**.
+- Profil hanya berlaku per perangkat — tidak ada sinkronisasi antar perangkat (keputusan desain:
+  situs tetap statis tanpa backend).
 - Soal disusun untuk latihan, gaya mengikuti SKD, bukan soal resmi BKN.
-- Tema terang tetap; rotasi soal selalu berbeda (prioritas soal paling jarang dikerjakan + acak posisi jawaban).
-- Dashboard performa: akurasi keseluruhan, akurasi per kategori, tren skor sesi terakhir,
-  aktivitas 7 hari, streak harian, dan rekomendasi kategori fokus — semuanya dari data lokal.
-- Progres latihan tersimpan di browser masing-masing (localStorage), tidak dikirim ke mana pun.
-- Jalankan lokal: `python -m http.server 8010` di folder ini, lalu buka http://localhost:8010
+
+## Jalankan lokal
+
+`python -m http.server 8010` di folder ini (atau `start.bat`), lalu buka http://localhost:8010
 
 Halaman online: https://agritriansyahstkipinvada-lgtm.github.io/latihan-cpns/
