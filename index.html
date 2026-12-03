@@ -236,6 +236,22 @@
   .vscol.bad{background:color-mix(in srgb, var(--bad) 8%, var(--card2));border:1px solid color-mix(in srgb, var(--bad) 30%, var(--border))}
   .vscol.good{background:color-mix(in srgb, var(--good) 9%, var(--card2));border:1px solid color-mix(in srgb, var(--good) 30%, var(--border))}
 
+  .profrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:12px;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px}
+  .profrow.cur{border-color:var(--accent)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
+  .pinfo h3{margin:0 0 2px;font-size:16px}
+  .pinfo .sub{font-size:13px;color:var(--muted)}
+  .pinfo .hotchip{vertical-align:1px}
+  .profrow .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .profadd{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .profadd input{flex:1;min-width:180px;border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px 14px;font:inherit;color:var(--ink);background:var(--card)}
+  .profadd input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 20px;font-size:14px;box-shadow:var(--shadow-lift);
+    transition:opacity .25s ease, transform .25s ease;max-width:min(90vw,480px);text-align:center;z-index:50}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   .hidden{display:none!important}
   @media (max-width:640px){
     main{padding:18px 12px 60px}
@@ -254,6 +270,7 @@
     <div class="topbar">
       <div class="wordmark"><span class="logo">CP</span><span>Latihan CPNS<small>Trainer SKD &middot; latihan swasta, bukan soal resmi BKN</small></span></div>
       <div class="chips">
+        <button class="chip chipbtn" id="btnProf">👤 <b id="profName">Saya</b></button>
         <button class="chip chipbtn" id="btnDash">📊 <b>Dashboard</b></button>
         <button class="chip chipbtn" id="btnTips">💡 <b>Tips &amp; trik</b></button>
       </div>
@@ -304,6 +321,22 @@
     </div>
     <div class="tipintro" id="tipIntro"></div>
     <div class="tipgrid" id="tipGrid"></div>
+  </section>
+
+  <!-- ================= PROFIL ================= -->
+  <section id="prof" class="hidden">
+    <div class="topbar">
+      <div class="wordmark"><span class="logo">👤</span><span>Profil<small>Banyak orang, satu perangkat — data tiap orang terpisah</small></span></div>
+      <div class="chips">
+        <button class="primary" id="btnProfHome">&larr; Kembali ke menu</button>
+      </div>
+    </div>
+    <div class="tipintro">Profil menyimpan progres masing-masing orang <b>hanya di perangkat ini</b> — tidak ada yang terkirim ke mana pun. Untuk berbagi hasil, gunakan tombol <b>Bagikan</b>: ringkasannya tersalin siap tempel di WhatsApp.</div>
+    <div id="profList"></div>
+    <div class="profadd">
+      <input id="profNew" maxlength="24" placeholder="Nama teman belajar baru...">
+      <button class="primary" id="btnProfAdd">+ Tambah profil</button>
+    </div>
   </section>
 
   <!-- ================= DASHBOARD ================= -->
@@ -386,12 +419,14 @@
     </div>
     <table class="score" id="resTable"></table>
     <div class="nav" style="margin-top:18px">
+      <button id="btnShare">Bagikan hasil</button>
       <button id="btnReview">Tinjau jawaban &amp; pembahasan</button>
       <div class="spacer"></div>
       <button id="btnAgain">Sesi baru</button>
       <button class="primary" id="btnHome2">Kembali ke menu</button>
     </div>
   </section>
+  <div id="toast"></div>
 </main>
 
 <script>
@@ -468,34 +503,168 @@ function renderRich(text){
 }
 
 /* ---------- store ---------- */
-const store = {
-  data: JSON.parse(localStorage.getItem("cpns_progress_v1")||"{}"),
-  seen: JSON.parse(localStorage.getItem("cpns_seen_v1")||"{}"),
-  streak: JSON.parse(localStorage.getItem("cpns_streak_v1")||'{"last":null,"count":0}'),
-  log: JSON.parse(localStorage.getItem("cpns_log_v1")||"[]"),
-  day: JSON.parse(localStorage.getItem("cpns_day_v1")||"{}"),
-  save(){ localStorage.setItem("cpns_progress_v1", JSON.stringify(this.data)); },
-  saveSeen(){ localStorage.setItem("cpns_seen_v1", JSON.stringify(this.seen)); },
-  record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
-  markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); },
-  todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
-  bumpDay(){ const k=this.todayKey(); this.day[k]=(this.day[k]||0)+1; localStorage.setItem("cpns_day_v1", JSON.stringify(this.day)); },
-  logSession(catKey, mode, pct, ok, n, per){
-    this.log.push({t:Date.now(), mode, cat:catKey, pct, ok, n, per});
-    if(this.log.length>60) this.log=this.log.slice(-60);
-    localStorage.setItem("cpns_log_v1", JSON.stringify(this.log));
-  },
-  touchStreak(){
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    if(this.streak.last === today) return;
-    const y = new Date(d); y.setDate(d.getDate()-1);
-    const yest = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,"0")}-${String(y.getDate()).padStart(2,"0")}`;
-    this.streak.count = (this.streak.last === yest) ? this.streak.count+1 : 1;
-    this.streak.last = today;
-    localStorage.setItem("cpns_streak_v1", JSON.stringify(this.streak));
-  }
-};
+/* ---------- profil multi-pengguna ---------- */
+const PROFS_KEY = "cpns_profiles_v1";
+function pslug(n){ return (n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "aku"; }
+let PROFILES = null;
+try{ PROFILES = JSON.parse(localStorage.getItem(PROFS_KEY)||"null"); }catch(e){ PROFILES = null; }
+if(!PROFILES || !PROFILES.list || !PROFILES.list.length){
+  const legacy = {};
+  ["progress","seen","streak","log","day"].forEach(k=>{ const v = localStorage.getItem("cpns_"+k+"_v1"); if(v) legacy[k]=v; });
+  PROFILES = {list:["Saya"], active:"Saya"};
+  Object.entries(legacy).forEach(([k,v])=>localStorage.setItem("cpns_saya_"+k+"_v1", v));
+  localStorage.setItem(PROFS_KEY, JSON.stringify(PROFILES));
+}
+if(!PROFILES.list.includes(PROFILES.active)) PROFILES.active = PROFILES.list[0];
+const PK = k => "cpns_" + pslug(PROFILES.active) + "_" + k;
+
+function makeStore(){
+  return {
+    data: JSON.parse(localStorage.getItem(PK("progress_v1"))||"{}"),
+    seen: JSON.parse(localStorage.getItem(PK("seen_v1"))||"{}"),
+    streak: JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"last":null,"count":0}'),
+    log: JSON.parse(localStorage.getItem(PK("log_v1"))||"[]"),
+    day: JSON.parse(localStorage.getItem(PK("day_v1"))||"{}"),
+    save(){ localStorage.setItem(PK("progress_v1"), JSON.stringify(this.data)); },
+    saveSeen(){ localStorage.setItem(PK("seen_v1"), JSON.stringify(this.seen)); },
+    record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
+    markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); },
+    todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
+    bumpDay(){ const k=this.todayKey(); this.day[k]=(this.day[k]||0)+1; localStorage.setItem(PK("day_v1"), JSON.stringify(this.day)); },
+    logSession(catKey, mode, pct, ok, n, per){
+      this.log.push({t:Date.now(), mode, cat:catKey, pct, ok, n, per});
+      if(this.log.length>60) this.log=this.log.slice(-60);
+      localStorage.setItem(PK("log_v1"), JSON.stringify(this.log));
+    },
+    touchStreak(){
+      const d = new Date();
+      const today = this.todayKey();
+      if(this.streak.last === today) return;
+      const y = new Date(d); y.setDate(d.getDate()-1);
+      const yest = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,"0")}-${String(y.getDate()).padStart(2,"0")}`;
+      this.streak.count = (this.streak.last === yest) ? this.streak.count+1 : 1;
+      this.streak.last = today;
+      localStorage.setItem(PK("streak_v1"), JSON.stringify(this.streak));
+    }
+  };
+}
+let store = makeStore();
+function switchProfile(name){
+  if(session && session.timerId) clearInterval(session.timerId);
+  session = null;
+  PROFILES.active = name;
+  localStorage.setItem(PROFS_KEY, JSON.stringify(PROFILES));
+  store = makeStore();
+  $("profName").textContent = name;
+  renderMenu(); show("menu");
+}
+
+/* ---------- bagikan & toast ---------- */
+function toast(m){
+  const el = $("toast");
+  el.textContent = m; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("show"), 2800);
+}
+function fallbackCopy(t){
+  const ta = document.createElement("textarea");
+  ta.value = t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+function copyText(t, msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast(msg)).catch(()=>{ fallbackCopy(t); toast(msg); });
+  } else { fallbackCopy(t); toast(msg); }
+}
+function shareSession(){
+  const groups = {TWK:{n:0,ok:0}, tiu:{n:0,ok:0}, tkp:{n:0,ok:0}};
+  let tkpSum=0, twkOk=0, tiuOk=0;
+  session.questions.forEach((q,i)=>{
+    const a=session.answers[i];
+    if(q.cat==="TWK"){ groups.TWK.n++; if(a===q.a){ groups.TWK.ok++; twkOk++; } }
+    else if(q.cat==="tkp"){ groups.tkp.n++; if(a!==null){ tkpSum+=q.w[a]; if(q.w[a]===5) groups.tkp.ok++; } }
+    else { groups.tiu.n++; if(a===q.a){ groups.tiu.ok++; tiuOk++; } }
+  });
+  const L = [];
+  L.push(`📊 Hasil latihan CPNS — ${PROFILES.active}`);
+  L.push(`${session.catLabel}`);
+  L.push(`TWK ${groups.TWK.ok}/${groups.TWK.n} · TIU ${groups.tiu.ok}/${groups.tiu.n} · TKP ${groups.tkp.ok}/${groups.tkp.n} (skor TKP ${tkpSum}/${groups.tkp.n*5})`);
+  if(session.mode==="sim") L.push(`Perkiraan nilai SKD: ${twkOk*5+tiuOk*5+tkpSum}/550`);
+  L.push(`Yuk latihan bareng: ${location.origin}${location.pathname}`);
+  copyText(L.join("\n"), "Hasil tersalin — tempel di WhatsApp atau grup belajar Anda");
+}
+function shareProfile(name){
+  const save = PROFILES.active; PROFILES.active = name;
+  const st = catStats(["TWK","verbal","numerik","figural","tkp"]);
+  const streak = (JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"count":0}')).count||0;
+  const logN = (JSON.parse(localStorage.getItem(PK("log_v1"))||"[]")).length;
+  PROFILES.active = save;
+  const L = [];
+  L.push(`📊 Progres latihan CPNS — ${name}`);
+  L.push(st.pct===null ? "Belum mulai latihan." : `Akurasi TWK+TIU+TKP: ${st.pct}% (${st.ok}/${st.n} benar)`);
+  L.push(`Streak ${streak} hari · ${logN} sesi latihan selesai`);
+  L.push(`Coba juga: ${location.origin}${location.pathname}`);
+  copyText(L.join("\n"), "Progres tersalin — siap ditempel ke teman belajar Anda");
+}
+
+/* ---------- halaman profil ---------- */
+function renderProf(){
+  const box = $("profList"); box.innerHTML = "";
+  PROFILES.list.forEach(name=>{
+    const save = PROFILES.active; PROFILES.active = name;
+    const st = catStats(["TWK","verbal","numerik","figural","tkp"]);
+    const streak = (JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"count":0}')).count||0;
+    const logN = (JSON.parse(localStorage.getItem(PK("log_v1"))||"[]")).length;
+    PROFILES.active = save;
+    const active = name === PROFILES.active;
+    const row = document.createElement("div");
+    row.className = "profrow" + (active ? " cur" : "");
+    row.innerHTML = `
+      <div class="avatar">${name.trim().charAt(0).toUpperCase()}</div>
+      <div class="pinfo">
+        <h3>${name}${active ? ' <span class="hotchip">aktif</span>' : ""}</h3>
+        <div class="sub">${st.pct===null ? "Belum mulai latihan" : `Akurasi ${st.pct}% (${st.ok}/${st.n} benar)`} · ${streak} hari beruntun · ${logN} sesi</div>
+      </div>
+      <div class="act">
+        ${active ? "" : `<button class="primary" data-use="${name}">Pakai</button>`}
+        <button data-share="${name}">Bagikan</button>
+        <button class="ghost" data-del="${name}">Hapus</button>
+      </div>`;
+    box.appendChild(row);
+  });
+  box.querySelectorAll("button[data-use]").forEach(b=> b.onclick = ()=> switchProfile(b.dataset.use));
+  box.querySelectorAll("button[data-share]").forEach(b=> b.onclick = ()=> shareProfile(b.dataset.share));
+  box.querySelectorAll("button[data-del]").forEach(b=> b.onclick = ()=>{
+    const name = b.dataset.del;
+    if(PROFILES.list.length <= 1){ toast("Minimal satu profil harus tersisa."); return; }
+    if(!confirm(`Hapus profil "${name}" beserta seluruh datanya di perangkat ini?`)) return;
+    ["progress_v1","seen_v1","streak_v1","log_v1","day_v1"].forEach(k=>localStorage.removeItem("cpns_"+pslug(name)+"_"+k));
+    PROFILES.list = PROFILES.list.filter(x=>x!==name);
+    if(PROFILES.active === name){
+      PROFILES.active = PROFILES.list[0];
+      store = makeStore();
+      $("profName").textContent = PROFILES.active;
+      renderMenu();
+    }
+    localStorage.setItem(PROFS_KEY, JSON.stringify(PROFILES));
+    renderProf();
+    toast(`Profil "${name}" dihapus.`);
+  });
+}
+function addProfile(){
+  const inp = $("profNew");
+  const name = inp.value.trim().slice(0,24);
+  if(!name){ toast("Tulis nama dulu, lalu tekan Tambah."); return; }
+  if(PROFILES.list.some(x=>x.toLowerCase()===name.toLowerCase())){ toast("Nama profil itu sudah ada."); return; }
+  PROFILES.list.push(name);
+  localStorage.setItem(PROFS_KEY, JSON.stringify(PROFILES));
+  inp.value = "";
+  switchProfile(name);
+  renderProf();
+  toast(`Profil "${name}" siap dipakai.`);
+}
+
 
 /* ---------- helpers ---------- */
 const LETTERS = ["A","B","C","D"];
@@ -625,7 +794,7 @@ function tick(){
   if(session.timeLeft<=0){ clearInterval(session.timerId); finish(); }
 }
 function show(id){
-  ["menu","quiz","result","dash","tips"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
+  ["menu","quiz","result","dash","tips","prof"].forEach(x=>$(x).classList.toggle("hidden", x!==id));
 }
 function renderTrack(){
   const t = $("track"); t.innerHTML="";
@@ -1119,6 +1288,12 @@ $("btnDash").onclick = ()=>{ renderDash(); show("dash"); };
 $("btnDashHome").onclick = goHome;
 $("btnTips").onclick = goTips;
 $("btnTipsHome").onclick = goHome;
+$("btnProf").onclick = ()=>{ renderProf(); show("prof"); };
+$("btnProfHome").onclick = goHome;
+$("btnProfAdd").onclick = addProfile;
+$("profNew").addEventListener("keydown", e=>{ if(e.key==="Enter") addProfile(); });
+$("btnShare").onclick = ()=>{ if(session) shareSession(); };
+$("profName").textContent = PROFILES.active;
 $("tipTabs").querySelectorAll(".tiptab").forEach(b=>{
   b.onclick = ()=>{ tipTab = b.dataset.t; renderTips(); };
 });
