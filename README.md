@@ -15,7 +15,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Bank 210 soal**: TWK 70 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
 - **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.
-- **Simulasi ala SKD**: komposisi & timer persis ujian asli, papan skor per tes + perkiraan nilai /550.
+- **Simulasi ala SKD**: meminta nama peserta dulu (untuk kartu hasil), komposisi & timer
+  persis ujian asli (110 soal / 100 menit), papan skor per tes + perkiraan nilai /550.
 - **Dashboard performa**: hanya mengukur TWK, TIU, TKP (simulasi tidak dihitung) — akurasi,
   tren sesi, aktivitas 7 hari, streak, rekomendasi fokus.
 - **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.

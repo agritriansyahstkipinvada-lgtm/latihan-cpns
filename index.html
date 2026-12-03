@@ -86,6 +86,9 @@
     display:flex;align-items:center;justify-content:center}
   .simrow h3{margin:0 0 2px;font-size:16.5px}
   .simrow .sub{font-size:13px;color:var(--muted)}
+  .simstart{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .simstart input{border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px 14px;font:inherit;color:var(--ink);background:var(--card);min-width:215px}
+  .simstart input:focus{outline:2px solid var(--accent);outline-offset:1px}
   .footnote{margin-top:22px;font-size:13px;color:var(--soft)}
 
   .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
@@ -294,7 +297,10 @@
         <h3>Simulasi SKD &middot; 110 soal, 100 menit</h3>
         <div class="sub">Campuran TWK, TIU, dan TKP mengikuti komposisi SKD (30/35/45), lengkap dengan perkiraan nilai akhir. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
       </div>
-      <button class="primary" id="btnSim">Mulai simulasi</button>
+      <div class="simstart">
+        <input id="simName" maxlength="24" placeholder="Nama peserta (untuk kartu hasil)...">
+        <button class="primary" id="btnSim">Mulai simulasi</button>
+      </div>
     </div>
 
     <div class="hidden" id="fileWarn" style="margin-top:16px;background:color-mix(in srgb, var(--bad) 8%, var(--card));border:1px solid color-mix(in srgb, var(--bad) 35%, var(--border));border-radius:var(--radius-sm);padding:12px 16px;font-size:14px">
@@ -588,7 +594,7 @@ function shareSession(){
   });
   const L = [];
   L.push(`📊 Hasil latihan CPNS — ${PROFILES.active}`);
-  L.push(`${session.catLabel}`);
+  L.push(`${session.catLabel}${session.taker && session.taker!==PROFILES.active ? " — " + session.taker : ""}`);
   L.push(`TWK ${groups.TWK.ok}/${groups.TWK.n} · TIU ${groups.tiu.ok}/${groups.tiu.n} · TKP ${groups.tkp.ok}/${groups.tkp.n} (skor TKP ${tkpSum}/${groups.tkp.n*5})`);
   if(session.mode==="sim") L.push(`Perkiraan nilai SKD: ${twkOk*5+tiuOk*5+tkpSum}/550`);
   L.push(`Yuk latihan bareng: ${location.origin}${location.pathname}`);
@@ -783,7 +789,14 @@ function startQuiz(cat, sim){
     cat, sim, label,
     meta: sim ? "110 soal · 100 menit" : `${qs.length} soal · ${CAT_LABEL[cat]||"campuran"}`
   }));
-  openSession({mode: sim?"sim":"drill", catLabel:label, catKey:cat, questions:qs, timeLeft: sim?100*60:null});
+  let taker = PROFILES.active;
+  if(sim){
+    const inp = $("simName");
+    const v = inp.value.trim().slice(0,24);
+    if(!v){ toast("Tulis nama peserta dulu, ya — dipakai untuk kartu hasil."); inp.focus(); return; }
+    taker = v;
+  }
+  openSession({mode: sim?"sim":"drill", catLabel:label, catKey:cat, taker, questions:qs, timeLeft: sim?100*60:null});
 }
 function tick(){
   session.timeLeft--;
@@ -1227,7 +1240,7 @@ function finish(){
   const pct = total? Math.round(ok/total*100) : 0;
   const passed = pct >= 61;
   $("resMode").textContent = session.catLabel;
-  $("resMeta").textContent = `${session.questions.length} soal · ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`;
+  $("resMeta").textContent = `${session.taker ? session.taker + " · " : ""}${session.questions.length} soal · ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`;
   $("resScore").textContent = pct+"%";
   $("resScoreSub").textContent = `${ok} dari ${total} benar`;
   const ring = $("resRing");
@@ -1292,6 +1305,7 @@ $("btnProf").onclick = ()=>{ renderProf(); show("prof"); };
 $("btnProfHome").onclick = goHome;
 $("btnProfAdd").onclick = addProfile;
 $("profNew").addEventListener("keydown", e=>{ if(e.key==="Enter") addProfile(); });
+$("simName").addEventListener("keydown", e=>{ if(e.key==="Enter") $("btnSim").click(); });
 $("btnShare").onclick = ()=>{ if(session) shareSession(); };
 $("profName").textContent = PROFILES.active;
 $("tipTabs").querySelectorAll(".tiptab").forEach(b=>{
@@ -1322,6 +1336,7 @@ $("gridToggle").onclick = ()=>{
   $("gridToggle").innerHTML = g.classList.contains("hidden") ? "&#9656; Peta soal" : "&#9662; Peta soal";
 };
 document.addEventListener("keydown", e=>{
+  if(e.target && e.target.id==="simName") return; // sedang mengetik nama: pintasan nonaktif
   const quizOpen = !$("quiz").classList.contains("hidden");
   if(!quizOpen || e.target.tagName==="INPUT" || e.target.tagName==="TEXTAREA") return;
   const k = e.key.toLowerCase();
