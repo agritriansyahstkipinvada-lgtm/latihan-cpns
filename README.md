@@ -12,8 +12,10 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 
 ## Fitur
 
-- **Bank 210 soal**: TWK 70 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
+- **Bank 324 soal**: TWK 184 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
+  Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
+  kunci yang keliru dikoreksi, soal kedaluwarsa/ambigu dibuang; 112 soal berformat 5 opsi (A–E).
 - **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.
 - **Simulasi ala SKD**: meminta nama peserta dulu (untuk kartu hasil), komposisi & timer
   persis ujian asli (110 soal / 100 menit), papan skor per tes + perkiraan nilai /550.

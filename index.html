@@ -446,9 +446,10 @@ Promise.all([
   fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
   fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
   fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
-  fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
-]).then(([a,b,c,d])=>{
-  BANK = [...a, ...b, ...c, ...d]; renderMenu();
+  fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
+  fetch("cpns_bank_e.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
+]).then(([a,b,c,d,e])=>{
+  BANK = [...a, ...b, ...c, ...d, ...(e||[])]; renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
 });
@@ -673,7 +674,7 @@ function addProfile(){
 
 
 /* ---------- helpers ---------- */
-const LETTERS = ["A","B","C","D"];
+const LETTERS = ["A","B","C","D","E"];
 const $ = id => document.getElementById(id);
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function seenCount(id){ return store.seen[id]||0; }
@@ -689,7 +690,7 @@ function pickLeastSeen(pool, k){
   return out;
 }
 function instance(q){
-  const order = shuffle([0,1,2,3]);
+  const order = shuffle([...Array(q.opts.length).keys()]);
   return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, hot:q.hot, w:q.w ? order.map(i=>q.w[i]) : null, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
 }
 function catStats(cats){

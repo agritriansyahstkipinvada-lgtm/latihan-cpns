@@ -1,0 +1,1710 @@
+[
+ {
+  "id": "TWKX001",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pemilihan umum diselenggarakan oleh suatu komisi pemilihan umum yang bersifat nasional, tetap, dan mandiri. Hal tersebut terdapat pada UUD 1945",
+  "opts": [
+   "Pasal 22 E ayat (1)",
+   "Pasal 22 E ayat (2)",
+   "Pasal 22 E ayat (3)",
+   "Pasal 22 E ayat (4)",
+   "Pasal 22 E ayat (5)"
+  ],
+  "a": 1,
+  "exp": "Pasal 22E ayat (2): pemilu diselenggarakan KPU yang nasional, tetap, mandiri. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX002",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali. Hal tersebut terdapat pada UUD 1945",
+  "opts": [
+   "Pasal 22 E ayat (1)",
+   "Pasal 22 E ayat (2)",
+   "Pasal 22 E ayat (3)",
+   "Pasal 22 E ayat (4)",
+   "Pasal 22 E ayat (5)"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX003",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Di bawah ini merupakan kewenangan dari Mahkamah Konstitusi, kecuali",
+  "opts": [
+   "Menguji undang-undang terhadap Undang-Undang Dasar Negara Republik Indonesia Tahun 1945",
+   "Memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh Undang-Undang DasarNegara Republik Indonesia Tahun 1945",
+   "Memutus pembubaran partai politik",
+   "Memutus perselisihan tentang hasil pemilihan umum",
+   "Memutus sengketa peradilan pidana dan perdata"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX004",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Peserta pemilihan umum untuk memilih anggota Dewan Perwakilan Daerah adalah perseorangan Hal tersebut terdapat pada UUD 1945",
+  "opts": [
+   "Pasal 22 E ayat (1)",
+   "Pasal 22 E ayat (2)",
+   "Pasal 22 E ayat (3)",
+   "Pasal 22 E ayat (4)",
+   "Pasal 22 E ayat (5)"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX005",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pemilihan umum diselenggarakan untuk memilih anggota Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, Presiden dan wakil presiden dan Dewan Perwakilan Rakyat Daerah. Hal tersebut terdapat pada UUD 1945",
+  "opts": [
+   "Pasal 22 E ayat (1)",
+   "Pasal 22 E ayat (2)",
+   "Pasal 22 E ayat (3)",
+   "Pasal 22 E ayat (4)",
+   "Pasal 22 E ayat (5)"
+  ],
+  "a": 2,
+  "exp": "Pasal 22E ayat (3): peserta pemilu DPR/DPD/pilpres adalah partai politik. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX006",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut Pasal 1 UUD 1945 amandemen, MPRtidak lagi melakukan sepenuhnya kedaulatan rakyat, karena",
+  "opts": [
+   "Kedaulatan berada di tangan rakyat",
+   "Kedaulatan sepenuhnya dilakukan melalui pemilihan langsung.",
+   "Kedaulatan berada di tangan lembaga legislatif.",
+   "Kedaulatan berada ditangan Makhamah Konstitusi",
+   "Kedaulatan dilaksanakan oleh Presiden sebagai Mandataris MPR"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX007",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berapa kali UUD 1945 di- amandemen?",
+  "opts": [
+   "1 kali",
+   "2 kali",
+   "3 kali",
+   "4 kali",
+   "5 kali"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX008",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kapan amandemen pertama dilakukan?",
+  "opts": [
+   "19 Oktober 1999",
+   "19 Oktober 2000",
+   "19 Oktober 2001",
+   "19 Oktober 1998",
+   "19 Oktober 2002"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX009",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kapan amandemen kedua dilakukan?",
+  "opts": [
+   "18 Agustus 2000",
+   "18 Agustus 2001",
+   "18 Agustus 2002",
+   "18 Agustus 2003",
+   "17 Agustus 2001"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX010",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berdasarkan UUD 1945, yang memegang kekuasaan eksekutif adalah",
+  "opts": [
+   "Presiden",
+   "Mahkamah Agung",
+   "Presiden dan para Menteri (cabinet)",
+   "Dewan Perwakilan Rakyat",
+   "Majelis Permusyawaratan Rakyat"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX011",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Isi Dekrit Presiden 5 Juli 1959 antara lain menetapkan",
+  "opts": [
+   "pembubaran PKI",
+   "berlakunya kembali UUD 1945",
+   "pembentukan kabinet Dwikora",
+   "pembubaran DPR",
+   "Pelantikan presiden seumur hidup"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX012",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Setiap warga negara berhak mendapat pendidikan. Hal ini tercantum dalam UUD 1945 pasal",
+  "opts": [
+   "31 ayat 1",
+   "31 Ayat 2",
+   "31 Ayat 3",
+   "31 Ayat 4",
+   "22 Ayat 1"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX013",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut UUD 1945 amandemen, Pemerintahan daerah provinsi, daerah kabupaten, dan kota memiliki Dewan Perwakilan Rakyat Daerah yang anggota-anggotanya dipilih melalui",
+  "opts": [
+   "PEMILU",
+   "Pemilihan oleh DPRD",
+   "Pemilihan oleh partai politik",
+   "Tidak ada jawaban yang benar",
+   "Instruksi Presiden"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX014",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Gubernur, bupati, dan walikota masing-masing adalah kepala pemerintahan daerah provinsi, kabupaten, dan kota yang dipilih melalui",
+  "opts": [
+   "mekanisme demokratis",
+   "pemilihan langsung",
+   "pemilihan oleh parpol mayoritas",
+   "Instruksi Presiden",
+   "tidak ada jawaban yang benar"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX015",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Setiap warga negara wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya. Hal ini tercantum dalam UUD 1945 pasal",
+  "opts": [
+   "31 ayat 1",
+   "31 ayat 2",
+   "31 ayat 3",
+   "31 ayat 4",
+   "32 ayat 3"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX016",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Bunyi pasal 32 ayat 1 mengenai kebudayaan nasional Indonesia adalah",
+  "opts": [
+   "Setiap warga negara berhak mendapatkan pengetahuan kebudayaan Indonesia",
+   "Negara Indonesia dilandasi oleh beragam budaya",
+   "Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya",
+   "Negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional",
+   "Negara memperbolehkan masyarakat Indonesia menyerap dan mengembangkan kebudayaan asing"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX017",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dewan Perwakilan Rakyat memiliki fungsi legislasi, fungsi anggaran, dan fungsi pengawasan. Hal ini diatur dalam pasal",
+  "opts": [
+   "20A",
+   "20B",
+   "20C",
+   "20D",
+   "20E"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX018",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berikut adalah hak-hak Dewan Perwakilan Rakyat, kecuali",
+  "opts": [
+   "hak interplasi",
+   "hak angket",
+   "hak menyatakan pendapat",
+   "hak mosi tidak percaya",
+   "semua salah"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX019",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Setiap orang berhak mengembangkan diri melalui pemenuhan kebutuhan dasarnya, berhak mendapat pendidikan dan memperoleh manfaat dari ilmu pengetahuan dan teknologi, seni dan budaya, demi meningkatkan kualitas hidupnya dan demi kesejahteraan umat manusia, aturan ini dimuat dalam UUD 1945 pasal",
+  "opts": [
+   "28A",
+   "28B",
+   "28C",
+   "28D",
+   "28E"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX020",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Siapa yang berwenang memberi gelar, tanda jasa, dan Iain-lain tanda kehormatan?",
+  "opts": [
+   "Presiden",
+   "DPR",
+   "MPR",
+   "Semua jawaban benar",
+   "Semua jawaban salah"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX021",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Siapa yang berwenang memberi grasi dan rahabilitasi?",
+  "opts": [
+   "Presiden",
+   "DPR",
+   "MPR",
+   "Semua jawaban benar",
+   "Semua jawaban salah"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX022",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berkenaan dengan perubahan isi dari UUD 1945, sebenarnya telah diatur oleh TAP MPR No. IV/MPR/1983 tentang",
+  "opts": [
+   "interpelasibudget",
+   "budge",
+   "mosi tidak percaya",
+   "menyatakan pendapat",
+   "Referendum"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX023",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pada waktu Indonesia berbentuk RIS, UUD 1945",
+  "opts": [
+   "Tidak berlaku sama sekali di Indonesia",
+   "Hanya berlaku beberapa pasal",
+   "Masih berlaku di wilayah Jakarta",
+   "Masih berlaku di seluruh Indonesia",
+   "Masih berlaku di wilayah Rl yang merupakan bagian RIS"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX024",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dalam kehidupan bernegara, Pancasila berperan sebagai",
+  "opts": [
+   "dasar kenegaraan",
+   "dasar beragama",
+   "dasar ketatanegaraan",
+   "dasar perjuangan bangsa",
+   "dasar Negara"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX025",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Secara formal Pancasila disahkan sebagai dasar Negara Republik Indonesia pada tanggal",
+  "opts": [
+   "1 Juni 1945",
+   "17 Agustus 1945",
+   "18 Agustus 1945",
+   "20 Agustus 1945",
+   "16 Agustus 1945"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX026",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut UUD 1945 hasil amandemen, kedaulatan berada di tangan",
+  "opts": [
+   "presiden",
+   "MPR",
+   "wakil presiden",
+   "rakyat",
+   "DPR"
+  ],
+  "a": 3,
+  "exp": "Pasal 1 ayat (2): kedaulatan berada di tangan rakyat; jawaban lama “MPR” berlaku sebelum amandemen. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX027",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Undang-Undang Dasar 1945 dirancang oleh suatu badan yang dibentuk oleh bala tentara Jepang pada tahun 1945, yaitu",
+  "opts": [
+   "BPUPKI",
+   "MPR",
+   "Seikoden",
+   "PPKI",
+   "DPR"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX028",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Landasan idiil negara kita adalah",
+  "opts": [
+   "UUD 1945",
+   "Proklamasi",
+   "Keppres",
+   "TAP MPR",
+   "Pancasila"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX029",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pancasila sebagai dasar negara digali dari nilai-nilai budaya dan agama bangsa Indonesia, dengan demikian Pancasila memenuhi syarat empat kausalitas, sebagaimana tercantum dibawah ini, kecuali kausa",
+  "opts": [
+   "materialis",
+   "formalis",
+   "efisien",
+   "finalis",
+   "prima"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX030",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Rumusan Pancasila yang resmi terdapat dalam",
+  "opts": [
+   "Pidato Bung Karno",
+   "Proklamasi 17 Agustus 1945",
+   "Pembukaan UUD 1945",
+   "Piagam Jakarta",
+   "Kitab Sutasoma"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX031",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dalam sumber tata hukum di Indonesia, Pancasila dijadikan sebagai",
+  "opts": [
+   "Sumber dari segala sumber hukum",
+   "Hukum tertinggi di Indonesia",
+   "Hukum tertulis tertinggi di Indonesia",
+   "Setingkat dengan UUD 1945",
+   "Hukum tidak tertulis tertinggi di Indonesia"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX032",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pancasila bagi bangsa Indonesia merupakan",
+  "opts": [
+   "pandangan hidup",
+   "falsafah dan dasar negara",
+   "sumber hukum",
+   "semua benar",
+   "semua salah"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX033",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Tata cara mengucapkan Pancasila pada upacara-upacara resmi ditetapkan pada",
+  "opts": [
+   "pertama",
+   "kedua",
+   "ketiga",
+   "keempat",
+   "kelima"
+  ],
+  "a": 2,
+  "exp": "Hubungan sosial yang selaras, serasi, seimbang adalah pengamalan sila ketiga (Persatuan Indonesia)."
+ },
+ {
+  "id": "TWKX034",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Hubungan sosial yang selaras, serasi, seimbang antara individu, dan masyarakat dijiwai oleh nilai-nilai Pancasila, yaitu sila",
+  "opts": [
+   "Pertama",
+   "ketiga",
+   "keempat",
+   "kelima"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX035",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia, oleh karena itu dikembangkan sikap hormat- menghormati dan bekerja sama dengan bangsa lain. Hal ini adalah penjabaran sila",
+  "opts": [
+   "Pertama",
+   "Kedua",
+   "Ketiga",
+   "Keempat",
+   "Kelima"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX036",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dengan dicabutnya ketetapan MPR Rl No.ll/MPR/1978 berarti",
+  "opts": [
+   "Bebas menafsirkan Pancasila",
+   "Pancasila menjadi tak bemakna",
+   "Nilai-nilai dasar Pancasila tetap harus dilaksanakan",
+   "Pancasila tinggal sejarah",
+   "Penggunaan asas Pancasila menjadi terbatas"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX037",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berdasarkan pengalaman sejarah, Pancasila sebagai dasar negara ternyata tetap tegak walaupun mengalami berbagai cobaan. Kekuatannya terletak pada",
+  "opts": [
+   "Posisi negara yang terdiri dari pulau-pulau yang terpisah oleh laut",
+   "Keyakinan bangsa Indonesia akan kebenaran Pancasila",
+   "Pegawai Negeri Sipil yang menjaganya",
+   "Kekuatan TNI",
+   "Petinggi negara"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX038",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pancasila yang benar dan perlu dihayati serta diamalkan adalah Pancasila yang rumusannya tercantum dalam",
+  "opts": [
+   "Pembukaan UUD 1945",
+   "Konstitusi RIS CTAP MPR Rl No.ll/MPR/1978",
+   "Buku Sutasoma",
+   "Pidato Bung Karno"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX039",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pangkal tolak penghayatan dan pengamalan Pancasila adalah",
+  "opts": [
+   "Keamanan dan kemampuan mengadakan tuntutan dan kebutuhan masyarakat modern",
+   "Kemauan dan kemampuan mengembangkan pertengkaran antar umat beragama",
+   "Kemauan dan kemampuan manusia Indonesia dalam mengendalikan diri",
+   "Kemauan dan kemampuan manusia Indonesia mengembangkan kebudayaan asing",
+   "Kemauan dan kemampuan manusia Indonesia menjaga Indonesia"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX040",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pedoman Penghayatan dan Pengamalan Pancasila ditetapkan pada tanggal",
+  "opts": [
+   "2 Maret 1978",
+   "4 Maret 1978",
+   "chauvinisme",
+   "14 Maret 1978",
+   "22 Maret 1978"
+  ],
+  "a": 2,
+  "exp": "Yang dihindari dalam nasionalisme sehat adalah chauvinisme: kebanggaan bangsa berlebihan. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX041",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dalam rangka membina rasa nasionalisme di kalangan masyarakat Indonesia hendaknya dilakukan dengan menghindari hal-hal dibawah ini, kecuali",
+  "opts": [
+   "patriotisme",
+   "sukuisme",
+   "chauvimisme",
+   "ekstrimisme",
+   "Jingoism"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX042",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Keseimbangan antara hak dan kewajiban mengandung pengertian bahwa",
+  "opts": [
+   "Mengatur batas hak asasi manusia",
+   "Mengatur kepentingan bersama",
+   "Sesuai dengan harkat dan martabat manusia",
+   "Hak asasi manusia setiap manusia",
+   "Menuntut hak baru melaksanakan kewajiban"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX043",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sebelum secara resmi disahkan pada tahun 1945 sebagai dasar filsafat negara, unsur- unsur Pancasila telah dimiliki dan telah melekat pada bangsa Indonesia sebagai asas dalam adat- istiadat, kebudayaan, dan religius yang terangkum pada",
+  "opts": [
+   "Ma Lima",
+   "Sutasoma",
+   "Tripakara",
+   "Perundang-undangan",
+   "Gotong royong"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX044",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Bangsa Indonesia melakukan hubungan dan kerjasama yang baik dengan negara lain di dunia. Hal ini merupakan cerminan sila",
+  "opts": [
+   "pertama",
+   "kedua",
+   "ketiga",
+   "keempat",
+   "Kelima"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX045",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kondisi dinamik suatu bangsa berisi keuletan dan ketangguhan, yang mengandung kemampuan mengembangkan kekuatan nasional dalam menghadapi dan mengatasi segala tantangan, ancaman, hambatan serta gangguan baik yang datang dari luar maupun dari dalam yang langsung maupun tidak langsung membahayakan integritas, identitas, kelangsungan hidup bangsa dan negara serta perjuangan mengejar tujuan nasional, disebut dengan",
+  "opts": [
+   "identitas nasional",
+   "perubahan bangsa",
+   "ketahanan nasional",
+   "keuletan nasional",
+   "integritas nasional"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX046",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berikut ini merupakan asas pengembangan ketahanan nasional bangsa Indonesia, kecuali",
+  "opts": [
+   "kebersamaan",
+   "komprehensif",
+   "kesejahteraan dan keamanan",
+   "destruktif",
+   "Kekeluargaan"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX047",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Keseluruhan cara hidup masyarakat yang perwujudannya tampak pada tingkah laku para anggotanya disebut dengan",
+  "opts": [
+   "struktur sosial",
+   "kebahagiaan",
+   "kebudayaan",
+   "kepercayaan",
+   "Ideology"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX048",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Tujuan pembangunan nasional adalah mewujudkan suatu masyarakat adil dan makmur yang merata materiil dan spirituil berdasarkan",
+  "opts": [
+   "TAP MPR",
+   "keputusan presiden",
+   "wilayah Indonesia",
+   "undang-undang",
+   "Pancasila dan UUD 1945"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX049",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dalam mempertahankan kehidupan serta mengupayakan kehidupan yang lebih baik, manusia hidup bermasyarakat. Dalam hidup bermasyarakat tersebut perlu dijaga keserasian hubungan antar manusia dan ketertiban masyarakat itu sendiri. Untuk itu perlu sikap dan perbuatan",
+  "opts": [
+   "Menghormati hak orang lain",
+   "Semangat perjuangan tinggi",
+   "Tekad yang bulat",
+   "Pengendalian diri",
+   "Semena-mena"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX050",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berani membela kebenaran dan keadilan merupakan pengamalan sila",
+  "opts": [
+   "pertama",
+   "kedua",
+   "ketiga",
+   "keempat",
+   "kelima"
+  ],
+  "a": 1,
+  "exp": "Butir pengamalan sila kedua: berani membela kebenaran dan keadilan. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX051",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pembahasan dasar Negara dikaji pada dua badan, yaitu BPUPKI dan PPKI, Panitia Persiapan Kemerdekaan Indonesiadibentuk pada",
+  "opts": [
+   "9 agustus 1945",
+   "1 Juni 1945",
+   "17 agustus 1945",
+   "18 Agustus 1945",
+   "1 Agustus 1945"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX052",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Beribadah dan menganut suatu agama atau kepercayaan adalah merupakan asasi",
+  "opts": [
+   "Pribadi",
+   "Perlakuan dan perlindungan",
+   "Politik",
+   "Social budaya",
+   "Hukum"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX053",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Toleransi dalam kehidupan antar umat beragama berarti",
+  "opts": [
+   "Persebaran agama dapat dilakukan kepada siapa saja dan dimana saja",
+   "Setiap agama memiliki tujuan dan cara ibadah yang sama kepada Tuhan",
+   "Tersedianya tempat beribadah bagi semua umat beragama dan berdekatan",
+   "Setiap orang boleh berganti dan berpindah agama setiap saat, bila dikehendaki",
+   "Menghargai aktivitas inter dan umat beragama serta pemerintah"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX054",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Toleransi antar umat beragama yang diperbolehkan adalah dengan cara",
+  "opts": [
+   "Menghadiri peribadatan di rumah ibadah yang berlainan agama",
+   "Aktif dalam kegiatan ritual umat beragama lain",
+   "Menghadiri kegiatan seremonial penganut agama lain",
+   "Turut berdoa bersama-sama dalam satu rumah ibadah",
+   "Tidak melarang ataupun mengganggu umat agama lain untuk beribadah sesuai agama/kepercayaan masing-masing"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX055",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Seorang pemimpin seharusnya memberikan pekerjaan kepada bawahannya dengan bijaksana yaitu",
+  "opts": [
+   "Selalu memberikan contoh pada setiap pekerjaan",
+   "Memberikan pekerjaan sesuai dengan kodrat kemanusiannya",
+   "Memilih dengan teliti pekerjaan yang pantas akan diberikan",
+   "Melakukan pengecekan langsung terhadap semua hasil bawahan",
+   "Menasehati setiap agar melakukan pekerjaan dengan baik"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX056",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Prinsip-prinsip dasar demokrasi telah tercermin dalam kehidupan masyarakat desa, terutama pada saat mengatasi pekerjaan yang membutuhkan tenaga bersama, yaitu denga cara seperti di bawah ini, kecuali",
+  "opts": [
+   "partisipasi",
+   "berdoa",
+   "sumbangan",
+   "gotong royong",
+   "kerja bakti"
+  ],
+  "a": 3,
+  "exp": "Prinsip demokrasi di desa tercermin melalui musyawarah dan gotong royong. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX057",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Putusan yang diambil dalam musyawarah mufakat serta diliputi dengan semangat kekeluargaan adalah dengan",
+  "opts": [
+   "Mengutamakan putusan golongan yang berkuasa",
+   "Melaksanakan hasil putusan bersama",
+   "mempertahankan pendapat golongan yang sefaham",
+   "Meninggalkan ruang rapat karena berbeda pendapat",
+   "Menghormati pendapat yang disampaikan"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX058",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pasal 29 UUD 1945 ayat (2) menyatakan negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing- masing dan beribadat menurut agama dan kepercayaannya itu. Oleh karena itu, kebebasan beragama diartikan sebagai",
+  "opts": [
+   "Kebebasan yang bersumber pada martabat manusia sebagai mahluk ciptaan Tuhan",
+   "Kebebasan untuk menentukan dan memilih agama yang dianut serta berpindah-pindah",
+   "Kebebasan dalam menjalankan ibadah kapan saja dan dimana saja",
+   "Kebebasan melakukan penyembahan dan membentuk aliran baru keagamaan",
+   "Kebebasan memeluk atau tidak memeluk salah satu agama resmi"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX059",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sikap manusia yang bertakwa dapat dibuktikan dengan cara",
+  "opts": [
+   "Selalu melindungi kesalahan orang lain",
+   "Bekerja siang dan malam agar berbahagia.",
+   "Bersyukur dan selalu berusaha lebih baik",
+   "Hanya beribadah tanpa berusaha lebih baik",
+   "Kurang bersyukur terhadap hasil yang dicapai"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX060",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Konsepsi Pancasila tentang hubungan antara manusia dan masyarakatnya adalah terciptanya keselarasan, keserasian, dan keseimbangan yang berarti",
+  "opts": [
+   "Mengutamakan kepentingan umum dan mendahulukan kepentingan pribadi dan golongan",
+   "Melepaskan diri demi kepentingan umum dan meletakan kepentingan pribadi sebagai yang pertama",
+   "Memperlakukan dengan sama antara kepentingan umum dan kepentingan pribadi",
+   "Meletakan kepentingan umum di atas kepentingan pribadi dan golongan",
+   "Melepaskan kepentingan umum dan mengutamakan kepentingan pribadi dan golongan"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX061",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Proses penebangan hutan yang tidak mengindahkan keseimbangan antara alam dan manusianya akan berakibat",
+  "opts": [
+   "Pengusaha semakin kaya dan korup",
+   "Meluaskan ozon di seluruh dunia",
+   "Kemiskinan bagi penduduk sekitar hutan",
+   "reboisasi dan rehabilitasi hutan",
+   "Bencana alam yang tak terkendali"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX062",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut pasal 1 ayat (1) UUD 1945; Negara Indonesia adalah negara kesatuan yang berbentuk",
+  "opts": [
+   "Republik",
+   "Presidensial",
+   "Parlementer",
+   "Demokrasi",
+   "monarki"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX063",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Perilaku demokratis diharapkan tercipta dalam kehidupan bermasyarakat, berbangsa, dan bernegara seperti dewasa ini. Pengertian sikap demokratis secara sederhana adalah",
+  "opts": [
+   "Mendengar dan menerima pendapat orang berdasarkan latar belakangnya",
+   "Menerima pendapat orang lain dengan tanpa pertimbangan",
+   "Mendesak orang lain agar menerima pendapat dan keinginannya",
+   "Menerima dan mengajukan pendapat dengan cara manusiawi",
+   "Memutuskan hasil rapat berdasarkan kepentingan pimpinan"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX064",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Mekanisme kepemimpinan nasional berlangsung secara periodik 5 tahun sekali. Sirkulasi ini didasarkan pada UUD 1945",
+  "opts": [
+   "Bab III pasal 4 ayat (1)",
+   "Bab IV pasal 16 ayat (2)",
+   "Bab I pasal I ayat (2)",
+   "Bab IV pasal 18",
+   "Bab II pasal 2 ayat (2)"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX065",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Untuk mengambil keputusan dalam suatu rapat, banyak cara yang digunakan. Cara yang cocok untuk bangsa Indonesia adalah",
+  "opts": [
+   "Suara terbanyak",
+   "Bergantung pada pemimpin",
+   "Aklamasi pada kuorum",
+   "Perwakilan dan utusan",
+   "Musyawarah dan mufakat"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX066",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sikap kritis dan inovatif sangat dominant pada era perkembangan zaman seperti dewasa ini, tetapi cara penyampaiannya harus tetap pada karakteristik dan budaya bangsa yang bersumber pada norma",
+  "opts": [
+   "Hukum",
+   "Susila",
+   "Kesopanan",
+   "Filsafat",
+   "Adat istiadat"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX067",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sisi negatif yang harus dihindari dalam menyongsong kemajuan teknologi dewasa ini adalah",
+  "opts": [
+   "Pro aktif",
+   "Eksklusivisme",
+   "Kuriositas",
+   "Adaptif",
+   "Profesionalisme"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX068",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Lambang diyakini sebagai salah satu pendorong keberhasilan suatu cita- cita. Padi dan kapas pada burung garuda melambangkan",
+  "opts": [
+   "Ketuhanan Yang Maha Esa",
+   "Kemanusiaan yang adil dan beradab",
+   "Persatuan Indonesia",
+   "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+   "Keadilan sosial bagi seluruh rakyat Indonesia."
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX069",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Masyarakat Indonesia yang sejahtera lahir dan batin adalah masyarakat yang telah terpenuhi kebutuhan dasarnya, yaitu",
+  "opts": [
+   "Pakaian, kendaraan, dan rumah tinggal",
+   "Pakaian, rumah tinggal, dan makan",
+   "Rumah tinggal, makan dan kendaraan",
+   "Rumah tinggal, alat komunikasi dan kebun",
+   "Kebun, makan dan kendaraan"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX070",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Asas yang diterapkan dalam pemerintahan daerah adalah sebagai berikut, kecuali",
+  "opts": [
+   "Asas desentralisasi",
+   "Asas hukum",
+   "Asas dekosentrasi",
+   "Asas tugas perbantuan",
+   "Asas sentralisasi"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX071",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Asas pemerintahan yang mengutamakan keseimbangan antara hak dan kewajiban penyelenggara negara disebut",
+  "opts": [
+   "Asas keterbukaan",
+   "Asas proporsionalitas",
+   "Asas profesionalistas",
+   "Asas akuntabilitas",
+   "Asas hukum"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX072",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dasar-dasar kepemerintahan yang baik adalah mencakup hal-hal sebagai berikut, kecuali",
+  "opts": [
+   "partisipasi",
+   "aturan hukum",
+   "transparansi",
+   "individual",
+   "Keadilan"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX073",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Teori atau model kebijakan pemerintah yang memandang kebijakan sebagai variasi terhadap kebijakan pemerintah masa lampau disebut",
+  "opts": [
+   "Teori institusionalisme",
+   "Teori kelompok",
+   "Teori inkrementalisme",
+   "Teori rasionalisme",
+   "Teori chauvinism"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX074",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Apabila diperhatikan dengan seksama, kunci utama bagi keberhasilan",
+  "opts": [
+   "Pembinaan kesadaran warga negara",
+   "Pengembangan proyek-proyek yang strategis",
+   "Pungutan pajakyang proporsional",
+   "Penegakan hukum secara konsisten",
+   "Peningkatan kesejahteraan rakyat"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX075",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berikut ini adalah unsur-unsur utama dari program stabilisasi dan reformasi ekonomi nasional yang mendesak dan perlu dilakukan oleh pemerintah yang baru adalah kecuali",
+  "opts": [
+   "Pembangunan lembaga keuangan",
+   "Penyelesaian utang dunia usaha",
+   "Mewujudkan efisiensi ekonomi",
+   "Meningkatkan keterbukaan",
+   "Menegakkan hukum dengan adil"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX076",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sistem pemerintahan negara didasarkan atas asas-asas sebagai berikut, kecuali",
+  "opts": [
+   "Kekuasaan negara yang tertinggi ditangan MPR",
+   "Presiden ialah pemegang kekuasaan pemerintah negara",
+   "Kekuasaan presiden tidak tak terbatas",
+   "Indonesia adalah negara yang berdasarkan atas hukum",
+   "Sistem konstitusi"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX077",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kekuasaan kepala negara dalam sistem pemerintahan negara adalah",
+  "opts": [
+   "Otoriter",
+   "Tidak terbatas",
+   "Tidak tak terbatas",
+   "Absolut",
+   "Mutlak"
+  ],
+  "a": 2,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX078",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kebijakan pemerintah paling tidak dalam bentuknya yang positif pada umumnya dibuat berdasarkan",
+  "opts": [
+   "Agama dan kepercayaan",
+   "Musyawarah untuk mufakat",
+   "Keinginan masyarakat",
+   "Adat istiadat",
+   "Hukum dan kewenangan tertentu"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX079",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Teks Proklamasi disusun oleh 3 orang yaitu",
+  "opts": [
+   "Sukarno, Muh. Hatta, Sukarni",
+   "Sukarno, Muh. Hatta, Ahmad Subardjo",
+   "Sukarno, Muh. Hatta, Supomo",
+   "Sukarno, Ahmad Subardjo, Sukarni",
+   "Muh. Hatta, Sukarni, Subardjo"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX080",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Langkah kebijakan energi yang dilakukan dengan meningkatkan efisiensi pemakaian energi dengan mengembangkan dan memanfaakan teknologi hemat energi baik di sisi hulu maupun di sisi hilir adalah",
+  "opts": [
+   "konversi",
+   "regulasi",
+   "kooperasi",
+   "intensifikasi",
+   "Diversifikasi"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX081",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Badan yang mengatur pasar tenaga listrik adalah",
+  "opts": [
+   "PLN",
+   "BP Migas",
+   "Indonesia Power",
+   "BAPETAL",
+   "PJB"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX082",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kabinet yang dipimpin oleh Presiden Megawati dinamakan",
+  "opts": [
+   "Kabinet Pembangunan Nasional",
+   "Kabinet Indonesia Bersatu",
+   "Kabinet Persatuan Nasional",
+   "Kabinet Gotong Royong",
+   "Kabinet Persatuan"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX083",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Indonesia pernah keluar dari keanggotaan PBB pada tahun",
+  "opts": [
+   "1965",
+   "1966",
+   "1975",
+   "1982",
+   "1999"
+  ],
+  "a": 0,
+  "exp": "Indonesia mengumumkan pengunduran diri dari PBB pada 3 Januari 1965, kembali pada 1966. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX084",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Alasan yang mendorong Indonesia mengundurkan diri dari keanggotaan PBB adalah",
+  "opts": [
+   "Sedang konflik dengan PBB",
+   "Secara politik tidak menguntungkan diplomasi kemerdekaan",
+   "Secara ekonomi tidak mampu membayar iuran",
+   "Malaysia diangkat menjadi anggota tidak tetap Dewan Keamanan PBB",
+   "China menjadi anggota PBB"
+  ],
+  "a": 3,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX085",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Propaganda Pemerintah Jepang di Indonesia dikenal dengan gerakan tiga A, yaitu Nippon Pelindung. Cahaya, dan Pemimpin Asia. Pada tahun 1943, gerakan ini diubah menjadi Putera dan beranggotakan tokoh-tokoh pergerakan nasional di bawah ini, kecuali",
+  "opts": [
+   "Soekarno",
+   "Ki Hajar Dewantara",
+   "Ki Haji Mas Mansyur",
+   "Muhammad Yamin",
+   "Mohammad Hatta"
+  ],
+  "a": 0,
+  "exp": "Soekarno pelopor Gerakan Tiga A; Muhammad Yamin pelopor Gerakan Empat A. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX086",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pada masa pendudukan di Indonesia, Jepang berkepentingan untuk merangkul golongan nasionalis sekuler dan intelektual Indonesia dalam membantu usahanya menghadapi perang melawan sekutu. Untuk itu, Jepang membentuk suatu organisasi yang bernama",
+  "opts": [
+   "Putera",
+   "Seinendan",
+   "Keibodan",
+   "Peta",
+   "Heiho"
+  ],
+  "a": 0,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX087",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Fungsi pengawasan DPR adalah",
+  "opts": [
+   "Pengawasan DPR terhadap presiden atas APBN yang ditetapkan Presiden",
+   "Pengawasan DPR terhadap pemerintah berupa pelaksanaan UU, APBN, maupun kebijakan lain",
+   "Pengawasan DPR terhadap pemerintah dalam hal presiden membuat UU",
+   "Pengawasan DPR dalam hal presiden melantik wakil presiden",
+   "Pengawasan DPR dalam alat kelengkapan negara"
+  ],
+  "a": 1,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX088",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Program BPJS yang diikuti peserta dari sektor non formal seperti pedagang, petani, dan orang-orang yang punya usaha sendiri. Iurannya ditanggung sendiri dan ditetapkan berdasarkan Upah Minimum Provinsi (UMP) atau Upah Minimum Kabupeten (UMK) merupakan bagian program BPJS kesehatan yang disebut dengan",
+  "opts": [
+   "Jaminan hari tua",
+   "Jaminan kecelakaan kerja",
+   "Jaminan kematian",
+   "BPJS umum",
+   "Bukan penerima upah"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX089",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Berikut ini yang bukan merupakan jenis pajak daerah tingkat II adalah",
+  "opts": [
+   "Pajak hotel dan restoran",
+   "Pajak hiburan",
+   "Pajak reklame",
+   "Pajak penerangan jalan",
+   "Pajak bahan bakar kendaran bermotor"
+  ],
+  "a": 4,
+  "exp": "Kunci sesuai sumber soal (DPP ADAPI)"
+ },
+ {
+  "id": "TWKX090",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Negara mengatasi segala paham golongan menghendaki segala persatuan yang meliputi segenap bangsa indonesia merupakan kandungan dalam pembukaan UUD 1945 alinea",
+  "opts": [
+   "I",
+   "II",
+   "III",
+   "IV",
+   "Semua salah"
+  ],
+  "a": 2,
+  "exp": "Mengatasi paham golongan dan menghendaki persatuan segenap bangsa adalah pengamalan sila ketiga. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX091",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Cinta kepada tanah air dan bangsa dapat dibuktikan dengan cara",
+  "opts": [
+   "Mengekspor semua hasil hasil bumi Indonesia dan mengimpor barang luar negeri",
+   "Tidak melakukan hubungan dengan negara lain dan melakukan proteksi",
+   "Menggunakan produksi dalam negeri meskipun mampu membelinya",
+   "Tidak menggunakan produksi luar negeri meskipun mampu membelinya",
+   "Mengurangi impor barang dari luar negeri agar devisa tetap stabil"
+  ],
+  "a": 4,
+  "exp": "Jawaban: E. Mengurangi impor barang dari luar negeri agar devisa tetap stabil"
+ },
+ {
+  "id": "TWKX092",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pada saat menjelang perayaan HUT Republik Indonesia sering diadakan pawai dan perlombaan untuk memeriahkannya. Bentuk keikutsertaan anda untuk memeriahkannya adalah dengan",
+  "opts": [
+   "Memasang bendera",
+   "Menyanyikan lagu Indonesia Raya",
+   "Menikmati hari libur tanggal 17 Agustus",
+   "Menyumbang untuk kegiatan",
+   "Menonton perlombaan"
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Memasang bendera"
+ },
+ {
+  "id": "TWKX093",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Keuntungan utama yang dapat diperoleh dari pelayanan dan perdagangan antar pulau dan antar daerah adalah",
+  "opts": [
+   "Mempercepat proses integrasi bangsa Indonesia",
+   "Budaya salah satu daerah musnah",
+   "Saling mengenal suku-suku bangsa",
+   "Menimbulkan persaudaraan antar pulau dan antar daerah",
+   "Perkawinan antar suku dan antar daerah"
+  ],
+  "a": 2,
+  "exp": "Jawaban: C. Saling mengenal suku-suku bangsa"
+ },
+ {
+  "id": "TWKX094",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pertumbuhan bahasa Melayu sebagailingua franca di nusantara memndapat dukungan dari para",
+  "opts": [
+   "Pedagang dan para penyebar agama",
+   "Pedagang dan nelayan",
+   "Petani dan nelayan",
+   "Petani dan pedagang",
+   "Buruh dan majikan"
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Pedagang dan para penyebar agama"
+ },
+ {
+  "id": "TWKX095",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Sebagai akibat diterapkannya politik ekonomi ekonomi liberal pada akhir abad ke-19 terjadi pemindahan penduduk ke industri seperti di bawah ini, kecuali",
+  "opts": [
+   "Industri gula",
+   "Industri kelapa sawit",
+   "Industri teh",
+   "Industri kopi",
+   "Industri tembakau"
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Industri gula"
+ },
+ {
+  "id": "TWKX096",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Organisasi yang keanggotaannya terbuka bagi warga nonpribumi adalah",
+  "opts": [
+   "Indische Partij",
+   "Sarekat Islam",
+   "Budi Utomo",
+   "PSII",
+   "PNI"
+  ],
+  "a": 0,
+  "exp": "Indische Partij (1912) adalah organisasi pertama yang membuka keanggotaan bagi pribumi dan nonpribumi. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX097",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Perjuangan bangsa Indonesia melawan penjajah terjadi karena faktor dari luar dan dalam negeri. Penyebab dari dalam negeri adalah sebagai akibat, kecuali",
+  "opts": [
+   "Peranan bahasa Melayu sebagai bahasa persatuan",
+   "Kesadaran bangsa Indonesia akan harga dirinya sebagai bangsa yang ingin hidup bebas merdeka seperti bangsa lain",
+   "Sebagian besar bangsa Indonesia beragama Islam",
+   "Timbul kaum cerdik pandai akibat politik etis",
+   "Pengaruh pergerakan kebangsaan Filipina"
+  ],
+  "a": 4,
+  "exp": "Jawaban: E. Pengaruh pergerakan kebangsaan Filipina"
+ },
+ {
+  "id": "TWKX098",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Partai nasional Indonesia memiliki strategi perjuangan yang bercirikan",
+  "opts": [
+   "Anti imperialisme",
+   "Anti radikalisme",
+   "Anti kapitalisme",
+   "Non koperasi",
+   "Berdasarkan kekuatan massa Marhaen."
+  ],
+  "a": 4,
+  "exp": "Jawaban: E. Berdasarkan kekuatannya pada hukum Marhaen"
+ },
+ {
+  "id": "TWKX099",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Seorang tokoh pergerakan nasional yang semula merupakan tokoh local kemudian menjadi tokoh nasional pertama adalah",
+  "opts": [
+   "Dr. Wahidin Soedirohoesodo",
+   "Dr. Soetomo",
+   "Ir. Soekarno",
+   "Drs. Moh. Hatta",
+   "Sutan Syahrir."
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Dr. Wahidin Soedirohoesodo"
+ },
+ {
+  "id": "TWKX100",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pembangunan yang ramah lingkungan merupakan bagian dari upaya pelestarian lingkungan hidup. Hal ini harus tercermin dari kinerja",
+  "opts": [
+   "Seluruh sektor pembangunan",
+   "Pembangunan industri",
+   "Pembangunan pertanian",
+   "Pembangunan transportasi",
+   "Pembangunan telekomunikasi PEMBAHASAN"
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Seluruh sektor pembangunan"
+ },
+ {
+  "id": "TWKX101",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Kerja paksa dan wajib kerja dihapuskan di Indonesia sejak diterimanya konvensi no 29 sebab",
+  "opts": [
+   "Indonesia sebagai anggota PBB",
+   "Bertentangan dengan hak asasi manusia",
+   "Terjadi tuntutan mahasiswa",
+   "Munculnya era reformasi",
+   "Terjadinya gejolak di masyarakat"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Bertentangan dengan hak asasi manusia"
+ },
+ {
+  "id": "TWKX102",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dalam suasana krisis moneter, tidak sedikit bank yang dilikuidasi untuk melahirkan kepercayaan masyarakat terhadap kinerja bank. Oleh karena itu mulai PP No. 17/tahun 1999 tanggal 17 Februari 1999 pemerintah membentuk sebuah badan yang bertugas mengawasi kinerja bank yaitu",
+  "opts": [
+   "Badan Pemeriksaan Keuangan dan Pembangunan",
+   "Badan Perancang Pembangunan Nasional",
+   "Dewan Perbanas (Perbankan Nasional)",
+   "Badan Penyehatan Perbankan Nasional",
+   "Badan Penanaman Modal Asing"
+  ],
+  "a": 3,
+  "exp": "Jawaban: D. Badan Penyehatan Perbankan Nasional"
+ },
+ {
+  "id": "TWKX103",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Agar negara bebas dari korupsi, kolusi, dan nepotisme, maka pemerintah mengeluarkan UU No. 28/tahun 1999 sebab",
+  "opts": [
+   "Telah menjamurnya masalah perilaku kolusi",
+   "Penyalahgunaan telah biasa di masyarakat",
+   "Korupsi telah membudaya pada pegawai",
+   "Nepotisme merupakan kebudayaan masyarakat",
+   "KKN bertentangan dengan keadilan"
+  ],
+  "a": 4,
+  "exp": "Jawaban: E. KKN bertentangan dengan keadilan"
+ },
+ {
+  "id": "TWKX104",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Dewasa ini orang tidak lagi memiliki kekhawatiran terhadap perbuatan subversi sebab UU No. 11/PNPS/1963 tentang subversi telah dicabut melalui UU No. 26/tahun 1999 sebab",
+  "opts": [
+   "Presiden menghendaki",
+   "Bertentangan dengan HAM",
+   "Atas usul hak inisiatif DPR",
+   "Terjadinya tuntutan kontras",
+   "Terjadinya berbagai tindak kejahatan"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Bertentangan dengan HAM"
+ },
+ {
+  "id": "TWKX105",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut pasal 3 undang-undang tentang kebebasan menyampaikan pendapat di muka umum bahwa penyampaian pendapat tersebut dilaksanakan sesuai dengan asas-asas berikut, kecuali",
+  "opts": [
+   "Asas profesionalitas",
+   "Asas proporsionalitas",
+   "Asas musyawarah untuk mufakat",
+   "Asas kepastian dan keadilan",
+   "Asas keseimbangan antara hak dan kewajiban"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Asas proporsionalitas"
+ },
+ {
+  "id": "TWKX106",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Menurut pasal 1 undang-undang pemilihan umum, bahwa pemilihan umum dilaksanakan dengan menggunakan sistem",
+  "opts": [
+   "Demokrasi perwakilan dengan utusan tiap golongan",
+   "Campuran proporsionalitas dengan representatif",
+   "Pusat dan daerah pemilihan dengan stelsel daftar",
+   "Proporsional berdasarkan stelsel daftar",
+   "Representatif berdasarkan stelsel daftar"
+  ],
+  "a": 3,
+  "exp": "Jawaban: D. Proporsional berdasarkan stelsel daftar"
+ },
+ {
+  "id": "TWKX107",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Jumlah kursi anggota DPR di masing-masing daerah pemilihan ditetapkan oleh",
+  "opts": [
+   "Presiden",
+   "Komisi Pemilihan Umum",
+   "Dewan Perwakilan Rakyat",
+   "Panitia Pemilihan Indonesia",
+   "Majelis Perwakilan Rakyat"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Komisi Pemilihan Umum"
+ },
+ {
+  "id": "TWKX108",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Untuk menghindari pola perdagangan monopoli, pemerintah mengeluarkan undang-undang tentang larangan praktik monopoli dan persaingan tidak sehat, yaitu",
+  "opts": [
+   "UU No. 2 tahun1999",
+   "UU No. 3 tahun1999",
+   "UU No. 4 tahun1999",
+   "UU No. 5 tahun1999",
+   "UU No. 8 tahun1999"
+  ],
+  "a": 3,
+  "exp": "UU No. 5 Tahun 1999 tentang Larangan Praktek Monopoli dan Persaingan Usaha Tidak Sehat. Kunci telah diaudit & dikoreksi dari sumber."
+ },
+ {
+  "id": "TWKX109",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Amanat pasal 28 UUD 1945 tentang kemerdekaan menyampaikan pendapat di muka umum diatur melalui",
+  "opts": [
+   "Peraturan Pemerintah",
+   "Penetapan presiden",
+   "Undang-undang",
+   "Ketetapan MPR",
+   "Keputusan presiden"
+  ],
+  "a": 2,
+  "exp": "Jawaban: C. Undang-undang"
+ },
+ {
+  "id": "TWKX110",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Pekerja yang telah memenuhi syarat-syarat dala peraturan perundang-undangan diangkat oleh pejabat yang berwenang, digaji dan diserahi tugas negara disebut",
+  "opts": [
+   "Pegawai negeri",
+   "Pegawai negara",
+   "Pejabat negara",
+   "Petugas negara",
+   "Pejabat administrasi"
+  ],
+  "a": 0,
+  "exp": "Jawaban: A. Pegawai negeri"
+ },
+ {
+  "id": "TWKX111",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Yang dimaksud dengan pembinaan pegawai negeri sipil adalah sebagai berikut, kecuali",
+  "opts": [
+   "Pendidikan",
+   "Pemindahan",
+   "Pemutasian",
+   "Pengangkatan",
+   "Pemberhentian"
+  ],
+  "a": 4,
+  "exp": "Jawaban: E. Pemberhentian"
+ },
+ {
+  "id": "TWKX112",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Setiap pegawai negeri sipil memiliki hak untuk cuti sebagai berikut, kecuali",
+  "opts": [
+   "Cuti hamil",
+   "Cuti besar",
+   "Cuti sakit",
+   "Cuti tahunan",
+   "Cuti karena alas an penting"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Cuti besar"
+ },
+ {
+  "id": "TWKX113",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Apabila seorang pegawai negeri meninggalkan tugas dan kewajibannya selama enam bulan atau lebih berturut-turut secara tidak sah, sanksinya adalah",
+  "opts": [
+   "Dinonaktifkan",
+   "Diberhentikan dengan tidak hormat",
+   "Pembayaran gajinya ditunda",
+   "Diberhentikan dengan hormat",
+   "Diberikan peringatan/taguran keras"
+  ],
+  "a": 1,
+  "exp": "Jawaban: B. Diberhentikan dengan tidak hormat"
+ },
+ {
+  "id": "TWKX114",
+  "cat": "TWK",
+  "hot": false,
+  "q": "Apabila seorang pegawai negeri mengalami kecelakaan dalam menjalankan tugasnya dalam dinas, pegawai itu akan mendapat kompensasi dalam bentuk perawatan, tunjangan atau uang duka. Hal ini diatur oleh PP No. 12/1981 sebab………",
+  "opts": [
+   "Meningkatkan kesejahteraan pegawai",
+   "Memberikan santunan kepada keluarga",
+   "Merupakan hak pegawai",
+   "Suatu keharusan bagi pemerintah",
+   "Pegawai sudah membayar premi asuransi"
+  ],
+  "a": 2,
+  "exp": "Jawaban: C. Merupakan hak pegawai"
+ }
+]
