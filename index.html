@@ -1068,31 +1068,39 @@ const TIPS = {
     label: "Ikhtisar SKD",
     intro: "Tiga tes dalam 100 menit: TWK 30 soal, TIU 35, TKP 45 (total 110). TWK & TIU dinilai 5 poin per jawaban benar; TKP dinilai 1–5 per butir. Lulus = memenuhi passing grade tiap tes <b>dan</b> nilai total minimal 305.",
     cards: [
-      {t:"Peta tes & passing grade", visual: `<svg viewBox="0 0 340 86" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="16" width="90" height="34" rx="6" fill="#1e8e5a"/>
-        <rect x="125" y="16" width="90" height="34" rx="6" fill="#2b6cb0"/>
-        <rect x="230" y="16" width="90" height="34" rx="6" fill="#7048b6"/>
-        <text x="65" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TWK 30</text>
-        <text x="170" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TIU 35</text>
-        <text x="275" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 45</text>
-        <text x="65" y="42" font-size="10" fill="#eaf6ef" text-anchor="middle">PG 65 · maks 150</text>
-        <text x="170" y="42" font-size="10" fill="#e8eff8" text-anchor="middle">PG 80 · maks 175</text>
-        <text x="275" y="42" font-size="10" fill="#f0eafa" text-anchor="middle">PG 166 · maks 225</text>
-        <text x="170" y="66" font-size="10.5" fill="#20242b" font-weight="600" text-anchor="middle">110 soal · 100 menit · nilai maks 550 · PG = passing grade</text>
-        <text x="170" y="80" font-size="9.5" fill="#6b7280" text-anchor="middle">Nilai total minimal 305 — syarat terpisah dari PG per tes</text>
+      {t:"Peta tes & passing grade", visual: `<svg viewBox="0 0 340 112" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="14" width="88" height="42" rx="7" fill="#1e8e5a"/>
+        <rect x="126" y="14" width="88" height="42" rx="7" fill="#2b6cb0"/>
+        <rect x="232" y="14" width="88" height="42" rx="7" fill="#7048b6"/>
+        <text x="64" y="32" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">TWK · 30</text>
+        <text x="170" y="32" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">TIU · 35</text>
+        <text x="276" y="32" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">TKP · 45</text>
+        <text x="64" y="48" font-size="10" fill="#eaf6ef" text-anchor="middle">PG 65 · maks 150</text>
+        <text x="170" y="48" font-size="10" fill="#e8eff8" text-anchor="middle">PG 80 · maks 175</text>
+        <text x="276" y="48" font-size="10" fill="#f0eafa" text-anchor="middle">PG 166 · maks 225</text>
+        <text x="64" y="76" font-size="10.5" font-weight="700" fill="#20242b" text-anchor="middle">min 13 benar</text>
+        <text x="170" y="76" font-size="10.5" font-weight="700" fill="#20242b" text-anchor="middle">min 16 benar</text>
+        <text x="276" y="76" font-size="10.5" font-weight="700" fill="#20242b" text-anchor="middle">rata-rata ≥ 3,7</text>
+        <text x="170" y="100" font-size="10" fill="#6b7280" text-anchor="middle">110 soal · 100 menit · maks 550 · total min 305</text>
       </svg>`, items:[
         "PG tiap tes wajib terpenuhi — kuat di satu tes tidak menutupi lemah di tes lain.",
-        "Komposisi mengikuti Kepmen PANRB 674/2026; selalu cek pengumuman periode Anda."
+        "Penuhi ketiganya → total otomatis ≥ 311, di atas ambang 305.",
+        "Komposisi mengikuti Kepmen PANRB 674/2026; cek pengumuman periode Anda."
       ]},
-      {t:"Membagi 100 menit", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
-        <text x="20" y="14" font-size="10" fill="#6b7280">TWK 25 mnt</text><rect x="20" y="20" width="83" height="12" rx="6" fill="#1e8e5a"/>
-        <text x="115" y="14" font-size="10" fill="#6b7280">TIU 40 mnt</text><rect x="115" y="20" width="133" height="12" rx="6" fill="#2b6cb0"/>
-        <text x="256" y="14" font-size="10" fill="#6b7280">TKP 35 mnt</text><rect x="256" y="20" width="64" height="12" rx="6" fill="#7048b6"/>
-        <text x="170" y="50" font-size="10.5" fill="#20242b" font-weight="600" text-anchor="middle">TWK ±50 dtk/soal · TIU ±68 dtk/soal · TKP ±45 dtk/butir</text>
-        <text x="170" y="66" font-size="9.5" fill="#6b7280" text-anchor="middle">Sisakan 5 menit untuk soal bertanda ragu</text>
+      {t:"Membagi 100 menit", visual: `<svg viewBox="0 0 340 104" xmlns="http://www.w3.org/2000/svg">
+        <text x="20" y="24" font-size="11" fill="#20242b">TWK — 25 mnt</text>
+        <rect x="150" y="14" width="50" height="14" rx="7" fill="#1e8e5a"/>
+        <text x="208" y="24" font-size="10" fill="#6b7280">±50 dtk/soal</text>
+        <text x="20" y="54" font-size="11" fill="#20242b">TIU — 40 mnt</text>
+        <rect x="150" y="44" width="80" height="14" rx="7" fill="#2b6cb0"/>
+        <text x="238" y="54" font-size="10" fill="#6b7280">±68 dtk/soal</text>
+        <text x="20" y="84" font-size="11" fill="#20242b">TKP — 35 mnt</text>
+        <rect x="150" y="74" width="70" height="14" rx="7" fill="#7048b6"/>
+        <text x="228" y="84" font-size="10" fill="#6b7280">±45 dtk/butir</text>
       </svg>`, items:[
         "Numerik paling makan waktu — kerjakan setelah blok yang mudah.",
-        "TKP jangan sampai kejar-kejaran di menit akhir: butir kosong = nilai rendah."
+        "Sisakan 5 menit untuk nomor bertanda ragu.",
+        "TKP jangan kejar-kejaran di akhir: butir kosong = nilai rendah."
       ]},
       {t:"Aturan main yang perlu diingat", items:[
         "Salah/kosong TWK & TIU = 0 — tidak ada pengurangan nilai, jadi di akhir waktu TEBAK semua.",
@@ -1133,11 +1141,15 @@ const TIPS = {
         "Panitia 9: Piagam Jakarta → Pembukaan UUD 1945.",
         "MPR: mengubah UUD (pasal 37) · MK: menguji UU · KY: hak angkat hakim."
       ]},
-      {t:"5 klaster materi yang diujikan", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
-        <text x="8" y="16" font-size="10" fill="#20242b">Pancasila &amp; UUD 1945</text><rect x="150" y="8" width="150" height="10" rx="5" fill="#1e8e5a"/>
-        <text x="8" y="32" font-size="10" fill="#20242b">Sejarah nasional</text><rect x="150" y="24" width="110" height="10" rx="5" fill="#2b8ea5"/>
-        <text x="8" y="48" font-size="10" fill="#20242b">Bela negara &amp; wawasan nusantara</text><rect x="150" y="40" width="80" height="10" rx="5" fill="#b7791f"/>
-        <text x="8" y="64" font-size="10" fill="#20242b">Bahasa Indonesia &amp; kebijakan</text><rect x="150" y="56" width="60" height="10" rx="5" fill="#7048b6"/>
+      {t:"Klaster materi yang diujikan", visual: `<svg viewBox="0 0 340 112" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="20" font-size="10.5" fill="#20242b">Pancasila &amp; UUD 1945</text>
+        <rect x="170" y="12" width="140" height="12" rx="6" fill="#1e8e5a"/>
+        <text x="8" y="48" font-size="10.5" fill="#20242b">Sejarah nasional</text>
+        <rect x="170" y="40" width="105" height="12" rx="6" fill="#2b8ea5"/>
+        <text x="8" y="76" font-size="10.5" fill="#20242b">Bela negara &amp; wawasan nusantara</text>
+        <rect x="170" y="68" width="76" height="12" rx="6" fill="#b7791f"/>
+        <text x="8" y="104" font-size="10.5" fill="#20242b">Bahasa Indonesia &amp; kebijakan</text>
+        <rect x="170" y="96" width="58" height="12" rx="6" fill="#7048b6"/>
       </svg>`, items:[
         "Pancasila & UUD: pasal kunci (22E pemilu, 31 pendidikan, 28J HAM), amandemen, lembaga.",
         "Sejarah: proklamasi, pergerakan nasional, tokoh & organisasinya.",
@@ -1162,54 +1174,54 @@ const TIPS = {
         "Kata baku yang sering keluar: esai, konsekuensi, pengerah, sistematis.",
         "Tak paham relasinya? Coba bentuk kalimat 'A untuk B seperti C untuk D'."
       ]},
-      {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
-        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Jalan pintas yang paling sering dipakai</text>
-        <rect x="20" y="22" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="92" y="38" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 → :4 lalu ×100</text>
-        <rect x="175" y="22" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="247" y="38" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">35² → 3×4 | tulis 25</text>
-        <rect x="20" y="52" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="92" y="68" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">15% → 10% + 5%</text>
-        <rect x="175" y="52" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="247" y="68" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 → ×100 − n</text>
+      {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 118" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="14" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="90" y="33" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 → :4, ×100</text>
+        <rect x="180" y="14" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="250" y="33" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">35² → 3×4, tulis 25</text>
+        <rect x="20" y="66" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="90" y="85" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">15% → 10% + 5%</text>
+        <rect x="180" y="66" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="250" y="85" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 → ×100 − n</text>
       </svg>`, items:[
         "Persamaan rumit: substitusi opsi satu per satu — sering lebih cepat.",
         "Deret: cek beda tetap → rasio tetap → kuadrat/segitiga/Fibonacci/prima.",
         "Koma bergeser: ×10, ×100, :10 — hafalkan, jangan dihitung panjang."
       ]},
-      {t:"Figural — pola visual", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
-        <text x="170" y="11" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur tiap langkah</text>
-        <rect x="20" y="24" width="30" height="30" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
-        <text x="35" y="70" font-size="10" fill="#6b7280" text-anchor="middle">4 sisi</text>
-        <polygon points="118,20 137,34 130,56 106,56 99,34" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
-        <text x="118" y="70" font-size="10" fill="#6b7280" text-anchor="middle">5 sisi</text>
-        <polygon points="196,24 226,24 240,39 226,54 196,54 182,39" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
-        <text x="211" y="70" font-size="10" fill="#6b7280" text-anchor="middle">6 sisi</text>
-        <rect x="272" y="22" width="38" height="34" rx="7" fill="none" stroke="#d3cec0" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="291" y="45" font-size="16" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
-        <text x="291" y="70" font-size="10" fill="#b7791f" text-anchor="middle">segi 7</text>
+      {t:"Figural — pola visual", visual: `<svg viewBox="0 0 340 92" xmlns="http://www.w3.org/2000/svg">
+        <text x="170" y="14" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur tiap langkah</text>
+        <rect x="20" y="30" width="30" height="30" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="35" y="80" font-size="10" fill="#6b7280" text-anchor="middle">4 sisi</text>
+        <polygon points="118,26 137,40 130,62 106,62 99,40" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="118" y="80" font-size="10" fill="#6b7280" text-anchor="middle">5 sisi</text>
+        <polygon points="196,30 226,30 240,45 226,60 196,60 182,45" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+        <text x="211" y="80" font-size="10" fill="#6b7280" text-anchor="middle">6 sisi</text>
+        <rect x="272" y="28" width="38" height="34" rx="7" fill="none" stroke="#d3cec0" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="291" y="51" font-size="16" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
+        <text x="291" y="80" font-size="10" fill="#b7791f" text-anchor="middle">segi 7</text>
       </svg>`, items:[
         "Periksa SATU dimensi tiap langkah: sisi/titik, rotasi, cermin, posisi titik.",
         "Dua opsi terasa benar? Cari beda kecil: arah putar, titik dalam vs luar.",
         "Opsi diacak posisinya tiap sesi — fokus ke pola, bukan hurufnya.",
         "Maks ±45 detik; lewat itu, tandai ragu dan lanjut."
       ]},
-      {t:"Strategi sesi TIU", visual: `<svg viewBox="0 0 340 72" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="46" cy="32" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
+      {t:"Strategi sesi TIU", visual: `<svg viewBox="0 0 340 84" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="46" cy="36" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
         <text x="46" y="37" font-size="12" font-weight="700" fill="#1e8e5a" text-anchor="middle">A</text>
-        <circle cx="118" cy="32" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
+        <circle cx="118" cy="36" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
         <text x="118" y="37" font-size="12" font-weight="700" fill="#1e8e5a" text-anchor="middle">B</text>
-        <circle cx="190" cy="32" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
-        <text x="190" y="37" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">C</text>
-        <line x1="179" y1="21" x2="201" y2="43" stroke="#c94040" stroke-width="2.5"/>
-        <line x1="201" y1="21" x2="179" y2="43" stroke="#c94040" stroke-width="2.5"/>
-        <circle cx="262" cy="32" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
-        <text x="262" y="37" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">D</text>
-        <line x1="251" y1="21" x2="273" y2="43" stroke="#c94040" stroke-width="2.5"/>
-        <line x1="273" y1="21" x2="251" y2="43" stroke="#c94040" stroke-width="2.5"/>
-        <text x="170" y="66" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi salah → pilihan tinggal 2 (50%)</text>
+        <circle cx="190" cy="36" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
+        <text x="190" y="41" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">C</text>
+        <line x1="179" y1="25" x2="201" y2="47" stroke="#c94040" stroke-width="2.5"/>
+        <line x1="201" y1="25" x2="179" y2="47" stroke="#c94040" stroke-width="2.5"/>
+        <circle cx="262" cy="36" r="17" fill="none" stroke="#d3cec0" stroke-width="2"/>
+        <text x="262" y="41" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">D</text>
+        <line x1="251" y1="25" x2="273" y2="47" stroke="#c94040" stroke-width="2.5"/>
+        <line x1="273" y1="25" x2="251" y2="47" stroke="#c94040" stroke-width="2.5"/>
+        <text x="170" y="76" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi salah → pilihan tinggal 2 (50%)</text>
       </svg>`, items:[
         "Mulai dari subtes terkuat — kunci poin awal dengan percaya diri.",
+        "Minimal lolos TIU: 16 dari 35 benar (PG 80).",
         "Peta soal dipakai untuk lompat ke nomor bertanda ragu sebelum waktu habis."
       ]},
       {t:"Kamus rumus cepat (koleksi 2026)", items:[
@@ -1234,17 +1246,17 @@ const TIPS = {
   tkp: {
     color: "var(--figural)",
     label: "TKP — Karakteristik Pribadi",
-    intro: "TKP menilai karakter sesuai nilai dasar ASN: tiap butir bernilai 1–5, tanpa jawaban salah akademis — tapi ada jawaban PALING bernilai. Porsi terbesar SKD: 45 butir, maks 225. Termasuk kamus 12 jenis butir di bawah.",
+    intro: "TKP menilai karakter sesuai nilai dasar ASN: tiap butir bernilai 1–5, tanpa jawaban salah akademis — tapi ada jawaban PALING bernilai. Porsi terbesar SKD: 45 butir, maks 225 — butuh rata-rata ≥ 3,7 per butir (PG 166).",
     cards: [
-      {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 64" xmlns="http://www.w3.org/2000/svg">
+      {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#c94040"/><stop offset="0.5" stop-color="#d9a04b"/><stop offset="1" stop-color="#1e8e5a"/>
         </linearGradient></defs>
-        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Tiap butir dinilai 1–5 — cari yang PALING bernilai</text>
-        <rect x="20" y="22" width="300" height="14" rx="7" fill="url(#gtkp)"/>
-        <text x="20" y="54" font-size="10" fill="#6b7280">nilai 1</text>
-        <text x="170" y="54" font-size="10" fill="#6b7280" text-anchor="middle">3</text>
-        <text x="320" y="54" font-size="10" fill="#6b7280" text-anchor="end">nilai 5</text>
+        <text x="170" y="16" font-size="10" fill="#6b7280" text-anchor="middle">Tiap butir dinilai 1–5 — cari yang PALING bernilai</text>
+        <rect x="20" y="30" width="300" height="14" rx="7" fill="url(#gtkp)"/>
+        <text x="20" y="64" font-size="10" fill="#6b7280">nilai 1</text>
+        <text x="170" y="64" font-size="10" fill="#6b7280" text-anchor="middle">3</text>
+        <text x="320" y="64" font-size="10" fill="#6b7280" text-anchor="end">nilai 5</text>
       </svg>`, items:[
         "Melayani bangsa & negara · Antikorupsi: jujur, tegas pada kecurangan.",
         "Nasionalisme: persatuan dulu · Mutu: berorientasi hasil & perbaikan.",
@@ -1281,6 +1293,7 @@ const TIPS = {
       ]},
       {t:"Kelola waktu dan kepala", items:[
         "45 butir ±35 menit — cukup ±45 detik per butir.",
+        "Minimal lolos: rata-rata 3,7 per butir — praktisnya hampir semua jawaban bernilai 4–5.",
         "Insting jujur biasanya sudah tepat — jangan menimbang terlalu lama.",
         "Jawab SEMUA nomor — kosong otomatis bernilai rendah."
       ]}
