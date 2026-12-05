@@ -295,7 +295,7 @@
       </div>
       <div>
         <h3>Simulasi SKD &middot; 110 soal, 100 menit</h3>
-        <div class="sub">Campuran TWK, TIU, dan TKP mengikuti komposisi SKD (30/35/45), lengkap dengan perkiraan nilai akhir. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
+        <div class="sub">Campuran TWK, TIU, dan TKP mengikuti komposisi SKD (30/35/45), lengkap dengan perkiraan nilai akhir. Soal TWK simulasi diambil dari koleksi khusus hasil kurasi DPP ADAPI 2026. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
       </div>
       <div class="simstart">
         <input id="simName" maxlength="24" placeholder="Nama peserta (untuk kartu hasil)...">
@@ -438,6 +438,7 @@
 <script>
 "use strict";
 let BANK = null;
+let SIM_IDS = new Set();
 const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", all:"Campuran"};
 const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
 const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
@@ -449,7 +450,8 @@ Promise.all([
   fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
   fetch("cpns_bank_e.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
 ]).then(([a,b,c,d,e])=>{
-  BANK = [...a, ...b, ...c, ...d, ...(e||[])]; renderMenu();
+  BANK = [...a, ...b, ...c, ...d, ...(e||[])];
+SIM_IDS = new Set((e||[]).filter(q=>q.id.startsWith("TWKX")).map(q=>q.id)); renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
 });
@@ -722,14 +724,15 @@ function renderMenu(){
   const hotTot = BANK.filter(q=>q.hot).length;
   $("heroStats").innerHTML =
     `<span class="hchip"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--flag)"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.8-2.6-.8-2.6S17 10 17 13.5A5.5 5.5 0 0 1 6 13.5C6 7.5 12 6.5 12 2z"/></svg> <b>${st}</b>&nbsp;hari beruntun</span>` +
-    `<span class="hchip"><b>${BANK.length}</b>&nbsp;soal siap</span>` +
+    `<span class="hchip"><b>${BANK.length - SIM_IDS.size}</b>&nbsp;soal latihan</span>` +
+    `<span class="hchip"><b>${SIM_IDS.size}</b>&nbsp;soal simulasi</span>` +
     `<span class="hchip">★ <b>${hotTot}</b>&nbsp;soal sering keluar</span>`;
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
   ["TWK","tiu","tkp"].forEach(cat=>{
     const isTiu = cat==="tiu";
-    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat);
+    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
     const unseen = pool.filter(q=>!store.seen[q.id]).length;
     const row = document.createElement("div");
@@ -775,13 +778,14 @@ function startQuiz(cat, sim){
   let qs;
   if(sim){
     const n = {TWK:30, verbal:10, numerik:15, figural:10, tkp:45};
-    const pick = c => pickLeastSeen(BANK.filter(q=>q.cat===c), n[c]);
+    const poolOf = c => (c==="TWK" && SIM_IDS.size) ? BANK.filter(q=>SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===c);
+    const pick = c => pickLeastSeen(poolOf(c), n[c]);
     qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural"), ...pick("tkp")]);
   } else if(cat==="tiu"){
     const pool = BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp");
     qs = pickLeastSeen(pool, pool.length);
   } else {
-    const pool = cat==="all" ? BANK : BANK.filter(q=>q.cat===cat);
+    const pool = cat==="all" ? BANK.filter(q=>!SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     qs = pickLeastSeen(pool, pool.length);
   }
   qs = qs.map(instance);

@@ -16,6 +16,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
   Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
   kunci yang keliru dikoreksi, soal kedaluwarsa/ambigu dibuang; 112 soal berformat 5 opsi (A–E).
+  **Pemisahan jalur**: 114 soal hasil panenan hanya dipakai di Simulasi SKD;
+  latihan TWK/TIU/TKP tetap memakai bank inti yang dikurasikan.
 - **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.
 - **Simulasi ala SKD**: meminta nama peserta dulu (untuk kartu hasil), komposisi & timer
   persis ujian asli (110 soal / 100 menit), papan skor per tes + perkiraan nilai /550.
