@@ -250,6 +250,13 @@
   .profadd{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   .profadd input{flex:1;min-width:180px;border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px 14px;font:inherit;color:var(--ink);background:var(--card)}
   .profadd input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .simarch{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
+  .simarch h3{margin:0 0 6px;font-size:16px}
+  .simarch .ssum{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .srow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--border)}
+  .srow b{font-size:20px}
+  .srow b small{font-size:12px;color:var(--soft);font-weight:600}
+  .srow .meta{font-size:12.5px;color:var(--soft);text-align:right}
   #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
     background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 20px;font-size:14px;box-shadow:var(--shadow-lift);
     transition:opacity .25s ease, transform .25s ease;max-width:min(90vw,480px);text-align:center;z-index:50}
@@ -339,6 +346,8 @@
     </div>
     <div class="tipintro">Profil menyimpan progres masing-masing orang <b>hanya di perangkat ini</b> — tidak ada yang terkirim ke mana pun. Untuk berbagi hasil, gunakan tombol <b>Bagikan</b>: ringkasannya tersalin siap tempel di WhatsApp.</div>
     <div id="profList"></div>
+    <h2 style="margin:24px 0 10px;font-size:17px">Riwayat simulasi SKD <small style="color:var(--muted);font-weight:500">(per nama peserta yang ditulis sebelum simulasi)</small></h2>
+    <div id="simArchList"></div>
     <div class="profadd">
       <input id="profNew" maxlength="24" placeholder="Nama teman belajar baru...">
       <button class="primary" id="btnProfAdd">+ Tambah profil</button>
@@ -617,6 +626,59 @@ function shareProfile(name){
   copyText(L.join("\n"), "Progres tersalin — siap ditempel ke teman belajar Anda");
 }
 
+function saveSimArchive(){
+  const name = session.taker || PROFILES.active;
+  const key = "cpns_" + pslug(name) + "_sims_v1";
+  let arr = [];
+  try{ arr = JSON.parse(localStorage.getItem(key)||"[]"); }catch(e){ arr = []; }
+  const groups = {TWK:{n:0,ok:0}, tiu:{n:0,ok:0}, tkp:{n:0,ok:0}};
+  let tkpSum=0, tkpMax=0, twkOk=0, tiuOk=0, answered=0;
+  session.questions.forEach((q,i)=>{
+    const a=session.answers[i];
+    if(a!==null) answered++;
+    if(q.cat==="TWK"){ groups.TWK.n++; if(a===q.a){ groups.TWK.ok++; twkOk++; } }
+    else if(q.cat==="tkp"){ groups.tkp.n++; tkpMax+=5; if(a!==null){ tkpSum+=q.w[a]; if(q.w[a]===5) groups.tkp.ok++; } }
+    else { groups.tiu.n++; if(a===q.a){ groups.tiu.ok++; tiuOk++; } }
+  });
+  arr.unshift({t:Date.now(), who:name, est:twkOk*5+tiuOk*5+tkpSum, answered, n:session.questions.length,
+    twk:`${groups.TWK.ok}/${groups.TWK.n}`, tiu:`${groups.tiu.ok}/${groups.tiu.n}`,
+    tkp:`${groups.tkp.ok}/${groups.tkp.n}`, tkpSum, tkpMax});
+  arr = arr.slice(0,50);
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+function renderSimArchive(){
+  const box = $("simArchList");
+  box.innerHTML = "";
+  const names = [...PROFILES.list];
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    const m = k && k.match(/^cpns_(.+)_sims_v1$/);
+    if(!m) continue;
+    try{
+      const arr = JSON.parse(localStorage.getItem(k)||"[]");
+      const who = (arr[0] && arr[0].who) || m[1];
+      if(!names.some(n=>pslug(n)===m[1])) names.push(who);
+    }catch(e){}
+  }
+  names.forEach(name=>{
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem("cpns_"+pslug(name)+"_sims_v1")||"[]"); }catch(e){ arr = []; }
+    const rows = arr.slice(0,12).map(x=>{
+      const tgl = new Date(x.t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+      const pct = x.n? Math.round(x.answered/x.n*100):0;
+      const lulus = x.est>=305 ? ' <span class="hotchip">di atas ambang 305</span>' : "";
+      return `<div class="srow"><b>${x.est}<small>/550</small></b><span>TWK ${x.twk} &middot; TIU ${x.tiu} &middot; TKP ${x.tkpSum}/${x.tkpMax}</span><span class="meta">${tgl} &middot; ${pct}% terjawab${lulus}</span></div>`;
+    }).join("");
+    const d = document.createElement("div");
+    d.className = "simarch";
+    d.innerHTML = `<h3>${name}${name===PROFILES.active?' <span class="hotchip">aktif</span>':""}</h3>` +
+      (arr.length
+        ? `<div class="ssum">${arr.length} simulasi tersimpan &middot; terakhir ${arr[0].est}/550 &middot; terbaik ${Math.max(...arr.map(x=>x.est))}/550</div>${rows}`
+        : `<div class="ssum">Belum ada simulasi tersimpan untuk nama ini.</div>`);
+    box.appendChild(d);
+  });
+}
+
 /* ---------- halaman profil ---------- */
 function renderProf(){
   const box = $("profList"); box.innerHTML = "";
@@ -648,7 +710,7 @@ function renderProf(){
     const name = b.dataset.del;
     if(PROFILES.list.length <= 1){ toast("Minimal satu profil harus tersisa."); return; }
     if(!confirm(`Hapus profil "${name}" beserta seluruh datanya di perangkat ini?`)) return;
-    ["progress_v1","seen_v1","streak_v1","log_v1","day_v1"].forEach(k=>localStorage.removeItem("cpns_"+pslug(name)+"_"+k));
+    ["progress_v1","seen_v1","streak_v1","log_v1","day_v1","sims_v1"].forEach(k=>localStorage.removeItem("cpns_"+pslug(name)+"_"+k));
     PROFILES.list = PROFILES.list.filter(x=>x!==name);
     if(PROFILES.active === name){
       PROFILES.active = PROFILES.list[0];
@@ -1293,6 +1355,7 @@ function finish(){
     rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${est}/550</b> (TWK ${twkOk}&times;5 + TIU ${tiuOk}&times;5 + TKP ${tkpSum}/225) &middot; ambang lulus: TWK 65 &middot; TIU 80 &middot; TKP 166 &middot; total 305.</td></tr>`;
   }
   $("resTable").innerHTML = rows;
+  if(session.mode==="sim" && !session.review) saveSimArchive();
   if(session.mode!=="sim" && !session.review) store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
   if(passed) confetti();
@@ -1306,7 +1369,7 @@ $("btnDash").onclick = ()=>{ renderDash(); show("dash"); };
 $("btnDashHome").onclick = goHome;
 $("btnTips").onclick = goTips;
 $("btnTipsHome").onclick = goHome;
-$("btnProf").onclick = ()=>{ renderProf(); show("prof"); };
+$("btnProf").onclick = ()=>{ renderProf(); renderSimArchive(); show("prof"); };
 $("btnProfHome").onclick = goHome;
 $("btnProfAdd").onclick = addProfile;
 $("profNew").addEventListener("keydown", e=>{ if(e.key==="Enter") addProfile(); });

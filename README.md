@@ -21,6 +21,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.
 - **Simulasi ala SKD**: meminta nama peserta dulu (untuk kartu hasil), komposisi & timer
   persis ujian asli (110 soal / 100 menit), papan skor per tes + perkiraan nilai /550.
+  Hasil simulasi **diarsipkan per nama peserta** (maks 50 terakhir, hanya di perangkat ini)
+  dan bisa dilihat kapan pun di halaman Profil → Riwayat simulasi SKD; tidak memengaruhi dashboard.
 - **Dashboard performa**: hanya mengukur TWK, TIU, TKP (simulasi tidak dihitung) — akurasi,
   tren sesi, aktivitas 7 hari, streak, rekomendasi fokus.
 - **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.
