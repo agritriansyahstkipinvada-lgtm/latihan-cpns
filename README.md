@@ -26,6 +26,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Dashboard performa**: hanya mengukur TWK, TIU, TKP (simulasi tidak dihitung) — akurasi,
   tren sesi, aktivitas 7 hari, streak, rekomendasi fokus.
 - **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.
+  Diperkaya dari koleksi DPP ADAPI 2026: kamus rumus cepat & daftar jebakan umum TIU,
+  serta kamus 12 jenis soal TKP beserta cara memilih jawaban bernilai 5.
 - **Profil multi-pengguna**: beberapa orang bisa latihan di perangkat yang sama,
   data tiap orang terpisah. Tanpa login, tanpa akun, tanpa server.
 - **Bagikan hasil/progres**: ringkasan tersalin siap tempel ke WhatsApp, lengkap dengan link situs.
