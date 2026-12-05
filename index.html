@@ -1066,120 +1066,119 @@ const TIPS = {
   skd: {
     color: "var(--accent)",
     label: "Ikhtisar SKD",
-    intro: "SKD terdiri dari tiga tes dengan karakter berbeda: TWK dan TIU dinilai dari jawaban benar, sedangkan TKP dinilai 1\u20135 per butir. Untuk lulus Anda harus memenuhi passing grade tiap tes DAN nilai total minimal 305.",
+    intro: "Tiga tes dalam 100 menit: TWK 30 soal, TIU 35, TKP 45 (total 110). TWK & TIU dinilai 5 poin per jawaban benar; TKP dinilai 1–5 per butir. Lulus = memenuhi passing grade tiap tes <b>dan</b> nilai total minimal 305.",
     cards: [
       {t:"Peta tes & passing grade", visual: `<svg viewBox="0 0 340 86" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="8" width="97" height="26" rx="6" fill="#1e8e5a"/>
-        <rect x="101" y="8" width="113" height="26" rx="6" fill="#2b6cb0"/>
-        <rect x="218" y="8" width="122" height="26" rx="6" fill="#7048b6"/>
-        <text x="48" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TWK 30</text>
-        <text x="157" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TIU 35</text>
-        <text x="279" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 45</text>
-        <text x="48" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 65</text>
-        <text x="157" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 80</text>
-        <text x="279" y="52" font-size="11" font-weight="700" fill="#20242b" text-anchor="middle">PG 166</text>
-        <text x="170" y="78" font-size="11" fill="#20242b" font-weight="600" text-anchor="middle">110 soal \u00b7 100 menit \u00b7 nilai maks 550 \u00b7 PG = passing grade</text>
+        <rect x="20" y="16" width="90" height="34" rx="6" fill="#1e8e5a"/>
+        <rect x="125" y="16" width="90" height="34" rx="6" fill="#2b6cb0"/>
+        <rect x="230" y="16" width="90" height="34" rx="6" fill="#7048b6"/>
+        <text x="65" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TWK 30</text>
+        <text x="170" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TIU 35</text>
+        <text x="275" y="25" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">TKP 45</text>
+        <text x="65" y="42" font-size="10" fill="#eaf6ef" text-anchor="middle">PG 65 · maks 150</text>
+        <text x="170" y="42" font-size="10" fill="#e8eff8" text-anchor="middle">PG 80 · maks 175</text>
+        <text x="275" y="42" font-size="10" fill="#f0eafa" text-anchor="middle">PG 166 · maks 225</text>
+        <text x="170" y="66" font-size="10.5" fill="#20242b" font-weight="600" text-anchor="middle">110 soal · 100 menit · nilai maks 550 · PG = passing grade</text>
+        <text x="170" y="80" font-size="9.5" fill="#6b7280" text-anchor="middle">Nilai total minimal 305 — syarat terpisah dari PG per tes</text>
       </svg>`, items:[
-        "<b>TWK</b> 30 soal \u2014 passing grade 65, nilai maks 150.",
-        "<b>TIU</b> 35 soal \u2014 passing grade 80, nilai maks 175.",
-        "<b>TKP</b> 45 butir \u2014 passing grade 166, nilai maks 225 \u2014 porsi terbesar SKD.",
-        "PG tiap tes wajib terpenuhi dan nilai total minimal 305 (kebutuhan umum) \u2014 dua syarat terpisah; komposisi 30/35/45 mengikuti Kepmen PANRB No. 674/2026, selalu cek pengumuman periode Anda."
+        "PG tiap tes wajib terpenuhi — kuat di satu tes tidak menutupi lemah di tes lain.",
+        "Komposisi mengikuti Kepmen PANRB 674/2026; selalu cek pengumuman periode Anda."
       ]},
-      {t:"Membagi 100 menit", items:[
-        "<b>TWK \u00b125 menit</b> \u2192 sekitar 50 detik per soal.",
-        "<b>TIU \u00b140 menit</b> \u2192 \u00b168 detik per soal; figural dikejar cepat, numerik boleh sedikit lebih lama.",
-        "<b>TKP \u00b135 menit</b> \u2192 \u00b145 detik per butir; pakai insting, jangan berpangku lama.",
-        "Sisakan \u00b15 menit untuk kembali ke nomor yang ditandai ragu."
+      {t:"Membagi 100 menit", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
+        <text x="20" y="14" font-size="10" fill="#6b7280">TWK 25 mnt</text><rect x="20" y="20" width="83" height="12" rx="6" fill="#1e8e5a"/>
+        <text x="115" y="14" font-size="10" fill="#6b7280">TIU 40 mnt</text><rect x="115" y="20" width="133" height="12" rx="6" fill="#2b6cb0"/>
+        <text x="256" y="14" font-size="10" fill="#6b7280">TKP 35 mnt</text><rect x="256" y="20" width="64" height="12" rx="6" fill="#7048b6"/>
+        <text x="170" y="50" font-size="10.5" fill="#20242b" font-weight="600" text-anchor="middle">TWK ±50 dtk/soal · TIU ±68 dtk/soal · TKP ±45 dtk/butir</text>
+        <text x="170" y="66" font-size="9.5" fill="#6b7280" text-anchor="middle">Sisakan 5 menit untuk soal bertanda ragu</text>
+      </svg>`, items:[
+        "Numerik paling makan waktu — kerjakan setelah blok yang mudah.",
+        "TKP jangan sampai kejar-kejaran di menit akhir: butir kosong = nilai rendah."
       ]},
       {t:"Aturan main yang perlu diingat", items:[
-        "Jawaban salah tidak mengurangi skor \u2014 setelah eliminasi, berani tebak.",
-        "TKP: jawab SEMUA butir \u2014 butir kosong otomatis bernilai rendah.",
-        "Skor maksimal 550: TWK 150 + TIU 175 + TKP 225 \u2014 TKP memberi bobot nilai terbesar, jangan dikerjakan dengan sisa waktu saja.",
-        "Biasakan latihan memakai timer penuh (tombol simulasi) supaya peka terhadap laju 100 menit."
+        "Salah/kosong TWK & TIU = 0 — tidak ada pengurangan nilai, jadi di akhir waktu TEBAK semua.",
+        "TKP wajib dijawab semua — butir kosong otomatis kehilangan 1–5 poin.",
+        "Nilai maks 550: TWK 150 + TIU 175 + TKP 225 — TKP bobotnya terbesar."
       ]},
       {t:"Urutan mengerjakan yang disarankan", items:[
-        "<b>TWK dulu</b>: berbasis hafalan, menghidupkan kepala dan mengunci skor cepat.",
-        "<b>TIU di tengah</b>: butuh fokus penuh \u2014 kerjakan sesuai kekuatan (verbal \u2192 numerik \u2192 figural).",
-        "<b>TKP terakhir</b>: insting tetap tajam walau mulai lelah.",
-        "Aturan pribadi: satu soal mentok 1 menit \u2192 tandai ragu, pindah."
+        "Mulai dari subtes terkuat → kunci skor awal dengan tenang.",
+        "Blok mudah dulu (verbal, figural), numerik setelahnya.",
+        "Tandai ragu, jangan berpangku >90 detik di satu soal."
+      ]},
+      {t:"Kuasai papan skor", items:[
+        "Latihan singkat: lulus di 61%. Ini ambang latihan, bukan passing grade SKD.",
+        "Simulasi menghitung nilai ala SKD: benar ×5, TKP 1–5, perkiraan maks 550.",
+        "Cek dashboard tiap 2–3 hari: fokus ke kategori dengan akurasi terendah."
       ]}
     ]
   },
   twk: {
     color: "var(--twk)",
-    label: "TWK \u2014 Wawasan Kebangsaan",
-    intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah perjuangan bangsa, dan kebahasaan. Cakupannya luas, jadi strateginya bukan menghafal semuanya, tapi menguasai bagian yang paling sering keluar.",
+    label: "TWK — Wawasan Kebangsaan",
+    intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah, bela negara, wawasan nusantara, hingga bahasa Indonesia. 30 soal, passing grade 65 — butuh minimal 13 benar.",
     cards: [
-      {t:"Kuasai papan skor", items:[
-        "<b>Pancasila</b>: makna tiap sila + contoh perilaku sehari-hari (favorit soal).",
-        "<b>UUD 1945</b>: pasal populer \u2014 27, 28A-E, 29, 31, 33, 34 \u2014 plus AMDEM (pasal 35-54).",
-        "<b>Sejarah kunci</b>: BPUPKI \u2192 PPKI \u2192 Proklamasi \u2192 pemerintahan awal.",
-        "<b>Lembaga negara</b>: tugas & kewenangan MPR, DPR, Presiden, MA, MK, KY, BPK, DPD."
-      ]},
-      {t:"Bedakan sidang dan lembaga", visual: `<svg viewBox="0 0 340 94" xmlns="http://www.w3.org/2000/svg">
-        <line x1="20" y1="48" x2="320" y2="48" stroke="#d3cec0" stroke-width="2"/>
-        <circle cx="38" cy="48" r="6" fill="#1e8e5a"/><circle cx="126" cy="48" r="6" fill="#1e8e5a"/>
-        <circle cx="214" cy="48" r="6" fill="#1e8e5a"/><circle cx="302" cy="48" r="6" fill="#1e8e5a"/>
-        <text x="38" y="28" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">29 Mei\u20131 Jun</text>
-        <text x="38" y="16" font-size="8.5" fill="#6b7280" text-anchor="middle">Sidang I: dasar negara</text>
-        <text x="126" y="74" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">22 Juni</text>
-        <text x="126" y="86" font-size="8.5" fill="#6b7280" text-anchor="middle">Piagam Jakarta</text>
-        <text x="214" y="28" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">10\u201317 Juli</text>
-        <text x="214" y="16" font-size="8.5" fill="#6b7280" text-anchor="middle">Sidang II: rancangan UUD</text>
-        <text x="302" y="74" font-size="9.5" font-weight="700" fill="#20242b" text-anchor="middle">17\u201318 Agustus</text>
-        <text x="302" y="86" font-size="8.5" fill="#6b7280" text-anchor="middle">Proklamasi \u00b7 UUD disahkan</text>
+      {t:"Kuasai papan skor", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="52" cy="34" r="24" fill="none" stroke="#d3cec0" stroke-width="8"/>
+        <circle cx="52" cy="34" r="24" fill="none" stroke="#1e8e5a" stroke-width="8" stroke-dasharray="98 151" transform="rotate(-90 52 34)"/>
+        <text x="52" y="39" font-size="13" font-weight="700" fill="#1e8e5a" text-anchor="middle">65%</text>
+        <text x="112" y="24" font-size="11" fill="#20242b" font-weight="600">Target minimal: 13 dari 30 benar</text>
+        <text x="112" y="42" font-size="10" fill="#6b7280">Rata-rata aman peserta lulus: 16–20 benar</text>
+        <text x="112" y="58" font-size="10" fill="#6b7280">Nilai maks 150 — tiap benar = 5 poin</text>
       </svg>`, items:[
-        "BPUPKI sidang I (29 Mei\u20131 Juni 1945): dasar negara; sidang II (10\u201317 Juli 1945): rancangan UUD.",
-        "PPKI (18 Agustus 1945): mengesahkan UUD dan melantik presiden-wakil presiden.",
-        "Tanggal sering dijadikan jebakan: 1 Juni (lahir Pancasila), 17 Agustus (proklamasi), 18 Agustus (UUD disahkan).",
-        "Ingat siapa ketuanya: BPUPKI = Radjiman, PPKI = Soekarno."
+        "Butir berpasangan (pola soal mirip) sering muncul — jawab konsisten.",
+        "Pola 'kecuali' & 'tidak termasuk': baca ulang pertanyaan sebelum memilih."
+      ]},
+      {t:"Bedakan sidang dan lembaga", items:[
+        "BPUPKI (29 Apr 1945): merancang dasar negara & UUD.",
+        "PPKI (18 Agu 1945): mengesahkan UUD, memilih presiden.",
+        "Panitia 9: Piagam Jakarta → Pembukaan UUD 1945.",
+        "MPR: mengubah UUD (pasal 37) · MK: menguji UU · KY: hak angkat hakim."
+      ]},
+      {t:"5 klaster materi yang diujikan", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
+        <text x="8" y="16" font-size="10" fill="#20242b">Pancasila &amp; UUD 1945</text><rect x="150" y="8" width="150" height="10" rx="5" fill="#1e8e5a"/>
+        <text x="8" y="32" font-size="10" fill="#20242b">Sejarah nasional</text><rect x="150" y="24" width="110" height="10" rx="5" fill="#2b8ea5"/>
+        <text x="8" y="48" font-size="10" fill="#20242b">Bela negara &amp; wawasan nusantara</text><rect x="150" y="40" width="80" height="10" rx="5" fill="#b7791f"/>
+        <text x="8" y="64" font-size="10" fill="#20242b">Bahasa Indonesia &amp; kebijakan</text><rect x="150" y="56" width="60" height="10" rx="5" fill="#7048b6"/>
+      </svg>`, items:[
+        "Pancasila & UUD: pasal kunci (22E pemilu, 31 pendidikan, 28J HAM), amandemen, lembaga.",
+        "Sejarah: proklamasi, pergerakan nasional, tokoh & organisasinya.",
+        "Bela negara & Wawasan Nusantara: konsep + contoh penerapan sehari-hari.",
+        "Bahasa: istilah baku vs tidak baku, fungsi bahasa Indonesia."
       ]},
       {t:"Kelola waktu", items:[
-        "Dalam SKD asli: TWK 30 soal dalam \u00b125 menit \u2014 sekitar 50 detik per soal.",
-        "Kalau terlalu lama mengingat, tandai ragu-ragu dan lewati dulu \u2014 rata-rata butuh 30 detik kalau materinya dikuasai.",
-        "Latihan rutin lebih penting daripada baca panjang sekali sehari."
-      ]},
-      {t:"Waspadai jebakan pilihan", items:[
-        "Opsi dengan kata terlalu mutlak seperti <b>hanya</b>, <b>selalu</b>, <b>wajib semua</b> sering kali bukan jawaban terbaik.",
-        "Opsi campuran (setengah benar setengah salah) adalah jebakan klasik \u2014 cek setiap potongannya.",
-        "Pilih yang <b>paling tepat</b> untuk pertanyaan, bukan yang sekadar benar secara umum."
+        "Target ±50 detik per soal — 25 menit untuk 30 soal.",
+        "Soal pasal: ingat kata kuncinya, bukan hafalan utuh.",
+        "Kosong di akhir = menebak — tidak ada penalti salah."
       ]}
     ]
   },
   tiu: {
     color: "var(--verbal)",
-    label: "TIU \u2014 Tes Intelegensia Umum",
-    intro: "TIU menguji kemampuan verbal, numerik, dan figural. Kuncinya dua: mengenali pola soal dengan cepat, dan berani pindah soal saat satu nomor menguras waktu.",
+    label: "TIU — Tes Intelegensia Umum",
+    intro: "TIU menggabungkan verbal, numerik, dan figural dalam 35 soal (passing grade 80 — butuh minimal 16 benar). Kuncinya: pola cepat dikenali, rumus tepat sasaran, jebakan dihindari.",
     cards: [
-      {t:"Verbal \u2014 relasi kata", items:[
-        "Analogi: temukan dulu relasinya (fungsi, sebab-akibat, bagian-keseluruhan, tempat), lalu terapkan <b>persis</b> relasi yang sama ke semua opsi.",
-        "Jangan tergoda opsi yang sinonim tapi relasinya beda jenis.",
-        "Silogisme: tulis ringkas dengan simbol (semua A = B; B \u2260 C), jangan dikepala saja.",
-        "Sinonim-antonim: kalau ragu, buat satu kalimat contoh dengan kata itu."
+      {t:"Verbal — relasi kata", items:[
+        "Sinonim = mirip makna · Antonim = berlawanan · Padanan = hubungan A:B seperti C:D.",
+        "Hubungan padanan umum: alat–fungsi, tempat–kegiatan, anak–induk, bahan–hasil.",
+        "Kata baku yang sering keluar: esai, konsekuensi, pengerah, sistematis.",
+        "Tak paham relasinya? Coba bentuk kalimat 'A untuk B seperti C untuk D'."
       ]},
-      {t:"Numerik \u2014 jalan pintas", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
-        <text x="34" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">2</text>
-        <text x="106" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">6</text>
-        <text x="178" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">18</text>
-        <text x="250" y="48" font-size="17" font-weight="700" fill="#20242b" text-anchor="middle">54</text>
-        <text x="308" y="48" font-size="17" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
-        <path d="M44 34 Q70 14 96 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
-        <text x="70" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
-        <path d="M116 34 Q142 14 168 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
-        <text x="142" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
-        <path d="M188 34 Q214 14 240 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
-        <text x="214" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
-        <path d="M260 34 Q282 14 298 34" fill="none" stroke="#2b6cb0" stroke-width="1.6"/>
-        <text x="280" y="12" font-size="10" font-weight="700" fill="#2b6cb0" text-anchor="middle">\u00d73</text>
-        <text x="170" y="70" font-size="10" fill="#6b7280" text-anchor="middle">Selisih tidak tetap? Cek rasio: 2 \u2192 6 \u2192 18 \u2192 54 (\u00d73) \u2192 jawaban 162</text>
+      {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
+        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Jalan pintas yang paling sering dipakai</text>
+        <rect x="20" y="22" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="92" y="38" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 → :4 lalu ×100</text>
+        <rect x="175" y="22" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="247" y="38" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">35² → 3×4 | tulis 25</text>
+        <rect x="20" y="52" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="92" y="68" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">15% → 10% + 5%</text>
+        <rect x="175" y="52" width="145" height="24" rx="6" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="247" y="68" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 → ×100 − n</text>
       </svg>`, items:[
-        "Deret angka: cek <b>selisih</b> dulu (+/\u2212), lalu <b>rasio</b> (\u00d7/\u00f7), terakhir dua pola berselang-seling.",
-        "Membandingkan pecahan: samakan penyebut atau ubah ke desimal, jangan hitung penuh.",
-        "Persamaan yang rumit: substitusikan opsi satu per satu \u2014 sering lebih cepat dari mencari x.",
-        "Perkalian/pembagian 10, 100, 0,1: cukup geser komanya."
+        "Persamaan rumit: substitusi opsi satu per satu — sering lebih cepat.",
+        "Deret: cek beda tetap → rasio tetap → kuadrat/segitiga/Fibonacci/prima.",
+        "Koma bergeser: ×10, ×100, :10 — hafalkan, jangan dihitung panjang."
       ]},
-      {t:"Figural \u2014 pola visual", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
-        <text x="170" y="11" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur: sisi bertambah 1 tiap langkah</text>
+      {t:"Figural — pola visual", visual: `<svg viewBox="0 0 340 80" xmlns="http://www.w3.org/2000/svg">
+        <text x="170" y="11" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur tiap langkah</text>
         <rect x="20" y="24" width="30" height="30" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
         <text x="35" y="70" font-size="10" fill="#6b7280" text-anchor="middle">4 sisi</text>
         <polygon points="118,20 137,34 130,56 106,56 99,34" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
@@ -1190,10 +1189,10 @@ const TIPS = {
         <text x="291" y="45" font-size="16" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
         <text x="291" y="70" font-size="10" fill="#b7791f" text-anchor="middle">segi 7</text>
       </svg>`, items:[
-        "Periksa satu dimensi tiap langkah: jumlah sisi/titik, rotasi, pencerminan, atau posisi titik.",
-        "Kalau dua opsi terasa benar, cari perbedaan kecil: arah rotasi, titik di dalam vs di luar bangun.",
-        "Gambar di opsi diacak posisinya tiap sesi di aplikasi ini \u2014 fokus ke polanya, bukan posisi huruf A/B/C/D.",
-        "Batas sehat \u00b145 detik; sudah itu tandai ragu dan lanjut."
+        "Periksa SATU dimensi tiap langkah: sisi/titik, rotasi, cermin, posisi titik.",
+        "Dua opsi terasa benar? Cari beda kecil: arah putar, titik dalam vs luar.",
+        "Opsi diacak posisinya tiap sesi — fokus ke pola, bukan hurufnya.",
+        "Maks ±45 detik; lewat itu, tandai ragu dan lanjut."
       ]},
       {t:"Strategi sesi TIU", visual: `<svg viewBox="0 0 340 72" xmlns="http://www.w3.org/2000/svg">
         <circle cx="46" cy="32" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
@@ -1208,84 +1207,82 @@ const TIPS = {
         <text x="262" y="37" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">D</text>
         <line x1="251" y1="21" x2="273" y2="43" stroke="#c94040" stroke-width="2.5"/>
         <line x1="273" y1="21" x2="251" y2="43" stroke="#c94040" stroke-width="2.5"/>
-        <text x="170" y="66" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi yang jelas salah \u2192 pilihan tinggal 2, peluang naik ke 50%</text>
+        <text x="170" y="66" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi salah → pilihan tinggal 2 (50%)</text>
       </svg>`, items:[
-        "Mulai dari subtes terkuat Anda untuk mengunci poin awal dengan percaya diri.",
-        "Gunakan peta soal untuk lompat ke nomor yang ditandai ragu sebelum waktu habis.",
-        "Eliminasi dulu 2 opsi yang jelas salah, baru pilih dari sisa dua \u2014 peluang naik dari 25% ke 50%."
+        "Mulai dari subtes terkuat — kunci poin awal dengan percaya diri.",
+        "Peta soal dipakai untuk lompat ke nomor bertanda ragu sebelum waktu habis."
       ]},
       {t:"Kamus rumus cepat (koleksi 2026)", items:[
-        "Sumber: <i>Pembongkar SKD \u2014 Kamus Rumus &amp; Trik Cepat TIU</i> dari koleksi DPP ADAPI 2026.",
-        "Hitung cepat: \u00d75 = \u00d710 : 2 \u00b7 \u00d725 = : 4 lalu \u00d7100 \u00b7 \u00d799 = \u00d7100 \u2212 bilangan itu \u00b7 :25 = \u00d74 : 100 \u00b7 15% = 10% + 5%.",
-        "Kuadrat berakhiran 5: angka depan \u00d7 (angka depan + 1), lalu tulis 25 \u2014 contoh 35\u00b2 = 3\u00d74 \u2192 1225.",
-        "Pola deret yang sering: selisih tetap, rasio tetap, kuadrat 1\u00b74\u00b79\u00b716, segitiga 1\u00b73\u00b76\u00b710, Fibonacci 1\u00b71\u00b72\u00b73\u00b75\u00b78, prima 2\u00b73\u00b75\u00b77 \u2014 dua deret digabung? Pisahkan dulu ganjil/genap.",
-        "Aritmetika sosial: % untung/rugi dihitung dari harga BELI \u00b7 diskon bertingkat dihitung satu per satu \u00b7 bunga tunggal = modal \u00d7 % \u00d7 lama (tahun).",
-        "Soal cerita: jarak = kecepatan \u00d7 waktu \u00b7 berpapasan = jarak : jumlah kecepatan \u00b7 usaha bersama = 1 : (1/a + 1/b) \u00b7 himpunan = A + B \u2212 irisan \u00b7 peluang = hasil diinginkan : semua hasil."
+        "Sumber: <i>Kamus Rumus &amp; Trik Cepat TIU</i>, koleksi DPP ADAPI 2026.",
+        "<b>Hitung cepat:</b> ×25 = :4 ×100 · ×99 = ×100 − n · :25 = ×4 :100 · 15% = 10% + 5%.",
+        "<b>Kuadrat akhiran 5:</b> depan × (depan+1) | tulis 25 — contoh 35² → 12|25.",
+        "<b>Deret:</b> U(n) = a + (n−1)b · geometri a×rⁿ⁻¹ · ganda: pisah ganjil–genap.",
+        "<b>Aritmetika sosial:</b> %untung = laba : harga beli · diskon bertingkat berurutan.",
+        "<b>Bunga tunggal:</b> modal × % × tahun · <b>rata-rata</b> = jumlah : banyak data.",
+        "<b>Soal cerita:</b> jarak = v×t · papasan = jarak : (v1+v2) · usaha bersama = 1:(1/a+1/b).",
+        "<b>Himpunan &amp; peluang:</b> A + B − irisan · peluang = yang diinginkan : semua hasil."
       ]},
       {t:"Jebakan umum yang diincar pembuat soal", items:[
-        "Dua diskon 20% + 10% TIDAK sama dengan diskon 30% \u2014 diskon bertingkat dihitung berurutan.",
-        "Persen untung dihitung terhadap harga beli, bukan harga jual.",
-        "Soal bunga: perhatikan satuan waktu \u2014 bulan harus diubah ke tahun sebelum dihitung.",
-        "Rata-rata dengan data tambahan: hitung ulang dari jumlah nilai, bukan dari rata-rata lama.",
-        "Perbandingan kuantitatif: ubah semua bilangan ke bentuk yang sama (pecahan/desimal/persen) dulu, baru bandingkan."
+        "Dua diskon 20% + 10% ≠ diskon 30% — dihitung berurutan.",
+        "% untung dihitung dari harga BELI, bukan harga jual.",
+        "Bunga: bulan ≠ tahun — konversi dulu sebelum hitung.",
+        "Rata-rata + data baru: hitung ulang dari jumlah, bukan dari rata-rata lama.",
+        "Perbandingan: samakan bentuk dulu (pecahan/desimal/persen), baru bandingkan."
       ]}
     ]
   },
   tkp: {
     color: "var(--figural)",
-    label: "TKP \u2014 Karakteristik Pribadi",
-    intro: "TKP menguji karakter kepribadian sesuai nilai dasar ASN. Tidak ada jawaban salah secara akademis, tetapi ada jawaban yang lebih bernilai: setiap butir dinilai 1\u20135 sesuai kesesuaian. Trainer ini menyediakan 50 butir latihan TKP \u2014 porsi terbesar SKD (45 dari 110 soal, nilai maks 225), jadi penentu besar kelulusan. Termasuk kamus 12 jenis butir beserta cara memilih jawabannya.",
+    label: "TKP — Karakteristik Pribadi",
+    intro: "TKP menilai karakter sesuai nilai dasar ASN: tiap butir bernilai 1–5, tanpa jawaban salah akademis — tapi ada jawaban PALING bernilai. Porsi terbesar SKD: 45 butir, maks 225. Termasuk kamus 12 jenis butir di bawah.",
     cards: [
       {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 64" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#c94040"/><stop offset="0.5" stop-color="#d9a04b"/><stop offset="1" stop-color="#1e8e5a"/>
         </linearGradient></defs>
-        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Tiap butir dinilai 1\u20135 \u2014 cari perilaku PALING bernilai, bukan yang aman-aman saja</text>
+        <text x="170" y="12" font-size="10" fill="#6b7280" text-anchor="middle">Tiap butir dinilai 1–5 — cari yang PALING bernilai</text>
         <rect x="20" y="22" width="300" height="14" rx="7" fill="url(#gtkp)"/>
-        <text x="20" y="54" font-size="10" fill="#6b7280" text-anchor="middle">nilai 1</text>
+        <text x="20" y="54" font-size="10" fill="#6b7280">nilai 1</text>
         <text x="170" y="54" font-size="10" fill="#6b7280" text-anchor="middle">3</text>
-        <text x="320" y="54" font-size="10" fill="#6b7280" text-anchor="middle">nilai 5</text>
+        <text x="320" y="54" font-size="10" fill="#6b7280" text-anchor="end">nilai 5</text>
       </svg>`, items:[
-        "Melayani bangsa dan negara.",
-        "Antikorupsi: jujur, transparan, tegas pada kecurangan.",
-        "Nasionalisme: menjaga persatuan, mengutamakan kepentingan bangsa.",
-        "Mutu: berorientasi hasil dan perbaikan berkelanjutan.",
-        "Loyalitas & komitmen: konsisten pada tugas dan instansi.",
-        "Kolaborasi: gotong royong, mudah bekerja dengan siapa pun.",
-        "Saat menjawab, cermati nilai mana yang diuji soal, lalu pilih perilaku yang paling mencerminkannya."
+        "Melayani bangsa & negara · Antikorupsi: jujur, tegas pada kecurangan.",
+        "Nasionalisme: persatuan dulu · Mutu: berorientasi hasil & perbaikan.",
+        "Loyalitas: konsisten pada tugas · Kolaborasi: gotong royong.",
+        "Cermati nilai yang diuji soal → pilih perilaku yang paling mencerminkannya."
       ]},
       {t:"Pilih aksi, bukan pasrah", visual: `<div class="vs">
-        <div class="vscol bad">\u274c <b>Pasrah:</b> menunggu perintah \u00b7 diam \u00b7 menyalahkan keadaan</div>
-        <div class="vscol good">\u2705 <b>Aksi:</b> inisiatif nyata \u00b7 solutif \u00b7 mengajak orang lain</div>
+        <div class="vscol bad">❌ <b>Pasrah:</b> menunggu perintah · diam · menyalahkan keadaan</div>
+        <div class="vscol good">✅ <b>Aksi:</b> inisiatif nyata · solutif · mengajak orang lain</div>
       </div>`, items:[
-        "Jawaban bernilai tinggi biasanya: berinisiatif nyata, solutif, melibatkan orang lain secara positif, berorientasi kepentingan umum.",
-        "Kurang bernilai: menunggu perintah, menghindar, menyalahkan pihak lain, atau diam saja.",
-        "Ada opsi \u201cmeminta bantuan\u201d vs \u201cberusaha sendiri lalu meminta bantuan bila perlu\u201d \u2014 yang kedua biasanya lebih tinggi nilainya."
-      ]},
-      {t:"Konsisten arah, fleksibel situasi", items:[
-        "Jawab sesuai konteks tiap soal \u2014 jangan asal pilih yang terdengar paling mulia tanpa membaca situasinya.",
-        "Arah karakternya tetap: pro-aktif, jujur, gotong royong.",
-        "Jawab jujur sesuai kecenderungan; jawaban yang dipaksakan justru sering tidak konsisten antar-butir."
-      ]},
-      {t:"Kelola waktu dan kepala", items:[
-        "Dalam SKD asli: TKP 45 butir / sekitar 35 menit \u2014 cukup 45 detik per butir.",
-        "Jangan menimbang terlalu lama; insting jujur Anda biasanya sudah tepat.",
-        "Tetap jawab SEMUA nomor \u2014 butir kosong otomatis bernilai rendah."
+        "Nilai tinggi: berinisiatif, solutif, positif, berorientasi kepentingan umum.",
+        "Nilai rendah: menunggu, menghindar, menyalahkan pihak lain.",
+        "Usaha sendiri dulu LALU minta bantuan — biasanya lebih tinggi dari hanya minta bantuan."
       ]},
       {t:"Kamus 12 jenis soal TKP (koleksi 2026)", items:[
-        "Sumber: panduan strategi TKP dari koleksi DPP ADAPI 2026. Cara pakai: kenali <b>ciri</b> soalnya, lalu pilih opsi yang arahnya seperti ditulis di kanan.",
-        "<b>Pelayanan publik</b> \u2014 ada unsur pelayanan \u2192 pilih yang paling menguntungkan masyarakat banyak.",
-        "<b>Profesionalisme</b> \u2014 ada gangguan/pilihan pekerjaan \u2192 tetap fokus menyelesaikan pekerjaan apa pun gangguannya.",
-        "<b>Jejaring kerja</b> \u2014 ada unsur kinerja &amp; koreksi \u2192 sikap terbuka dan mudah bergaul dengan semua orang.",
-        "<b>Integritas</b> \u2014 ada godaan korupsi/curang \u2192 pilih yang bersih, jujur, tanpa korupsi.",
-        "<b>Kreativitas &amp; inovasi</b> \u2014 ada unsur hal baru \u2192 pilih cara kreatif yang out of the box.",
-        "<b>Orientasi pelayanan</b> \u2014 layanan ke pihak luar \u2192 utamakan kepentingan orang di luar tim/kelompok.",
-        "<b>Orientasi pada orang lain</b> \u2014 situasi dalam kelompok \u2192 perhatikan kebutuhan rekan kerja.",
-        "<b>Adaptasi</b> \u2014 ada hal/orang/sistem baru \u2192 supel, adaptif, mau mencoba hal baru.",
-        "<b>Mengendalikan diri</b> \u2014 ada ujian (gagal, rugi, ditolak) \u2192 sabar dan menerima kenyataan.",
-        "<b>Mandiri &amp; tuntas</b> \u2014 ada penghalang pekerjaan \u2192 selesaikan sendiri sampai tuntas.",
-        "<b>Berkelanjutan</b> \u2014 ada unsur diklat/kursus \u2192 tunjukkan keinginan belajar terus-menerus.",
-        "<b>Kerja sama</b> \u2014 ada tugas kelompok \u2192 pilih yang bekerja sama dalam kelompok."
+        "Sumber: panduan strategi TKP, koleksi DPP ADAPI 2026. Kenali ciri → arahkan pilihan.",
+        "<b>Pelayanan publik</b> — ada layanan → yang paling menguntungkan masyarakat banyak.",
+        "<b>Profesionalisme</b> — ada gangguan kerja → tetap fokus menyelesaikan pekerjaan.",
+        "<b>Jejaring kerja</b> — ada koreksi kinerja → terbuka, mudah bergaul dengan siapa pun.",
+        "<b>Integritas</b> — ada godaan korupsi/curang → bersih, jujur, tegas menolak.",
+        "<b>Kreativitas</b> — ada hal baru → cara kreatif, out of the box.",
+        "<b>Orientasi pelayanan</b> — layanan ke pihak luar → kepentingan di luar tim dulu.",
+        "<b>Orientasi orang lain</b> — situasi kelompok → perhatikan kebutuhan rekan kerja.",
+        "<b>Adaptasi</b> — ada sistem/orang baru → supel, adaptif, mau mencoba.",
+        "<b>Kendali diri</b> — ada ujian (gagal, rugi, ditolak) → sabar, terima kenyataan.",
+        "<b>Mandiri &amp; tuntas</b> — ada penghalang → selesaikan sendiri sampai tuntas.",
+        "<b>Berkelanjutan</b> — ada diklat/kursus → semangat belajar terus-menerus.",
+        "<b>Kerja sama</b> — ada tugas kelompok → pilih yang bekerja sama."
+      ]},
+      {t:"Konsisten arah, fleksibel situasi", items:[
+        "Baca situasinya — jangan asal pilih yang terdengar paling mulia.",
+        "Arah karakter tetap: pro-aktif, jujur, gotong royong.",
+        "Jawab jujur sesuai kecenderungan — yang dipaksakan sering tidak konsisten antar-butir."
+      ]},
+      {t:"Kelola waktu dan kepala", items:[
+        "45 butir ±35 menit — cukup ±45 detik per butir.",
+        "Insting jujur biasanya sudah tepat — jangan menimbang terlalu lama.",
+        "Jawab SEMUA nomor — kosong otomatis bernilai rendah."
       ]}
     ]
   }
