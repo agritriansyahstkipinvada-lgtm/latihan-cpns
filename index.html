@@ -1174,19 +1174,31 @@ const TIPS = {
         "Kata baku yang sering keluar: esai, konsekuensi, pengerah, sistematis.",
         "Tak paham relasinya? Coba bentuk kalimat 'A untuk B seperti C untuk D'."
       ]},
-      {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 118" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="14" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="90" y="33" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 → :4, ×100</text>
-        <rect x="180" y="14" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="250" y="33" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">35² → 3×4, tulis 25</text>
-        <rect x="20" y="66" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="90" y="85" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">15% → 10% + 5%</text>
-        <rect x="180" y="66" width="140" height="30" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="250" y="85" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 → ×100 − n</text>
+      {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 132" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="12" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="90" y="30" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 = ÷4, ×100</text>
+        <text x="90" y="47" font-size="9.5" fill="#6b7280" text-anchor="middle">36×25: 36÷4 = 9 → 900</text>
+        <rect x="180" y="12" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="250" y="30" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">Kuadrat akhiran 5</text>
+        <text x="250" y="47" font-size="9.5" fill="#6b7280" text-anchor="middle">35²: 3×4 = 12 → 1225</text>
+        <rect x="20" y="74" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="90" y="92" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">15% = 10% + 5%</text>
+        <text x="90" y="109" font-size="9.5" fill="#6b7280" text-anchor="middle">dari 240: 24 + 12 = 36</text>
+        <rect x="180" y="74" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
+        <text x="250" y="92" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 = ×100 − n</text>
+        <text x="250" y="109" font-size="9.5" fill="#6b7280" text-anchor="middle">27×99: 2700 − 27 = 2673</text>
       </svg>`, items:[
-        "Persamaan rumit: substitusi opsi satu per satu — sering lebih cepat.",
-        "Deret: cek beda tetap → rasio tetap → kuadrat/segitiga/Fibonacci/prima.",
-        "Koma bergeser: ×10, ×100, :10 — hafalkan, jangan dihitung panjang."
+        "×10, ×100, :10 cukup geser koma — jangan hitung panjang.",
+        "Trik = satu langkah lompat; latih sampai otomatis."
+      ]},
+      {t:"Numerik — jenis soal & contoh kilat", items:[
+        "<b>Deret angka</b> — urutan cek: selisih tetap (2, 5, 8, 11 → +3) · rasio tetap (3, 6, 12, 24 → ×2) · selisih berlapis (2, 3, 5, 9 → +1, +2, +4) · dua deret selang-seling · kuadrat/segitiga/Fibonacci/prima.",
+        "<b>Perbandingan</b> — samakan bentuk dulu: 3/5 vs 5/8 → 0,60 vs 0,625.",
+        "<b>Diskon</b> — hitung yang dibayar: 200 rb −30% → bayar 70% = 140.000.",
+        "<b>Rata-rata</b> — kembali ke jumlah: rata-rata 5 siswa 80 (= jumlah 400) + satu siswa 92 → 492 : 6 = 82.",
+        "<b>Usaha bersama</b> — 1 : (1/a + 1/b): A selesai 6 jam, B 3 jam → 1:(1/6+1/3) = 2 jam bersama.",
+        "<b>Bunga tunggal</b> — modal × % × tahun: 10 jt × 6% × 2 th = 1,2 jt.",
+        "<b>Persamaan ribet</b> — masukkan opsi satu per satu (mulai dari opsi tengah) — sering tercepat."
       ]},
       {t:"Figural — pola visual", visual: `<svg viewBox="0 0 340 92" xmlns="http://www.w3.org/2000/svg">
         <text x="170" y="14" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur tiap langkah</text>
