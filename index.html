@@ -302,7 +302,7 @@
       </div>
       <div>
         <h3>Simulasi SKD &middot; 110 soal, 100 menit</h3>
-        <div class="sub">Campuran TWK, TIU, dan TKP mengikuti komposisi SKD (30/35/45), lengkap dengan perkiraan nilai akhir. Soal TWK simulasi diambil dari koleksi khusus hasil kurasi DPP ADAPI 2026. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
+        <div class="sub">Dikerjakan berurutan per subtes seperti SKD asli: <b>TWK 30 &rarr; TIU 35 &rarr; TKP 45</b> (TIU berisi campuran verbal, numerik, figural). Lengkap dengan perkiraan nilai akhir; soal TWK simulasi dari koleksi kurasi DPP ADAPI 2026. SKD asli: 110 soal / 100 menit, nilai maks 550, passing grade 305.</div>
       </div>
       <div class="simstart">
         <input id="simName" maxlength="24" placeholder="Nama peserta (untuk kartu hasil)...">
@@ -842,7 +842,9 @@ function startQuiz(cat, sim){
     const n = {TWK:30, verbal:10, numerik:15, figural:10, tkp:45};
     const poolOf = c => (c==="TWK" && SIM_IDS.size) ? BANK.filter(q=>SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===c);
     const pick = c => pickLeastSeen(poolOf(c), n[c]);
-    qs = shuffle([...pick("TWK"), ...pick("verbal"), ...pick("numerik"), ...pick("figural"), ...pick("tkp")]);
+    // Urutan resmi SKD: blok TWK -> blok TIU -> blok TKP; acak hanya di dalam blok.
+    // Di dalam TIU, verbal+numerik+figural dicampur seperti paket TIU asli.
+    qs = [...pick("TWK"), ...shuffle([...pick("verbal"), ...pick("numerik"), ...pick("figural")]), ...pick("tkp")];
   } else if(cat==="tiu"){
     const pool = BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp");
     qs = pickLeastSeen(pool, pool.length);
