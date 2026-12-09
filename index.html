@@ -12,7 +12,7 @@
     --accent:#1e8e5a; --accent-soft:#e2f3ea;
     --twk:#1e8e5a; --verbal:#2b6cb0; --numerik:#b7791f; --figural:#7048b6;
     --good:#1e8e5a; --bad:#c94040; --flag:#b7791f; --tkp:#b8437a;
-    --radius:14px; --radius-sm:10px;
+    --radius:14px; --radius-sm:10px; --skb:#b3541e;
     --shadow:0 1px 2px rgba(32,36,43,.05), 0 4px 14px rgba(32,36,43,.06);
     --shadow-lift:0 2px 4px rgba(32,36,43,.07), 0 10px 28px rgba(32,36,43,.10);
   }
@@ -449,9 +449,9 @@
 "use strict";
 let BANK = null;
 let SIM_IDS = new Set();
-const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", all:"Campuran"};
-const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
-const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
+const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", skb:"SKB", all:"Campuran"};
+const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", skb:"SKB — Wawasan Bidang (Dosen)", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
+const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", skb:"var(--skb)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
 
 Promise.all([
   fetch("cpns_bank_a.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
@@ -459,9 +459,10 @@ Promise.all([
   fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
   fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
   fetch("cpns_bank_e.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
-  fetch("cpns_bank_f.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
-]).then(([a,b,c,d,e,f])=>{
-  BANK = [...a, ...b, ...c, ...d, ...(e||[]), ...(f||[])];
+  fetch("cpns_bank_f.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
+  fetch("cpns_bank_g.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
+]).then(([a,b,c,d,e,f,g])=>{
+  BANK = [...a, ...b, ...c, ...d, ...(e||[]), ...(f||[]), ...(g||[])];
 SIM_IDS = new Set((e||[]).filter(q=>q.id.startsWith("TWKX")).map(q=>q.id)); renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
@@ -606,18 +607,24 @@ function copyText(t, msg){
   } else { fallbackCopy(t); toast(msg); }
 }
 function shareSession(){
-  const groups = {TWK:{n:0,ok:0}, tiu:{n:0,ok:0}, tkp:{n:0,ok:0}};
+  const groups = {TWK:{n:0,ok:0}, tiu:{n:0,ok:0}, tkp:{n:0,ok:0}, skb:{n:0,ok:0}};
   let tkpSum=0, twkOk=0, tiuOk=0;
   session.questions.forEach((q,i)=>{
     const a=session.answers[i];
     if(q.cat==="TWK"){ groups.TWK.n++; if(a===q.a){ groups.TWK.ok++; twkOk++; } }
     else if(q.cat==="tkp"){ groups.tkp.n++; if(a!==null){ tkpSum+=q.w[a]; if(q.w[a]===5) groups.tkp.ok++; } }
+    else if(q.cat==="skb"){ groups.skb.n++; if(a===q.a){ groups.skb.ok++; } }
     else { groups.tiu.n++; if(a===q.a){ groups.tiu.ok++; tiuOk++; } }
   });
   const L = [];
   L.push(`📊 Hasil latihan CPNS — ${PROFILES.active}`);
   L.push(`${session.catLabel}${session.taker && session.taker!==PROFILES.active ? " — " + session.taker : ""}`);
-  L.push(`TWK ${groups.TWK.ok}/${groups.TWK.n} · TIU ${groups.tiu.ok}/${groups.tiu.n} · TKP ${groups.tkp.ok}/${groups.tkp.n} (skor TKP ${tkpSum}/${groups.tkp.n*5})`);
+  const parts = [];
+  if(groups.TWK.n) parts.push(`TWK ${groups.TWK.ok}/${groups.TWK.n}`);
+  if(groups.tiu.n) parts.push(`TIU ${groups.tiu.ok}/${groups.tiu.n}`);
+  if(groups.tkp.n) parts.push(`TKP ${groups.tkp.ok}/${groups.tkp.n} (skor TKP ${tkpSum}/${groups.tkp.n*5})`);
+  if(groups.skb.n) parts.push(`SKB ${groups.skb.ok}/${groups.skb.n}`);
+  L.push(parts.join(" · "));
   if(session.mode==="sim") L.push(`Perkiraan nilai SKD: ${twkOk*5+tiuOk*5+tkpSum}/550`);
   L.push(`Yuk latihan bareng: ${location.origin}${location.pathname}`);
   copyText(L.join("\n"), "Hasil tersalin — tempel di WhatsApp atau grup belajar Anda");
@@ -804,7 +811,7 @@ function renderMenu(){
 
   const wrap = $("menuCards");
   wrap.innerHTML = "";
-  ["TWK","tiu","tkp"].forEach(cat=>{
+  ["TWK","tiu","tkp","skb"].forEach(cat=>{
     const isTiu = cat==="tiu";
     const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
@@ -861,7 +868,7 @@ function startQuiz(cat, sim){
     const pool = BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp");
     qs = pickLeastSeen(pool, pool.length);
   } else {
-    const pool = cat==="all" ? BANK.filter(q=>!SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
+    const pool = cat==="all" ? BANK.filter(q=>q.cat!=="skb" && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     qs = pickLeastSeen(pool, pool.length);
   }
   qs = qs.map(instance);
@@ -1000,17 +1007,17 @@ function renderGrid(){
 /* ---------- dashboard ---------- */
 function renderDash(){
   if(!BANK) return;
-  const tot = catStats(["TWK","verbal","numerik","figural","tkp"]);
+  const tot = catStats(["TWK","verbal","numerik","figural","tkp","skb"]);
   const covPct = BANK.length ? Math.round(Object.keys(store.seen).filter(id=>BANK.some(q=>q.id===id)).length/BANK.length*100) : 0;
   const stats = [
-    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi TWK + TIU + TKP"},
+    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi total latihan"},
     {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
     {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
     {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
-  const bars = ["TWK","tiu","tkp"].map(cat=>{
+  const bars = ["TWK","tiu","tkp","skb"].map(cat=>{
     const isTiu = cat==="tiu";
     const st = catStats(isTiu ? ["verbal","numerik","figural"] : [cat]);
     const p = st.pct===null ? 0 : st.pct;
@@ -1053,7 +1060,7 @@ function renderDash(){
     `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${d.label}</em></div>`
   ).join("");
 
-  const ranked = ["TWK","tiu","tkp"]
+  const ranked = ["TWK","tiu","tkp","skb"]
     .map(cat=>{
       const cats = cat==="tiu" ? ["verbal","numerik","figural"] : [cat];
       const pool = cat==="tiu" ? BANK.filter(q=>cats.includes(q.cat)) : BANK.filter(q=>q.cat===cat);
@@ -1394,13 +1401,13 @@ function finish(){
     : "Di bawah ambang 61%. Ulangi kategori yang masih merah.";
   const grp = {};
   Object.entries(per).forEach(([c,d])=>{
-    const k = c==="TWK" ? "TWK" : (c==="tkp" ? "tkp" : "tiu");
+    const k = c==="TWK" ? "TWK" : (c==="tkp" ? "tkp" : (c==="skb" ? "skb" : "tiu"));
     grp[k] = grp[k] || {n:0, ok:0};
     grp[k].n += d.n; grp[k].ok += d.ok;
   });
-  const GRP_META = {TWK:["TWK — Wawasan Kebangsaan","var(--twk)"], tiu:["TIU — Tes Intelegensia Umum","var(--verbal)"], tkp:["TKP — Karakteristik Pribadi","var(--tkp)"]};
+  const GRP_META = {TWK:["TWK — Wawasan Kebangsaan","var(--twk)"], tiu:["TIU — Tes Intelegensia Umum","var(--verbal)"], tkp:["TKP — Karakteristik Pribadi","var(--tkp)"], skb:["SKB — Wawasan Bidang (Dosen)","var(--skb)"]};
   let rows = `<tr><th>Kategori</th><th>Benar / dijawab</th><th style="width:36%">Akurasi</th></tr>`;
-  ["TWK","tiu","tkp"].forEach(k=>{
+  ["TWK","tiu","tkp","skb"].forEach(k=>{
     const d = grp[k]; if(!d) return;
     const p = Math.round(d.ok/d.n*100);
     const [label, color] = GRP_META[k];

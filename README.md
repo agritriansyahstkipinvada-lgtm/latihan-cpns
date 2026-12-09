@@ -12,7 +12,16 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 
 ## Fitur
 
-- **Bank 348 soal**: TWK 190 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 62 berbobot 1–5.
+- **SKB — Wawasan Bidang (Dosen)**: 25 soal PG untuk persiapan SKB formasi dosen
+  (ujian dilaksanakan satu hari dengan SKD): Tri Dharma & regulasi dosen
+  (PP 60/1999, UU 14/2005, PermenPANRB 46/2011, jalur sertifikasi PEP),
+  jabatan fungsional & angka kredit, SN-Dikti (Permendikbud 3/2020,
+  Permendikbudristek 53/2021 — RPS, CPMK, asesmen), akreditasi BAN-PT & AAA,
+  taksonomi Bloom, metode pembelajaran (PjBL, kelas terbalik), EYD V,
+  metodologi penelitian, Kampus Merdeka, dan SINTA. Latihan SKB TIDAK
+  dihitung di latihan campuran; akurasinya tampil terpisah di dashboard.
+
+- **Bank 373 soal**: TWK 190 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 62 berbobot 1–5 · SKB dosen 25.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
   Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
   kunci yang keliru dikoreksi, soal kedaluwarsa/ambigu dibuang; 112 soal berformat 5 opsi (A–E).
