@@ -44,6 +44,10 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.
   Diperkaya dari koleksi DPP ADAPI 2026: kamus rumus cepat & daftar jebakan umum TIU,
   serta kamus 12 jenis soal TKP beserta cara memilih jawaban bernilai 5.
+- **Tab Tips SKB**: bank 18 pertanyaan wawancara formasi dosen dengan arah jawaban
+  (klik untuk membuka — latih diri menjawab dulu sebelum mengintip), struktur
+  microteaching 10–15 menit, kesan yang dinilai penguji, dan daftar kesalahan
+  yang menurunkan nilai.
 - **Profil multi-pengguna**: beberapa orang bisa latihan di perangkat yang sama,
   data tiap orang terpisah. Tanpa login, tanpa akun, tanpa server.
 - **Bagikan hasil/progres**: ringkasan tersalin siap tempel ke WhatsApp, lengkap dengan link situs.

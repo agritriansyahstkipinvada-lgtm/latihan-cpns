@@ -225,6 +225,10 @@
   .tipcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
   .tipcard li{position:relative;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink)}
   .tipcard li::before{content:"";position:absolute;left:4px;top:.5em;width:7px;height:7px;border-radius:2px;background:var(--border2)}
+  .tipcard li:has(> details.qa)::before{display:none}
+  .tipcard details.qa{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;background:var(--card2)}
+  .tipcard details.qa summary{cursor:pointer;font-weight:600;font-size:14px;line-height:1.5;color:var(--ink)}
+  .tipcard details.qa > div{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.6}
   .tipcard li b{color:var(--ink)}
   .chipbtn{cursor:pointer;font-family:inherit;transition:background .15s ease,border-color .15s ease}
   .chipbtn:hover{border-color:var(--accent);color:var(--ink)}
@@ -332,6 +336,7 @@
       <button class="tiptab" data-t="twk">TWK</button>
       <button class="tiptab" data-t="tiu">TIU</button>
       <button class="tiptab" data-t="tkp">TKP</button>
+<button class="tiptab" data-t="skb">SKB</button>
     </div>
     <div class="tipintro" id="tipIntro"></div>
     <div class="tipgrid" id="tipGrid"></div>
@@ -1330,6 +1335,59 @@ const TIPS = {
         "Minimal lolos: rata-rata 3,7 per butir — praktisnya hampir semua jawaban bernilai 4–5.",
         "Insting jujur biasanya sudah tepat — jangan menimbang terlalu lama.",
         "Jawab SEMUA nomor — kosong otomatis bernilai rendah."
+      ]}
+    ]
+  },
+  skb: {
+    color: "var(--skb)",
+    label: "SKB — Wawasan Bidang & Wawancara",
+    intro: "SKB formasi dosen umumnya berupa tes tertulis wawasan bidang dan/atau <b>wawancara & microteaching</b> — bentuk, bobot, dan durasinya ditentukan instansi (selalu cek pengumuman). Latihan tertulis ada di menu <b>SKB</b>; tab ini melatih bagian lisan: bank pertanyaan dengan arah jawaban (klik pertanyaan untuk membuka), struktur microteaching, dan kesan yang dinilai penguji.",
+    cards: [
+      {t:"Pertanyaan tentang diri & motivasi (klik untuk lihat arah jawaban)", items:[
+        "<details class=\"qa\"><summary>\u201cCeritakan tentang diri Anda.\u201d</summary><div>60–90 detik saja: latar pendidikan → pengalaman relevan → alasan cocok dengan formasi. Jangan mencongkrak mulai dari KTP.</div></details>",
+        "<details class=\"qa\"><summary>\u201cMengapa memilih formasi dosen di instansi ini?\u201d</summary><div>Dua alasan konkret: kesesuaian keilmuan + kontribusi nyata lewat tri dharma. Tunjukkan Anda sudah menelusuri profil instansi.</div></details>",
+        "<details class=\"qa\"><summary>\u201cApa kelebihan dan kekurangan Anda?\u201d</summary><div>Dua kelebihan dengan bukti singkat; satu kekurangan yang jujur + langkah perbaikan yang sedang dijalani. Hindari kekurangan palsu seperti \u201csaya terlalu pekerja keras\u201d.</div></details>",
+        "<details class=\"qa\"><summary>\u201cDi mana Anda melihat diri Anda 5 tahun lagi?\u201d</summary><div>Kaitkan dengan jenjang fungsional (menuju Lektor) dan kontribusi ke prodi (mis. mendukung akreditasi). Jangan sebut keinginan pindah instansi.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana jika Anda tidak lulus?\u201d</summary><div>Tunjukkan resilien: evaluasi kekurangan, perbaiki persiapan, coba lagi. Hindari jawaban pasrah \u201cyang penting ikut\u201d.</div></details>",
+        "<details class=\"qa\"><summary>\u201cApa yang Anda ketahui tentang instansi kami?\u201d</summary><div>Riset sebelum hari-H: visi-misi, prodi yang ada, status akreditasi, satu-dua prestasi terbaru. Ini pertanyaan paling mudah sekaligus paling sering gagal karena tidak riset.</div></details>"
+      ]},
+      {t:"Pertanyaan pengetahuan bidang", items:[
+        "<details class=\"qa\"><summary>\u201cJelaskan Tri Dharma PT dan penerapannya.\u201d</summary><div>Definisi 3 pilar + satu contoh nyata tiap pilar dari pengalaman/rencana Anda. Jangan berhenti di definisi.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana Anda menyusun RPS?\u201d</summary><div>Alur: CPMK diturunkan dari CPL → sub-CPMK per pertemuan → metode aktif (case/PjBL) → asesmen awal-proses-akhir. Sebut istilahnya dengan tepat.</div></details>",
+        "<details class=\"qa\"><summary>\u201cMahasiswa sulit memahami materi, apa yang Anda lakukan?\u201d</summary><div>Cek prasyarat → ganti penyajian (analogi/contoh lokal) → asesmen formatif → pendampingan. Tunjukkan proses, bukan sekali langsung mengulang dari awal.</div></details>",
+        "<details class=\"qa\"><summary>\u201cCeritakan penelitian Anda dan manfaatnya.\u201d</summary><div>Tiga kalimat: masalah → metode → temuan & manfaat. Berlatihlah menjelaskan ke orang non-ahli — penguji belum tentu satu bidang.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana strategi publikasi dan angka kredit Anda?\u201d</summary><div>Target jurnal terakreditasi (SINTA), pembagian waktu 4 unsur AK dengan pendidikan-pengajaran minimal 40%, rencana kenaikan jenjang.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana menilai mahasiswa secara adil?\u201d</summary><div>Rubrik jelas sejak awal semester, bentuk asesmen beragam, umpan balik tertulis, hasil konsisten walau penguji berbeda.</div></details>",
+        "<details class=\"qa\"><summary>\u201cPeran dosen dalam akreditasi prodi?\u201d</summary><div>Kelengkapan dokumen pembelajaran (RPS, jurnal, soal terkalibrasi), budaya AAA, dan capaian pembelajaran yang terukur.</div></details>",
+        "<details class=\"qa\"><summary>\u201cApa makna Kampus Merdeka bagi prodi Anda?\u201d</summary><div>Fleksibilitas 3 semester belajar di luar prodi, kerja sama mitra industri/pemda, dan desain capaian yang tetap terukur.</div></details>"
+      ]},
+      {t:"Pertanyaan situasional & integritas", items:[
+        "<details class=\"qa\"><summary>\u201cTugas non-akademik menumpuk sementara jadwal mengajar padat.\u201d</summary><div>Komunikasikan prioritas ke atasan, usulkan solusi agar keduanya jalan (delegasi/jadwal ulang). Jangan menolak mentah-mentah, jangan diam-diam meninggalkan kelas.</div></details>",
+        "<details class=\"qa\"><summary>\u201cMahasiswa menawarkan sesuatu agar nilainya aman.\u201d</summary><div>Tegas menolak + tindak lanjut sesuai prosedur. Integritas penilaian tidak bisa dinegosiasi — ini jawaban bernilai penuh.</div></details>",
+        "<details class=\"qa\"><summary>\u201cAnda berbeda pendapat dengan penguji.\u201d</summary><div>Sampaikan dengan hormat berbasis data (\u201csaya pernah membaca penelitian bahwa…\u201d), lalu buka diri dikoreksi. Debat memancing = nilai turun.</div></details>",
+        "<details class=\"qa\"><summary>\u201cPertanyaannya tidak Anda ketahui jawabannya.\u201d</summary><div>Jujur: \u201cbelum saya kuasai, tetapi cara saya mencarinya adalah…\u201d — tunjukkan cara berpikir. Mengarang jawaban lebih buruk daripada tidak tahu.</div></details>"
+      ]},
+      {t:"Microteaching — struktur 10–15 menit", items:[
+        "Cek dulu panduan instansi: topik bebas atau ditentukan, durasi, media yang diizinkan, ada tidaknya mahasiswa pendamping.",
+        "Struktur: pembuka (salam + apersepsi ±1 mnt) → tujuan → inti (1–2 konsep dengan contoh + satu metode aktif) → asesmen singkat (1 pertanyaan pemahaman) → penutup.",
+        "Media: papan tulis rapi atau 5–7 slide ringkas. Jangan membaca slide — slide itu ringkasan, Anda yang bercerita.",
+        "Latih 3× di depan cermin/rekaman: periksa tempo bicara, kontak mata, suara, dan waktu — pakai stopwatch.",
+        "Gunakan bahasa Indonesia baku; sebut istilah teknis dengan tepat (bukan ragu-ragu dua versi)."
+      ]},
+      {t:"Kesan & detail kecil yang dinilai", items:[
+        "Datang 30 menit lebih awal, pakaian formal rapi, dokumen lengkap sesuai surat panggilan.",
+        "Jawab dengan pola PREP: Poin → Alasan → Contoh → kembali ke Poin. 30–60 detik per jawaban.",
+        "Kontak mata ke seluruh panel — bukan hanya penguji utama. Duduk tegak, tangan tenang.",
+        "Sebut penguji dengan hormat, jangan memotong; catat singkat pertanyaan lanjutan sebelum menjawab.",
+        "Gugup itu normal — tarik napas, bicara 10% lebih lambat dari biasanya. Penguji menilai substansi, bukan panggung."
+      ]},
+      {t:"Kesalahan yang menurunkan nilai", items:[
+        "Menghafal naskah hingga terdengar robotik — pahami poinnya, bukan kalimatnya.",
+        "Tidak bisa menjelaskan penelitian sendiri secara sederhana — red flag terbesar untuk formasi dosen.",
+        "Mengkritik instansi/dosen sebelumnya atau mengeluh sistem — tunjukkan solusi, bukan keluhan.",
+        "Tahu-n-tahu: mengarang jawaban demi terlihat pintar.",
+        "Bicara lebih dari ±2 menit tanpa terstruktur setelah satu pertanyaan.",
+        "Datang tanpa riset apa pun tentang instansi."
       ]}
     ]
   }
