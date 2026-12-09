@@ -12,10 +12,14 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 
 ## Fitur
 
-- **Bank 324 soal**: TWK 184 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
+- **Bank 336 soal**: TWK 190 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 50 berbobot 1–5.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
   Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
   kunci yang keliru dikoreksi, soal kedaluwarsa/ambigu dibuang; 112 soal berformat 5 opsi (A–E).
+  Termasuk 12 soal aktual (id AKT) yang dikurasi Desember 2026 dari dokumen resmi:
+  Kepmen PANRB 674/2026 (4 konsensus kebangsaan, komposisi 110/100), jadwal BKN
+  (SKD 2–21 Feb 2027, 154.052 formasi), PHTC & Kabinet Merah Putih, MBG/BGN, IKN,
+  serta kasus netralitas & hoaks. Diperbarui berkala mengikuti berita resmi.
   **Pemisahan jalur**: 114 soal hasil panenan hanya dipakai di Simulasi SKD;
   latihan TWK/TIU/TKP tetap memakai bank inti yang dikurasikan.
 - **Rotasi soal**: prioritas soal paling jarang dikerjakan + posisi jawaban diacak tiap sesi.

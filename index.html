@@ -457,9 +457,10 @@ Promise.all([
   fetch("cpns_bank_b.json").then(r=>{if(!r.ok)throw 0;return r.json()}),
   fetch("cpns_bank_c.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
   fetch("cpns_bank_d.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
-  fetch("cpns_bank_e.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
-]).then(([a,b,c,d,e])=>{
-  BANK = [...a, ...b, ...c, ...d, ...(e||[])];
+  fetch("cpns_bank_e.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[]),
+  fetch("cpns_bank_f.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
+]).then(([a,b,c,d,e,f])=>{
+  BANK = [...a, ...b, ...c, ...d, ...(e||[]), ...(f||[])];
 SIM_IDS = new Set((e||[]).filter(q=>q.id.startsWith("TWKX")).map(q=>q.id)); renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
