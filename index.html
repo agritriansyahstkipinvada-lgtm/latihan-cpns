@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan CPNS — Trainer SKD</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
   :root{
     --bg:#f5f3ec; --card:#ffffff; --card2:#faf9f4; --border:#e2ded2; --border2:#d3cec0;
@@ -520,6 +521,14 @@ const FIG = {
 function renderRich(text){
   return String(text).replace(/[A-Z][A-Z0-9_]{3,}/g, tok=>FIG[tok] ? FIG[tok]() : tok);
 }
+/* ---------- keamanan: escaping & sanitasi ---------- */
+function escapeHTML(t){
+  return String(t).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function sanitizeName(v){
+  return String(v||"").replace(/[<>&"']/g, "").trim().replace(/\s+/g, " ").slice(0,24);
+}
+const jget = (k, d) => { try{ return JSON.parse(localStorage.getItem(k)||d); }catch(e){ return JSON.parse(d); } };
 
 /* ---------- store ---------- */
 /* ---------- profil multi-pengguna ---------- */
@@ -539,11 +548,11 @@ const PK = k => "cpns_" + pslug(PROFILES.active) + "_" + k;
 
 function makeStore(){
   return {
-    data: JSON.parse(localStorage.getItem(PK("progress_v1"))||"{}"),
-    seen: JSON.parse(localStorage.getItem(PK("seen_v1"))||"{}"),
-    streak: JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"last":null,"count":0}'),
-    log: JSON.parse(localStorage.getItem(PK("log_v1"))||"[]"),
-    day: JSON.parse(localStorage.getItem(PK("day_v1"))||"{}"),
+    data: jget(PK("progress_v1"),"{}"),
+    seen: jget(PK("seen_v1"),"{}"),
+    streak: jget(PK("streak_v1"),'{"last":null,"count":0}'),
+    log: jget(PK("log_v1"),"[]"),
+    day: jget(PK("day_v1"),"{}"),
     save(){ localStorage.setItem(PK("progress_v1"), JSON.stringify(this.data)); },
     saveSeen(){ localStorage.setItem(PK("seen_v1"), JSON.stringify(this.seen)); },
     record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
@@ -616,8 +625,8 @@ function shareSession(){
 function shareProfile(name){
   const save = PROFILES.active; PROFILES.active = name;
   const st = catStats(["TWK","verbal","numerik","figural","tkp"]);
-  const streak = (JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"count":0}')).count||0;
-  const logN = (JSON.parse(localStorage.getItem(PK("log_v1"))||"[]")).length;
+  const streak = jget(PK("streak_v1"),'{"count":0}').count||0;
+  const logN = jget(PK("log_v1"),"[]").length;
   PROFILES.active = save;
   const L = [];
   L.push(`📊 Progres latihan CPNS — ${name}`);
@@ -672,7 +681,7 @@ function renderSimArchive(){
     }).join("");
     const d = document.createElement("div");
     d.className = "simarch";
-    d.innerHTML = `<h3>${name}${name===PROFILES.active?' <span class="hotchip">aktif</span>':""}</h3>` +
+    d.innerHTML = `<h3>${escapeHTML(name)}${name===PROFILES.active?' <span class="hotchip">aktif</span>':""}</h3>` +
       (arr.length
         ? `<div class="ssum">${arr.length} simulasi tersimpan &middot; terakhir ${arr[0].est}/550 &middot; terbaik ${Math.max(...arr.map(x=>x.est))}/550</div>${rows}`
         : `<div class="ssum">Belum ada simulasi tersimpan untuk nama ini.</div>`);
@@ -681,27 +690,29 @@ function renderSimArchive(){
 }
 
 /* ---------- halaman profil ---------- */
+function refreshProfName(){ $("profName").textContent = PROFILES.active; }
 function renderProf(){
+  refreshProfName();
   const box = $("profList"); box.innerHTML = "";
   PROFILES.list.forEach(name=>{
     const save = PROFILES.active; PROFILES.active = name;
     const st = catStats(["TWK","verbal","numerik","figural","tkp"]);
-    const streak = (JSON.parse(localStorage.getItem(PK("streak_v1"))||'{"count":0}')).count||0;
-    const logN = (JSON.parse(localStorage.getItem(PK("log_v1"))||"[]")).length;
+    const streak = jget(PK("streak_v1"),'{"count":0}').count||0;
+    const logN = jget(PK("log_v1"),"[]").length;
     PROFILES.active = save;
     const active = name === PROFILES.active;
     const row = document.createElement("div");
     row.className = "profrow" + (active ? " cur" : "");
     row.innerHTML = `
-      <div class="avatar">${name.trim().charAt(0).toUpperCase()}</div>
+      <div class="avatar">${escapeHTML(name.trim().charAt(0).toUpperCase())}</div>
       <div class="pinfo">
-        <h3>${name}${active ? ' <span class="hotchip">aktif</span>' : ""}</h3>
+        <h3>${escapeHTML(name)}${active ? ' <span class="hotchip">aktif</span>' : ""}</h3>
         <div class="sub">${st.pct===null ? "Belum mulai latihan" : `Akurasi ${st.pct}% (${st.ok}/${st.n} benar)`} · ${streak} hari beruntun · ${logN} sesi</div>
       </div>
       <div class="act">
-        ${active ? "" : `<button class="primary" data-use="${name}">Pakai</button>`}
-        <button data-share="${name}">Bagikan</button>
-        <button class="ghost" data-del="${name}">Hapus</button>
+        ${active ? "" : `<button class="primary" data-use="${escapeHTML(name)}">Pakai</button>`}
+        <button data-share="${escapeHTML(name)}">Bagikan</button>
+        <button class="ghost" data-del="${escapeHTML(name)}">Hapus</button>
       </div>`;
     box.appendChild(row);
   });
@@ -726,7 +737,7 @@ function renderProf(){
 }
 function addProfile(){
   const inp = $("profNew");
-  const name = inp.value.trim().slice(0,24);
+  const name = sanitizeName(inp.value);
   if(!name){ toast("Tulis nama dulu, lalu tekan Tambah."); return; }
   if(PROFILES.list.some(x=>x.toLowerCase()===name.toLowerCase())){ toast("Nama profil itu sudah ada."); return; }
   PROFILES.list.push(name);
@@ -862,8 +873,9 @@ function startQuiz(cat, sim){
   let taker = PROFILES.active;
   if(sim){
     const inp = $("simName");
-    const v = inp.value.trim().slice(0,24);
+    const v = sanitizeName(inp.value);
     if(!v){ toast("Tulis nama peserta dulu, ya — dipakai untuk kartu hasil."); inp.focus(); return; }
+    if(v !== inp.value){ inp.value = v; toast("Nama dinormalkan: karakter khusus dihapus, maks 24."); }
     taker = v;
   }
   openSession({mode: sim?"sim":"drill", catLabel:label, catKey:cat, taker, questions:qs, timeLeft: sim?100*60:null});
