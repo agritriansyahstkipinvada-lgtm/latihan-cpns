@@ -22,6 +22,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
   dihitung di latihan campuran; akurasinya tampil terpisah di dashboard.
 
 - **Bank 373 soal**: TWK 190 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 62 berbobot 1–5 · SKB dosen 25.
+  Soal figural setingkat ujian: 33 soal — deret polos, analogi dua gambar (A:B :: C:?),
+  matriks 2×2, dan pola dua dimensi (rotasi + arsiran/titik serentak) tanpa petunjuk pola.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
   Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
   kunci yang keliru dikoreksi, soal kedaluwarsa/ambigu dibuang; 112 soal berformat 5 opsi (A–E).
