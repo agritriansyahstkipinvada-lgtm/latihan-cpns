@@ -153,6 +153,12 @@
   .qbtn.ans-bad{background:color-mix(in srgb, var(--bad) 14%, var(--card));border-color:var(--bad)}
   .qbtn.flag::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--flag)}
   .qbtn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.track i.done,.qbtn.ans-done{background:color-mix(in srgb, var(--accent) 12%, var(--card))}
+.qbtn.ans-done{border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
+.simverdict{margin-top:12px;border:1px solid var(--border);border-radius:10px;background:var(--card2);padding:10px 14px;font-size:14px}
+.simverdict h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.simverdict .row{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:2px}
+.simverdict b.ok{color:var(--good)} .simverdict b.no{color:var(--bad)}
 
   .result-hero{display:flex;gap:34px;align-items:center;flex-wrap:wrap;background:var(--card);
     border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
@@ -916,7 +922,7 @@ function renderTrack(){
   session.questions.forEach((q,i)=>{
     const seg = document.createElement("i");
     const a = session.answers[i];
-    if(a!==null) seg.classList.add((a===q.a) ? "ok" : "bad");
+    if(a!==null) seg.classList.add(session.review ? ((a===q.a) ? "ok" : "bad") : "done");
     if(i===session.idx) seg.classList.add("cur");
     if(session.flags[i]) seg.classList.add("flagdot");
     t.appendChild(seg);
@@ -1010,7 +1016,7 @@ function renderGrid(){
   session.questions.forEach((q,i)=>{
     const b = document.createElement("button");
     const a = session.answers[i];
-    b.className = "qbtn" + (a!==null ? (a===q.a?" ans-ok":" ans-bad") : "") +
+    b.className = "qbtn" + (a!==null ? (session.review ? (a===q.a?" ans-ok":" ans-bad") : " ans-done") : "") +
       (session.flags[i]?" flag":"") + (i===session.idx?" cur":"");
     b.textContent = i+1;
     b.onclick = ()=>{ session.idx=i; renderQ(); };
@@ -1021,13 +1027,16 @@ function renderGrid(){
 /* ---------- dashboard ---------- */
 function renderDash(){
   if(!BANK) return;
-  const tot = catStats(["TWK","verbal","numerik","figural","tkp","skb"]);
-  const covPct = BANK.length ? Math.round(Object.keys(store.seen).filter(id=>BANK.some(q=>q.id===id)).length/BANK.length*100) : 0;
+  const tot = catStats(["TWK","verbal","numerik","figural","tkp"]);
+  const skbStat = catStats(["skb"]);
+  const coreBank = BANK.filter(q=>!SIM_IDS.has(q.id));
+  const covPct = coreBank.length ? Math.round(Object.keys(store.seen).filter(id=>coreBank.some(q=>q.id===id)).length/coreBank.length*100) : 0;
   const stats = [
     {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi total latihan"},
     {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
     {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
     {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
+    {v: skbStat.pct===null ? "–" : skbStat.pct+"<small>%</small>", k:"Akurasi SKB (dipisah)"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
@@ -1447,6 +1456,7 @@ function finish(){
   });
   const pct = total? Math.round(ok/total*100) : 0;
   const passed = pct >= 61;
+  let celebrate = passed;
   $("resMode").textContent = session.catLabel;
   $("resMeta").textContent = `${session.taker ? session.taker + " · " : ""}${session.questions.length} soal · ${new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`;
   $("resScore").textContent = pct+"%";
@@ -1462,10 +1472,34 @@ function finish(){
     ring.style.strokeDashoffset = (402*(1-pct/100)).toFixed(0);
   }
   const v = $("resPass");
-  v.className = "verdict-line " + (passed?"pass":"nopass");
-  v.textContent = passed
-    ? "Lewat ambang latihan 61%. Pertahankan ritmenya."
-    : "Di bawah ambang 61%. Ulangi kategori yang masih merah.";
+  if(session.mode==="sim"){
+    let simTwk=0, simTiu=0; const simTkp={s:0};
+    session.questions.forEach((q,i)=>{
+      const a=session.answers[i]; if(a===null) return;
+      if(q.cat==="TWK"){ if(a===q.a) simTwk++; }
+      else if(q.cat!=="tkp"){ if(a===q.a) simTiu++; }
+      else if(q.w) simTkp.s += q.w[a];
+    });
+    const simTotal = simTwk*5 + simTiu*5 + simTkp.s;
+    const cek = [
+      ["TWK", simTwk*5, 65], ["TIU", simTiu*5, 80], ["TKP", simTkp.s, 166], ["Total", simTotal, 305]
+    ];
+    const allPass = cek.every(c=>c[1]>=c[2]);
+    celebrate = allPass;
+    v.className = "verdict-line " + (allPass?"pass":"nopass");
+    v.textContent = allPass
+      ? "Perkiraan LULUS SKD — seluruh ambang resmi terpenuhi. Pertahankan!"
+      : "Perkiraan BELUM LULUS — masih ada ambang resmi yang belum terpenuhi (rincian di bawah).";
+    const box = cek.map(c=>`<span><b class="${c[1]>=c[2]?"ok":"no"}">${c[1]>=c[2]?"✓ Lulus":"✗ Belum"}</b> ${c[0]}: ${c[1]} <span style="color:var(--muted)">(min ${c[2]})</span></span>`).join("");
+    const oldBox = document.querySelector(".simverdict"); if(oldBox) oldBox.remove();
+    $("resTable").insertAdjacentHTML("afterend",
+      `<div class="simverdict"><h4>Cek ambang resmi SKD</h4><div class="row">${box}</div></div>`);
+  } else {
+    v.className = "verdict-line " + (passed?"pass":"nopass");
+    v.textContent = passed
+      ? "Lewat ambang latihan 61%. Pertahankan ritmenya."
+      : "Di bawah ambang 61%. Ulangi kategori yang masih merah.";
+  }
   const grp = {};
   Object.entries(per).forEach(([c,d])=>{
     const k = c==="TWK" ? "TWK" : (c==="tkp" ? "tkp" : (c==="skb" ? "skb" : "tiu"));
@@ -1486,20 +1520,13 @@ function finish(){
   session.questions.forEach((q,i)=>{ if(q.w && session.answers[i]!==null){ tkpSum+=q.w[session.answers[i]]; tkpMax+=5; } });
   if(tkpMax>0) rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan skor TKP sesi ini: <b>${tkpSum}/${tkpMax}</b> — setiap pilihan dinilai 1–5, statistik menghitung pilihan bernilai 5 sebagai benar.</td></tr>`;
   if(session.mode==="sim"){
-    let twkOk=0, tiuOk=0;
-    session.questions.forEach((q,i)=>{
-      const a=session.answers[i]; if(a===null) return;
-      if(q.cat==="TWK"){ if(a===q.a) twkOk++; }
-      else if(q.cat!=="tkp"){ if(a===q.a) tiuOk++; }
-    });
-    const est = twkOk*5 + tiuOk*5 + tkpSum;
-    rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${est}/550</b> (TWK ${twkOk}&times;5 + TIU ${tiuOk}&times;5 + TKP ${tkpSum}/225) &middot; ambang lulus: TWK 65 &middot; TIU 80 &middot; TKP 166 &middot; total 305.</td></tr>`;
+    rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${simTotal||0}/550</b> (TWK ${simTwk||0}&times;5 + TIU ${simTiu||0}&times;5 + TKP ${simTkp?simTkp.s:0}/225) &middot; rincian ambang resmi ada di kotak &ldquo;Cek ambang resmi SKD&rdquo;.</td></tr>`;
   }
   $("resTable").innerHTML = rows;
   if(session.mode==="sim" && !session.review) saveSimArchive();
   if(session.mode!=="sim" && !session.review) store.logSession(session.catKey, session.mode, pct, ok, total, per);
   show("result");
-  if(passed) confetti();
+  if(celebrate) confetti();
 }
 
 /* ---------- wiring ---------- */
@@ -1553,7 +1580,11 @@ document.addEventListener("keydown", e=>{
   const maxOpt = q ? q.opts.length : 0;
   if(["1","2","3","4","5"].includes(k)){ const idx = parseInt(k,10)-1; if(idx < maxOpt) answer(idx); }
   else if(["a","b","c","d","e"].includes(k)){ const idx = ["a","b","c","d","e"].indexOf(k); if(idx < maxOpt) answer(idx); }
-  else if(k==="arrowright" || k==="enter") $("btnNext").click();
+  else if(k==="arrowright" || k==="enter"){
+    const next = $("btnNext"), fin = $("btnFinish");
+    if(!next.classList.contains("hidden")) next.click();
+    else if(!fin.classList.contains("hidden")) fin.click();
+  }
   else if(k==="arrowleft") $("btnPrev").click();
   else if(k==="f") $("btnFlag").click();
 });
