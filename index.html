@@ -958,7 +958,7 @@ function renderMenu(){
         <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh`:""}${pool.some(q=>q.hot)? ` · <span class="hotchip">★ ${pool.filter(q=>q.hot).length} sering keluar</span>`:""}</div>
       </div>
       <div class="act">
-        <span class="count">${inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
+        <span class="count">${sesLen>0&&inFilter.length>sesLen ? sesLen+" dari "+inFilter.length : inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
         <button class="primary" data-cat="${cat}">Latihan</button>
       </div>`;
     wrap.appendChild(row);
@@ -993,7 +993,7 @@ function renderMenu(){
         <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh` : ""}</div>
       </div>
       <div class="act">
-        <span class="count">${inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
+        <span class="count">${sesLen>0&&inFilter.length>sesLen ? sesLen+" dari "+inFilter.length : inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
         <button class="primary" data-cat="${cat}">Latihan</button>
       </div>`;
     subw.appendChild(row);
