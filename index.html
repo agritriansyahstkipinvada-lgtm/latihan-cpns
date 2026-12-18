@@ -1472,15 +1472,15 @@ function finish(){
     ring.style.strokeDashoffset = (402*(1-pct/100)).toFixed(0);
   }
   const v = $("resPass");
+  let simTwk=0, simTiu=0, simTkpSum=0, simTotal=0;
   if(session.mode==="sim"){
-    let simTwk=0, simTiu=0; const simTkp={s:0};
     session.questions.forEach((q,i)=>{
       const a=session.answers[i]; if(a===null) return;
       if(q.cat==="TWK"){ if(a===q.a) simTwk++; }
       else if(q.cat!=="tkp"){ if(a===q.a) simTiu++; }
-      else if(q.w) simTkp.s += q.w[a];
+      else if(q.w) simTkpSum += q.w[a];
     });
-    const simTotal = simTwk*5 + simTiu*5 + simTkp.s;
+    simTotal = simTwk*5 + simTiu*5 + simTkpSum;
     const cek = [
       ["TWK", simTwk*5, 65], ["TIU", simTiu*5, 80], ["TKP", simTkp.s, 166], ["Total", simTotal, 305]
     ];
@@ -1520,7 +1520,7 @@ function finish(){
   session.questions.forEach((q,i)=>{ if(q.w && session.answers[i]!==null){ tkpSum+=q.w[session.answers[i]]; tkpMax+=5; } });
   if(tkpMax>0) rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan skor TKP sesi ini: <b>${tkpSum}/${tkpMax}</b> — setiap pilihan dinilai 1–5, statistik menghitung pilihan bernilai 5 sebagai benar.</td></tr>`;
   if(session.mode==="sim"){
-    rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${simTotal||0}/550</b> (TWK ${simTwk||0}&times;5 + TIU ${simTiu||0}&times;5 + TKP ${simTkp?simTkp.s:0}/225) &middot; rincian ambang resmi ada di kotak &ldquo;Cek ambang resmi SKD&rdquo;.</td></tr>`;
+    rows += `<tr><td colspan="3" style="color:var(--muted);font-size:13px">Perkiraan nilai SKD sesi ini: <b>${simTotal}/550</b> (TWK ${simTwk}&times;5 + TIU ${simTiu}&times;5 + TKP ${simTkpSum}/225) &middot; rincian ambang resmi ada di kotak &ldquo;Cek ambang resmi SKD&rdquo;.</td></tr>`;
   }
   $("resTable").innerHTML = rows;
   if(session.mode==="sim" && !session.review) saveSimArchive();
