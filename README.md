@@ -21,7 +21,7 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
   metodologi penelitian, Kampus Merdeka, dan SINTA. Latihan SKB TIDAK
   dihitung di latihan campuran; akurasinya tampil terpisah di dashboard.
 
-- **Bank 373 soal**: TWK 190 · TIU 90 (verbal 30 + numerik 30 + figural 30) · TKP 62 berbobot 1–5 · SKB dosen 25.
+- **Bank 383 soal**: TWK 196 · TIU 100 (verbal 34 + numerik 33 + figural 33) · TKP 62 berbobot 1–5 · SKB dosen 25.
   Soal figural setingkat ujian: 33 soal — deret polos, analogi dua gambar (A:B :: C:?),
   matriks 2×2, dan pola dua dimensi (rotasi + arsiran/titik serentak) tanpa petunjuk pola.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).

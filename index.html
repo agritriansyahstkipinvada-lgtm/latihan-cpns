@@ -319,7 +319,7 @@
       Bank soal gagal dimuat. Jika membuka file langsung: jalankan <b>start.bat</b> di folder <b>cpns_trainer</b>, lalu buka <b>http://localhost:8010</b>.
     </div>
 
-    <div class="footnote" style="margin-top:16px">Progres dan streak tersimpan di browser ini. Pintasan di sesi latihan: <b>1&ndash;4</b> memilih jawaban, <b>&larr;/&rarr;</b> pindah soal, <b>F</b> tandai ragu-ragu.</p>
+    <div class="footnote" style="margin-top:16px">Progres dan streak tersimpan di browser ini. Pintasan di sesi latihan: <b>1&ndash;5</b> (atau <b>A&ndash;E</b>) memilih jawaban, <b>&larr;/&rarr;</b> pindah soal, <b>F</b> tandai ragu-ragu.</div>
   </section>
 
   <!-- ================= TIPS ================= -->
@@ -541,7 +541,7 @@ function escapeHTML(t){
 function sanitizeName(v){
   return String(v||"").replace(/[<>&"']/g, "").trim().replace(/\s+/g, " ").slice(0,24);
 }
-const jget = (k, d) => { try{ return JSON.parse(localStorage.getItem(k)||d); }catch(e){ return JSON.parse(d); } };
+const jget = (k, d) => { const dv = (typeof d==="string") ? d : JSON.stringify(d); try{ return JSON.parse(localStorage.getItem(k)||dv); }catch(e){ try{ return JSON.parse(dv); }catch(e2){ return d; } } };
 
 /* ---------- store ---------- */
 /* ---------- profil multi-pengguna ---------- */
@@ -825,7 +825,7 @@ function renderMenu(){
   wrap.innerHTML = "";
   ["TWK","tiu","tkp","skb"].forEach(cat=>{
     const isTiu = cat==="tiu";
-    const pool = isTiu ? BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp") : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
+    const pool = isTiu ? BANK.filter(q=>["verbal","numerik","figural"].includes(q.cat) && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
     const unseen = pool.filter(q=>!store.seen[q.id]).length;
     const row = document.createElement("div");
@@ -877,13 +877,14 @@ function startQuiz(cat, sim){
     // Di dalam TIU, verbal+numerik+figural dicampur seperti paket TIU asli.
     qs = [...pick("TWK"), ...shuffle([...pick("verbal"), ...pick("numerik"), ...pick("figural")]), ...pick("tkp")];
   } else if(cat==="tiu"){
-    const pool = BANK.filter(q=>q.cat!=="TWK" && q.cat!=="tkp");
+    const pool = BANK.filter(q=>["verbal","numerik","figural"].includes(q.cat) && !SIM_IDS.has(q.id));
     qs = pickLeastSeen(pool, pool.length);
   } else {
     const pool = cat==="all" ? BANK.filter(q=>q.cat!=="skb" && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     qs = pickLeastSeen(pool, pool.length);
   }
   qs = qs.map(instance);
+  if(!qs.length){ toast("Bank soal untuk kategori ini tidak tersedia. Muat ulang halaman, lalu coba lagi."); return; }
   const label = sim ? "Simulasi SKD" : (cat==="all" ? "Latihan singkat" : CAT_FULL[cat]);
   localStorage.setItem("cpns_last_v1", JSON.stringify({
     cat, sim, label,
@@ -955,7 +956,7 @@ function renderQ(){
   const all = session.answers.every(a=>a!==null);
   $("btnNext").classList.toggle("hidden", last);
   $("btnFinish").classList.toggle("hidden", !(last || all));
-  $("keyHint").innerHTML = (!answered && !showExpl) ? "Tekan <kbd>1</kbd>–<kbd>4</kbd> untuk menjawab" : "";
+  $("keyHint").innerHTML = (!answered && !showExpl) ? `Tekan <kbd>1</kbd>–<kbd>${q.opts.length}</kbd> untuk menjawab` : "";
   renderTrack(); renderGrid();
 }
 function tickLabel(){
@@ -965,9 +966,10 @@ function tickLabel(){
   p.classList.toggle("low", session.timeLeft<=120);
 }
 function answer(i){
+  const q = session.questions[session.idx];
+  if(!q || i < 0 || i >= q.opts.length) return;
   const first = session.answers[session.idx]===null;
   session.answers[session.idx] = i;
-  const q = session.questions[session.idx];
   const wSel = q.w ? q.w[i] : null;
   const isBest = (wSel!==null) ? (wSel===5) : (i===q.a);
   if(!session.review && session.mode!=="sim" && first){
@@ -1547,8 +1549,10 @@ document.addEventListener("keydown", e=>{
   const quizOpen = !$("quiz").classList.contains("hidden");
   if(!quizOpen || e.target.tagName==="INPUT" || e.target.tagName==="TEXTAREA") return;
   const k = e.key.toLowerCase();
-  if(["1","2","3","4"].includes(k)) answer(parseInt(k)-1);
-  else if(["a","b","c","d"].includes(k)) answer(["a","b","c","d"].indexOf(k));
+  const q = session && session.questions[session.idx];
+  const maxOpt = q ? q.opts.length : 0;
+  if(["1","2","3","4","5"].includes(k)){ const idx = parseInt(k,10)-1; if(idx < maxOpt) answer(idx); }
+  else if(["a","b","c","d","e"].includes(k)){ const idx = ["a","b","c","d","e"].indexOf(k); if(idx < maxOpt) answer(idx); }
   else if(k==="arrowright" || k==="enter") $("btnNext").click();
   else if(k==="arrowleft") $("btnPrev").click();
   else if(k==="f") $("btnFlag").click();
