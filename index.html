@@ -1332,7 +1332,7 @@ const TIPS = {
   skd: {
     color: "var(--accent)",
     label: "Ikhtisar SKD",
-    intro: "Tiga tes dalam 100 menit: TWK 30 soal, TIU 35, TKP 45 (total 110). TWK & TIU dinilai 5 poin per jawaban benar; TKP dinilai 1–5 per butir. Lulus = memenuhi passing grade tiap tes <b>dan</b> nilai total minimal 305.",
+    intro: "Tiga tes dalam 100 menit: TWK 30 soal, TIU 35, dan TKP 45 (total 110). TWK & TIU dinilai 5 poin per jawaban benar; TKP dinilai 1–5 per butir. Lulus berarti lolos passing grade tiap tes <b>dan</b> nilai total minimal 305.",
     cards: [
       {t:"Peta tes & passing grade", visual: `<svg viewBox="0 0 340 112" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="14" width="88" height="42" rx="7" fill="#1e8e5a"/>
@@ -1349,7 +1349,7 @@ const TIPS = {
         <text x="276" y="76" font-size="10.5" font-weight="700" fill="#20242b" text-anchor="middle">rata-rata ≥ 3,7</text>
         <text x="170" y="100" font-size="10" fill="#6b7280" text-anchor="middle">110 soal · 100 menit · maks 550 · total min 305</text>
       </svg>`, items:[
-        "PG tiap tes wajib terpenuhi — kuat di satu tes tidak menutupi lemah di tes lain.",
+        "PG tiap tes wajib terpenuhi — kuat di satu tes tidak menutupi kelemahan di tes lain.",
         "Penuhi ketiganya → total otomatis ≥ 311, di atas ambang 305.",
         "Komposisi mengikuti Kepmen PANRB 674/2026; cek pengumuman periode Anda."
       ]},
@@ -1364,22 +1364,22 @@ const TIPS = {
         <rect x="150" y="74" width="70" height="14" rx="7" fill="#7048b6"/>
         <text x="228" y="84" font-size="10" fill="#6b7280">±45 dtk/butir</text>
       </svg>`, items:[
-        "Numerik paling makan waktu — kerjakan setelah blok yang mudah.",
+        "Numerik paling menyita waktu — kerjakan setelah blok yang mudah.",
         "Sisakan 5 menit untuk nomor bertanda ragu.",
-        "TKP jangan kejar-kejaran di akhir: butir kosong = nilai rendah."
+        "TKP jangan dikerjakan tergesa di akhir: butir kosong berarti nilai rendah."
       ]},
       {t:"Aturan main yang perlu diingat", items:[
-        "Salah/kosong TWK & TIU = 0 — tidak ada pengurangan nilai, jadi di akhir waktu TEBAK semua.",
+        "Jawaban salah atau kosong pada TWK & TIU bernilai 0 — tidak ada pengurangan nilai, jadi di akhir waktu cobalah menebak semua.",
         "TKP wajib dijawab semua — butir kosong otomatis kehilangan 1–5 poin.",
         "Nilai maks 550: TWK 150 + TIU 175 + TKP 225 — TKP bobotnya terbesar."
       ]},
       {t:"Urutan mengerjakan yang disarankan", items:[
-        "Mulai dari subtes terkuat → kunci skor awal dengan tenang.",
-        "Blok mudah dulu (verbal, figural), numerik setelahnya.",
-        "Tandai ragu, jangan berpangku >90 detik di satu soal."
+        "Mulai dari subtes terkuat → amankan skor awal dengan tenang.",
+        "Kerjakan blok yang mudah dulu (verbal, figural), numerik setelahnya.",
+        "Tandai ragu, jangan terpaku lebih dari 90 detik di satu soal."
       ]},
       {t:"Kuasai papan skor", items:[
-        "Latihan singkat: lulus di 61%. Ini ambang latihan, bukan passing grade SKD.",
+        "Latihan singkat dianggap lulus pada 61% — itu ambang latihan, bukan passing grade SKD.",
         "Simulasi menghitung nilai ala SKD: benar ×5, TKP 1–5, perkiraan maks 550.",
         "Cek dashboard tiap 2–3 hari: fokus ke kategori dengan akurasi terendah."
       ]}
@@ -1388,7 +1388,7 @@ const TIPS = {
   twk: {
     color: "var(--twk)",
     label: "TWK — Wawasan Kebangsaan",
-    intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah, bela negara, wawasan nusantara, hingga bahasa Indonesia. 30 soal, passing grade 65 — butuh minimal 13 benar.",
+    intro: "TWK menguji wawasan kebangsaan: Pancasila, UUD 1945, sejarah, bela negara, wawasan nusantara, dan bahasa Indonesia. Terdiri atas 30 soal dengan passing grade 65 — Anda butuh minimal 13 jawaban benar.",
     cards: [
       {t:"Kuasai papan skor", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
         <circle cx="52" cy="34" r="24" fill="none" stroke="#d3cec0" stroke-width="8"/>
@@ -1398,8 +1398,8 @@ const TIPS = {
         <text x="112" y="42" font-size="10" fill="#6b7280">Rata-rata aman peserta lulus: 16–20 benar</text>
         <text x="112" y="58" font-size="10" fill="#6b7280">Nilai maks 150 — tiap benar = 5 poin</text>
       </svg>`, items:[
-        "Butir berpasangan (pola soal mirip) sering muncul — jawab konsisten.",
-        "Pola 'kecuali' & 'tidak termasuk': baca ulang pertanyaan sebelum memilih."
+        "Butir berpasangan (dua soal dengan pola mirip) sering muncul — jawablah secara konsisten.",
+        "Soal berpola 'kecuali' atau 'tidak termasuk': baca ulang pertanyaan sebelum memilih."
       ]},
       {t:"Bedakan sidang dan lembaga", items:[
         "BPUPKI (29 Apr 1945): merancang dasar negara & UUD.",
@@ -1417,33 +1417,33 @@ const TIPS = {
         <text x="8" y="104" font-size="10.5" fill="#20242b">Bahasa Indonesia &amp; kebijakan</text>
         <rect x="170" y="96" width="58" height="12" rx="6" fill="#7048b6"/>
       </svg>`, items:[
-        "Pancasila & UUD: pasal kunci (22E pemilu, 31 pendidikan, 28J HAM), amandemen, lembaga.",
-        "Sejarah: proklamasi, pergerakan nasional, tokoh & organisasinya.",
-        "Bela negara & Wawasan Nusantara: konsep + contoh penerapan sehari-hari.",
-        "Bahasa: istilah baku vs tidak baku, fungsi bahasa Indonesia."
+        "Pancasila & UUD: pasal kunci (22E pemilu, 31 pendidikan, 28J HAM), amandemen, dan lembaga negara.",
+        "Sejarah: proklamasi, pergerakan nasional, tokoh dan organisasinya.",
+        "Bela negara & Wawasan Nusantara: konsep dan contoh penerapannya sehari-hari.",
+        "Bahasa Indonesia: kata baku vs tidak baku dan fungsi bahasa Indonesia."
       ]},
       {t:"Kelola waktu", items:[
         "Target ±50 detik per soal — 25 menit untuk 30 soal.",
-        "Soal pasal: ingat kata kuncinya, bukan hafalan utuh.",
-        "Kosong di akhir = menebak — tidak ada penalti salah."
+        "Soal pasal: ingat kata kuncinya, bukan menghafal redaksi utuhnya.",
+        "Masih ada soal kosong di akhir? Tebak saja — tidak ada penalti untuk jawaban salah."
       ]}
     ]
   },
   tiu: {
     color: "var(--verbal)",
     label: "TIU — Tes Intelegensia Umum",
-    intro: "TIU menggabungkan verbal, numerik, dan figural dalam 35 soal (passing grade 80 — butuh minimal 16 benar). Kuncinya: pola cepat dikenali, rumus tepat sasaran, jebakan dihindari.",
+    intro: "TIU menggabungkan verbal, numerik, dan figural dalam 35 soal (passing grade 80 — butuh minimal 16 jawaban benar). Kuncinya: pola dikenali dengan cepat, rumus digunakan tepat sasaran, dan jebakan dihindari.",
     cards: [
       {t:"Verbal — relasi kata", items:[
         "Sinonim = mirip makna · Antonim = berlawanan · Padanan = hubungan A:B seperti C:D.",
         "Hubungan padanan umum: alat–fungsi, tempat–kegiatan, anak–induk, bahan–hasil.",
         "Kata baku yang sering keluar: esai, konsekuensi, pengerah, sistematis.",
-        "Tak paham relasinya? Coba bentuk kalimat 'A untuk B seperti C untuk D'."
+        "Jika hubungannya tidak jelas, coba susun kalimat: 'A untuk B, seperti C untuk D'."
       ]},
       {t:"Numerik — jalan pintas", visual: `<svg viewBox="0 0 340 132" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="12" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
-        <text x="90" y="30" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 = ÷4, ×100</text>
-        <text x="90" y="47" font-size="9.5" fill="#6b7280" text-anchor="middle">36×25: 36÷4 = 9 → 900</text>
+        <text x="90" y="30" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×25 = :4 ×100</text>
+        <text x="90" y="47" font-size="9.5" fill="#6b7280" text-anchor="middle">36×25: 36:4 = 9 → 900</text>
         <rect x="180" y="12" width="140" height="46" rx="7" fill="#e8eff8" stroke="#2b6cb0"/>
         <text x="250" y="30" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">Kuadrat akhiran 5</text>
         <text x="250" y="47" font-size="9.5" fill="#6b7280" text-anchor="middle">35²: 3×4 = 12 → 1225</text>
@@ -1454,17 +1454,17 @@ const TIPS = {
         <text x="250" y="92" font-size="11" font-weight="700" fill="#2b6cb0" text-anchor="middle">×99 = ×100 − n</text>
         <text x="250" y="109" font-size="9.5" fill="#6b7280" text-anchor="middle">27×99: 2700 − 27 = 2673</text>
       </svg>`, items:[
-        "×10, ×100, :10 cukup geser koma — jangan hitung panjang.",
-        "Trik = satu langkah lompat; latih sampai otomatis."
+        "Perkalian atau pembagian ×10, ×100, dan :10 cukup dengan menggeser koma — tidak perlu dihitung panjang.",
+        "Trik cepat itu satu langkah lompat — latih sampai otomatis."
       ]},
       {t:"Numerik — jenis soal & contoh kilat", items:[
         "<b>Deret angka</b> — urutan cek: selisih tetap (2, 5, 8, 11 → +3) · rasio tetap (3, 6, 12, 24 → ×2) · selisih berlapis (2, 3, 5, 9 → +1, +2, +4) · dua deret selang-seling · kuadrat/segitiga/Fibonacci/prima.",
         "<b>Perbandingan</b> — samakan bentuk dulu: 3/5 vs 5/8 → 0,60 vs 0,625.",
         "<b>Diskon</b> — hitung yang dibayar: 200 rb −30% → bayar 70% = 140.000.",
-        "<b>Rata-rata</b> — kembali ke jumlah: rata-rata 5 siswa 80 (= jumlah 400) + satu siswa 92 → 492 : 6 = 82.",
-        "<b>Usaha bersama</b> — 1 : (1/a + 1/b): A selesai 6 jam, B 3 jam → 1:(1/6+1/3) = 2 jam bersama.",
+        "<b>Rata-rata</b> — kembali ke jumlah: rata-rata 5 siswa 80 berarti jumlahnya 400; datang satu siswa bernilai 92 → 492 dibagi 6 = 82.",
+        "<b>Usaha bersama</b> — waktu bersama = 1 : (1/a + 1/b); contoh A 6 jam dan B 3 jam → 1:(1/6+1/3) = 2 jam.",
         "<b>Bunga tunggal</b> — modal × % × tahun: 10 jt × 6% × 2 th = 1,2 jt.",
-        "<b>Persamaan ribet</b> — masukkan opsi satu per satu (mulai dari opsi tengah) — sering tercepat."
+        "<b>Persamaan rumit</b> — masukkan opsi satu per satu (mulai dari opsi tengah); cara ini sering paling cepat."
       ]},
       {t:"Figural — pola visual", visual: `<svg viewBox="0 0 340 92" xmlns="http://www.w3.org/2000/svg">
         <text x="170" y="14" font-size="10" fill="#6b7280" text-anchor="middle">Satu dimensi berubah teratur tiap langkah</text>
@@ -1476,12 +1476,12 @@ const TIPS = {
         <text x="211" y="80" font-size="10" fill="#6b7280" text-anchor="middle">6 sisi</text>
         <rect x="272" y="28" width="38" height="34" rx="7" fill="none" stroke="#d3cec0" stroke-width="2" stroke-dasharray="5 4"/>
         <text x="291" y="51" font-size="16" font-weight="700" fill="#b7791f" text-anchor="middle">?</text>
-        <text x="291" y="80" font-size="10" fill="#b7791f" text-anchor="middle">segi 7</text>
+        <text x="291" y="80" font-size="10" fill="#b7791f" text-anchor="middle">7 sisi</text>
       </svg>`, items:[
         "Periksa SATU dimensi tiap langkah: sisi/titik, rotasi, cermin, posisi titik.",
         "Dua opsi terasa benar? Cari beda kecil: arah putar, titik dalam vs luar.",
-        "Opsi diacak posisinya tiap sesi — fokus ke pola, bukan hurufnya.",
-        "Maks ±45 detik; lewat itu, tandai ragu dan lanjut."
+        "Posisi opsi diacak setiap sesi — fokuslah pada polanya, bukan posisinya.",
+        "Batasnya sekitar 45 detik; jika lewat, tandai ragu lalu lanjut."
       ]},
       {t:"Strategi sesi TIU", visual: `<svg viewBox="0 0 340 84" xmlns="http://www.w3.org/2000/svg">
         <circle cx="46" cy="36" r="17" fill="#e2f3ea" stroke="#1e8e5a" stroke-width="2"/>
@@ -1496,9 +1496,9 @@ const TIPS = {
         <text x="262" y="41" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">D</text>
         <line x1="251" y1="25" x2="273" y2="47" stroke="#c94040" stroke-width="2.5"/>
         <line x1="273" y1="25" x2="251" y2="47" stroke="#c94040" stroke-width="2.5"/>
-        <text x="170" y="76" font-size="10" fill="#6b7280" text-anchor="middle">Buang 2 opsi salah → pilihan tinggal 2 (50%)</text>
+        <text x="170" y="76" font-size="10" fill="#6b7280" text-anchor="middle">Buang dua opsi salah → tersisa dua pilihan (50%)</text>
       </svg>`, items:[
-        "Mulai dari subtes terkuat — kunci poin awal dengan percaya diri.",
+        "Mulai dari subtes terkuat — amankan poin awal dengan percaya diri.",
         "Minimal lolos TIU: 16 dari 35 benar (PG 80).",
         "Peta soal dipakai untuk lompat ke nomor bertanda ragu sebelum waktu habis."
       ]},
@@ -1507,7 +1507,7 @@ const TIPS = {
         "<b>Hitung cepat:</b> ×25 = :4 ×100 · ×99 = ×100 − n · :25 = ×4 :100 · 15% = 10% + 5%.",
         "<b>Kuadrat akhiran 5:</b> depan × (depan+1) | tulis 25 — contoh 35² → 12|25.",
         "<b>Deret:</b> U(n) = a + (n−1)b · geometri a×rⁿ⁻¹ · ganda: pisah ganjil–genap.",
-        "<b>Aritmetika sosial:</b> %untung = laba : harga beli · diskon bertingkat berurutan.",
+        "<b>Aritmetika sosial:</b> persen untung = laba : harga beli · diskon bertingkat dihitung berurutan.",
         "<b>Bunga tunggal:</b> modal × % × tahun · <b>rata-rata</b> = jumlah : banyak data.",
         "<b>Soal cerita:</b> jarak = v×t · papasan = jarak : (v1+v2) · usaha bersama = 1:(1/a+1/b).",
         "<b>Himpunan &amp; peluang:</b> A + B − irisan · peluang = yang diinginkan : semua hasil."
@@ -1524,9 +1524,9 @@ const TIPS = {
   tkp: {
     color: "var(--figural)",
     label: "TKP — Karakteristik Pribadi",
-    intro: "TKP menilai karakter sesuai nilai dasar ASN: tiap butir bernilai 1–5, tanpa jawaban salah akademis — tapi ada jawaban PALING bernilai. Porsi terbesar SKD: 45 butir, maks 225 — butuh rata-rata ≥ 3,7 per butir (PG 166).",
+    intro: "TKP menilai karakter sesuai nilai dasar ASN BerAKHLAK: tiap butir bernilai 1–5 dan tidak ada jawaban yang salah secara akademis — tetapi ada pilihan yang paling bernilai. Ini porsi terbesar SKD: 45 butir, maksimal 225 — Anda butuh rata-rata ≥ 3,7 per butir (PG 166).",
     cards: [
-      {t:"Kenali nilai dasar ASN", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
+      {t:"Kenali nilai dasar ASN (BerAKHLAK)", visual: `<svg viewBox="0 0 340 76" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="gtkp" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#c94040"/><stop offset="0.5" stop-color="#d9a04b"/><stop offset="1" stop-color="#1e8e5a"/>
         </linearGradient></defs>
@@ -1536,96 +1536,95 @@ const TIPS = {
         <text x="170" y="64" font-size="10" fill="#6b7280" text-anchor="middle">3</text>
         <text x="320" y="64" font-size="10" fill="#6b7280" text-anchor="end">nilai 5</text>
       </svg>`, items:[
-        "Melayani bangsa & negara · Antikorupsi: jujur, tegas pada kecurangan.",
-        "Nasionalisme: persatuan dulu · Mutu: berorientasi hasil & perbaikan.",
-        "Loyalitas: konsisten pada tugas · Kolaborasi: gotong royong.",
-        "Cermati nilai yang diuji soal → pilih perilaku yang paling mencerminkannya."
+        "Nilai dasar ASN kini BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif.",
+        "Contoh: Harmonis = menghargai semua pihak · Loyal = konsisten pada tugas · Adaptif = cepat menyesuaikan cara kerja baru.",
+        "Cermati nilai yang diuji soal → pilih perilaku yang paling mencerminkan nilai itu."
       ]},
-      {t:"Pilih aksi, bukan pasrah", visual: `<div class="vs">
+      {t:"Pilih beraksi, bukan pasrah", visual: `<div class="vs">
         <div class="vscol bad">❌ <b>Pasrah:</b> menunggu perintah · diam · menyalahkan keadaan</div>
         <div class="vscol good">✅ <b>Aksi:</b> inisiatif nyata · solutif · mengajak orang lain</div>
       </div>`, items:[
-        "Nilai tinggi: berinisiatif, solutif, positif, berorientasi kepentingan umum.",
-        "Nilai rendah: menunggu, menghindar, menyalahkan pihak lain.",
-        "Usaha sendiri dulu LALU minta bantuan — biasanya lebih tinggi dari hanya minta bantuan."
+        "Jawaban bernilai tinggi: berinisiatif, solutif, positif, dan berorientasi kepentingan umum.",
+        "Jawaban bernilai rendah: menunggu perintah, menghindar, dan menyalahkan pihak lain.",
+        "Berusaha sendiri dulu baru meminta bantuan biasanya dinilai lebih tinggi daripada langsung meminta bantuan."
       ]},
       {t:"Kamus 12 jenis soal TKP (koleksi 2026)", items:[
-        "Sumber: panduan strategi TKP, koleksi DPP ADAPI 2026. Kenali ciri → arahkan pilihan.",
+        "Sumber: panduan strategi TKP, koleksi DPP ADAPI 2026. Kenali ciri soalnya, lalu arahkan pilihan Anda.",
         "<b>Pelayanan publik</b> — ada layanan → yang paling menguntungkan masyarakat banyak.",
         "<b>Profesionalisme</b> — ada gangguan kerja → tetap fokus menyelesaikan pekerjaan.",
-        "<b>Jejaring kerja</b> — ada koreksi kinerja → terbuka, mudah bergaul dengan siapa pun.",
+        "<b>Jejaring kerja</b> — kinerja dikoreksi pihak lain → tetap terbuka dan mudah bergaul dengan siapa pun.",
         "<b>Integritas</b> — ada godaan korupsi/curang → bersih, jujur, tegas menolak.",
         "<b>Kreativitas</b> — ada hal baru → cara kreatif, out of the box.",
-        "<b>Orientasi pelayanan</b> — layanan ke pihak luar → kepentingan di luar tim dulu.",
+        "<b>Orientasi pelayanan</b> — melayani pihak di luar unit → utamakan kepentingan mereka, tanpa mengabaikan tugas tim.",
         "<b>Orientasi orang lain</b> — situasi kelompok → perhatikan kebutuhan rekan kerja.",
         "<b>Adaptasi</b> — ada sistem/orang baru → supel, adaptif, mau mencoba.",
-        "<b>Kendali diri</b> — ada ujian (gagal, rugi, ditolak) → sabar, terima kenyataan.",
-        "<b>Mandiri &amp; tuntas</b> — ada penghalang → selesaikan sendiri sampai tuntas.",
+        "<b>Kendali diri</b> — menghadapi ujian (gagal, rugi, ditolak) → tetap sabar dan menerima kenyataan.",
+        "<b>Mandiri &amp; tuntas</b> — ada penghalang → tetap berusaha menyelesaikan sendiri sampai tuntas.",
         "<b>Berkelanjutan</b> — ada diklat/kursus → semangat belajar terus-menerus.",
         "<b>Kerja sama</b> — ada tugas kelompok → pilih yang bekerja sama."
       ]},
-      {t:"Konsisten arah, fleksibel situasi", items:[
+      {t:"Arah tetap, sikap menyesuaikan situasi", items:[
         "Baca situasinya — jangan asal pilih yang terdengar paling mulia.",
         "Arah karakter tetap: pro-aktif, jujur, gotong royong.",
-        "Jawab jujur sesuai kecenderungan — yang dipaksakan sering tidak konsisten antar-butir."
+        "Jawablah jujur sesuai kecenderungan Anda — jawaban yang dipaksakan sering tidak konsisten antar-butir."
       ]},
-      {t:"Kelola waktu dan kepala", items:[
+      {t:"Kelola waktu, jaga pikiran tetap tenang", items:[
         "45 butir ±35 menit — cukup ±45 detik per butir.",
-        "Minimal lolos: rata-rata 3,7 per butir — praktisnya hampir semua jawaban bernilai 4–5.",
-        "Insting jujur biasanya sudah tepat — jangan menimbang terlalu lama.",
-        "Jawab SEMUA nomor — kosong otomatis bernilai rendah."
+        "Minimal lolos: rata-rata 3,7 per butir — praktisnya hampir semua jawaban Anda harus bernilai 4–5.",
+        "Insting pertama yang jujur biasanya sudah tepat — jangan menimbang terlalu lama.",
+        "Jawab SEMUA nomor — butir yang kosong otomatis bernilai rendah."
       ]}
     ]
   },
   skb: {
     color: "var(--skb)",
     label: "SKB — Wawasan Bidang & Wawancara",
-    intro: "SKB formasi dosen umumnya berupa tes tertulis wawasan bidang dan/atau <b>wawancara & microteaching</b> — bentuk, bobot, dan durasinya ditentukan instansi (selalu cek pengumuman). Latihan tertulis ada di menu <b>SKB</b>; tab ini melatih bagian lisan: bank pertanyaan dengan arah jawaban (klik pertanyaan untuk membuka), struktur microteaching, dan kesan yang dinilai penguji.",
+    intro: "SKB formasi dosen umumnya berupa tes tertulis wawasan bidang dan/atau <b>wawancara & microteaching</b> — bentuk, bobot, dan durasinya ditentukan instansi (selalu cek pengumuman). Latihan tertulisnya ada di menu <b>SKB</b>; tab ini melatih bagian lisan: bank pertanyaan lengkap dengan arah jawaban (klik pertanyaan untuk membukanya), struktur microteaching, serta kesan yang dinilai penguji.",
     cards: [
       {t:"Pertanyaan tentang diri & motivasi (klik untuk lihat arah jawaban)", items:[
-        "<details class=\"qa\"><summary>\u201cCeritakan tentang diri Anda.\u201d</summary><div>60–90 detik saja: latar pendidikan → pengalaman relevan → alasan cocok dengan formasi. Jangan mencongkrak mulai dari KTP.</div></details>",
+        "<details class=\"qa\"><summary>\u201cCeritakan tentang diri Anda.\u201d</summary><div>60–90 detik saja: latar pendidikan → pengalaman relevan → alasan cocok dengan formasi. Jangan menceritakan data KTP dari awal.</div></details>",
         "<details class=\"qa\"><summary>\u201cMengapa memilih formasi dosen di instansi ini?\u201d</summary><div>Dua alasan konkret: kesesuaian keilmuan + kontribusi nyata lewat tri dharma. Tunjukkan Anda sudah menelusuri profil instansi.</div></details>",
         "<details class=\"qa\"><summary>\u201cApa kelebihan dan kekurangan Anda?\u201d</summary><div>Dua kelebihan dengan bukti singkat; satu kekurangan yang jujur + langkah perbaikan yang sedang dijalani. Hindari kekurangan palsu seperti \u201csaya terlalu pekerja keras\u201d.</div></details>",
-        "<details class=\"qa\"><summary>\u201cDi mana Anda melihat diri Anda 5 tahun lagi?\u201d</summary><div>Kaitkan dengan jenjang fungsional (menuju Lektor) dan kontribusi ke prodi (mis. mendukung akreditasi). Jangan sebut keinginan pindah instansi.</div></details>",
-        "<details class=\"qa\"><summary>\u201cBagaimana jika Anda tidak lulus?\u201d</summary><div>Tunjukkan resilien: evaluasi kekurangan, perbaiki persiapan, coba lagi. Hindari jawaban pasrah \u201cyang penting ikut\u201d.</div></details>",
-        "<details class=\"qa\"><summary>\u201cApa yang Anda ketahui tentang instansi kami?\u201d</summary><div>Riset sebelum hari-H: visi-misi, prodi yang ada, status akreditasi, satu-dua prestasi terbaru. Ini pertanyaan paling mudah sekaligus paling sering gagal karena tidak riset.</div></details>"
+        "<details class=\"qa\"><summary>\u201cDi mana Anda melihat diri Anda 5 tahun lagi?\u201d</summary><div>Kaitkan dengan jenjang fungsional (menuju Lektor) dan kontribusi ke prodi (misalnya mendukung akreditasi). Jangan menyebut keinginan pindah instansi.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana jika Anda tidak lulus?\u201d</summary><div>Tunjukkan ketangguhan: evaluasi kekurangan, perbaiki persiapan, coba lagi. Hindari jawaban pasrah seperti \u201cyang penting ikut\u201d.</div></details>",
+        "<details class=\"qa\"><summary>\u201cApa yang Anda ketahui tentang instansi kami?\u201d</summary><div>Riset sebelum hari-H: visi-misi, prodi yang ada, status akreditasi, satu-dua prestasi terbaru. Ini pertanyaan paling mudah sekaligus paling sering gagal karena tidak melakukan riset.</div></details>"
       ]},
       {t:"Pertanyaan pengetahuan bidang", items:[
         "<details class=\"qa\"><summary>\u201cJelaskan Tri Dharma PT dan penerapannya.\u201d</summary><div>Definisi 3 pilar + satu contoh nyata tiap pilar dari pengalaman/rencana Anda. Jangan berhenti di definisi.</div></details>",
-        "<details class=\"qa\"><summary>\u201cBagaimana Anda menyusun RPS?\u201d</summary><div>Alur: CPMK diturunkan dari CPL → sub-CPMK per pertemuan → metode aktif (case/PjBL) → asesmen awal-proses-akhir. Sebut istilahnya dengan tepat.</div></details>",
-        "<details class=\"qa\"><summary>\u201cMahasiswa sulit memahami materi, apa yang Anda lakukan?\u201d</summary><div>Cek prasyarat → ganti penyajian (analogi/contoh lokal) → asesmen formatif → pendampingan. Tunjukkan proses, bukan sekali langsung mengulang dari awal.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana Anda menyusun RPS?\u201d</summary><div>Alur: CPMK diturunkan dari CPL → sub-CPMK per pertemuan → metode aktif (studi kasus/PjBL) → asesmen awal-proses-akhir. Sebut istilahnya dengan tepat.</div></details>",
+        "<details class=\"qa\"><summary>\u201cMahasiswa sulit memahami materi, apa yang Anda lakukan?\u201d</summary><div>Cek prasyarat → ganti penyajian (analogi/contoh lokal) → asesmen formatif → pendampingan. Tunjukkan proses bertahap, bukan sekadar mengulang penjelasan dari awal.</div></details>",
         "<details class=\"qa\"><summary>\u201cCeritakan penelitian Anda dan manfaatnya.\u201d</summary><div>Tiga kalimat: masalah → metode → temuan & manfaat. Berlatihlah menjelaskan ke orang non-ahli — penguji belum tentu satu bidang.</div></details>",
-        "<details class=\"qa\"><summary>\u201cBagaimana strategi publikasi dan angka kredit Anda?\u201d</summary><div>Target jurnal terakreditasi (SINTA), pembagian waktu 4 unsur AK dengan pendidikan-pengajaran minimal 40%, rencana kenaikan jenjang.</div></details>",
-        "<details class=\"qa\"><summary>\u201cBagaimana menilai mahasiswa secara adil?\u201d</summary><div>Rubrik jelas sejak awal semester, bentuk asesmen beragam, umpan balik tertulis, hasil konsisten walau penguji berbeda.</div></details>",
-        "<details class=\"qa\"><summary>\u201cPeran dosen dalam akreditasi prodi?\u201d</summary><div>Kelengkapan dokumen pembelajaran (RPS, jurnal, soal terkalibrasi), budaya AAA, dan capaian pembelajaran yang terukur.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana strategi publikasi dan angka kredit Anda?\u201d</summary><div>Target jurnal terakreditasi (SINTA), pembagian waktu pada empat unsur angka kredit dengan porsi pendidikan dan pengajaran minimal 40%, serta rencana kenaikan jenjang.</div></details>",
+        "<details class=\"qa\"><summary>\u201cBagaimana menilai mahasiswa secara adil?\u201d</summary><div>Gunakan rubrik yang jelas sejak awal semester, bentuk asesmen yang beragam, umpan balik tertulis, dan pastikan hasil konsisten meski pemeriksanya berbeda.</div></details>",
+        "<details class=\"qa\"><summary>\u201cPeran dosen dalam akreditasi prodi?\u201d</summary><div>Kelengkapan dokumen pembelajaran (RPS, jurnal kinerja, soal terkalibrasi), budaya AAA (anytime–anywhere–anyone), dan capaian pembelajaran yang terukur.</div></details>",
         "<details class=\"qa\"><summary>\u201cApa makna Kampus Merdeka bagi prodi Anda?\u201d</summary><div>Fleksibilitas 3 semester belajar di luar prodi, kerja sama mitra industri/pemda, dan desain capaian yang tetap terukur.</div></details>"
       ]},
       {t:"Pertanyaan situasional & integritas", items:[
-        "<details class=\"qa\"><summary>\u201cTugas non-akademik menumpuk sementara jadwal mengajar padat.\u201d</summary><div>Komunikasikan prioritas ke atasan, usulkan solusi agar keduanya jalan (delegasi/jadwal ulang). Jangan menolak mentah-mentah, jangan diam-diam meninggalkan kelas.</div></details>",
-        "<details class=\"qa\"><summary>\u201cMahasiswa menawarkan sesuatu agar nilainya aman.\u201d</summary><div>Tegas menolak + tindak lanjut sesuai prosedur. Integritas penilaian tidak bisa dinegosiasi — ini jawaban bernilai penuh.</div></details>",
+        "<details class=\"qa\"><summary>\u201cTugas non-akademik menumpuk sementara jadwal mengajar padat.\u201d</summary><div>Komunikasikan prioritas ke atasan, usulkan solusi agar keduanya tetap berjalan (delegasi atau penjadwalan ulang). Jangan menolak mentah-mentah dan jangan diam-diam meninggalkan kelas.</div></details>",
+        "<details class=\"qa\"><summary>\u201cMahasiswa menawarkan sesuatu agar nilainya aman.\u201d</summary><div>Tolak dengan tegas lalu lakukan tindak lanjut sesuai prosedur. Integritas penilaian tidak bisa dinegosiasi — jawaban seperti ini bernilai penuh.</div></details>",
         "<details class=\"qa\"><summary>\u201cAnda berbeda pendapat dengan penguji.\u201d</summary><div>Sampaikan dengan hormat berbasis data (\u201csaya pernah membaca penelitian bahwa…\u201d), lalu buka diri dikoreksi. Debat memancing = nilai turun.</div></details>",
-        "<details class=\"qa\"><summary>\u201cPertanyaannya tidak Anda ketahui jawabannya.\u201d</summary><div>Jujur: \u201cbelum saya kuasai, tetapi cara saya mencarinya adalah…\u201d — tunjukkan cara berpikir. Mengarang jawaban lebih buruk daripada tidak tahu.</div></details>"
+        "<details class=\"qa\"><summary>\u201cPertanyaannya tidak Anda ketahui jawabannya.\u201d</summary><div>Jujur: \u201cbelum saya kuasai, tetapi cara saya mencarinya adalah…\u201d — tunjukkan cara berpikir Anda. Mengarang jawaban lebih buruk daripada mengaku tidak tahu.</div></details>"
       ]},
       {t:"Microteaching — struktur 10–15 menit", items:[
         "Cek dulu panduan instansi: topik bebas atau ditentukan, durasi, media yang diizinkan, ada tidaknya mahasiswa pendamping.",
         "Struktur: pembuka (salam + apersepsi ±1 mnt) → tujuan → inti (1–2 konsep dengan contoh + satu metode aktif) → asesmen singkat (1 pertanyaan pemahaman) → penutup.",
         "Media: papan tulis rapi atau 5–7 slide ringkas. Jangan membaca slide — slide itu ringkasan, Anda yang bercerita.",
-        "Latih 3× di depan cermin/rekaman: periksa tempo bicara, kontak mata, suara, dan waktu — pakai stopwatch.",
-        "Gunakan bahasa Indonesia baku; sebut istilah teknis dengan tepat (bukan ragu-ragu dua versi)."
+        "Latih tiga kali di depan cermin atau rekaman: periksa tempo bicara, kontak mata, volume suara, dan durasi — gunakan stopwatch.",
+        "Gunakan bahasa Indonesia baku; sebut istilah teknis dengan tepat dan konsisten (jangan ragu lalu mengganti dengan versi lain)."
       ]},
       {t:"Kesan & detail kecil yang dinilai", items:[
         "Datang 30 menit lebih awal, pakaian formal rapi, dokumen lengkap sesuai surat panggilan.",
-        "Jawab dengan pola PREP: Poin → Alasan → Contoh → kembali ke Poin. 30–60 detik per jawaban.",
+        "Jawab dengan pola PREP: Poin → Alasan → Contoh → kembali ke Poin (30–60 detik per jawaban).",
         "Kontak mata ke seluruh panel — bukan hanya penguji utama. Duduk tegak, tangan tenang.",
-        "Sebut penguji dengan hormat, jangan memotong; catat singkat pertanyaan lanjutan sebelum menjawab.",
-        "Gugup itu normal — tarik napas, bicara 10% lebih lambat dari biasanya. Penguji menilai substansi, bukan panggung."
+        "Sebut penguji dengan hormat dan jangan memotong ucapannya; bila perlu, ulangi singkat inti pertanyaan sebelum menjawab.",
+        "Gugup itu normal — tarik napas dan bicara 10% lebih lambat dari biasanya. Penguji menilai substansi, bukan panggung."
       ]},
-      {t:"Kesalahan yang menurunkan nilai", items:[
+      {t:"Kesalahan yang menurunkan nilai wawancara", items:[
         "Menghafal naskah hingga terdengar robotik — pahami poinnya, bukan kalimatnya.",
         "Tidak bisa menjelaskan penelitian sendiri secara sederhana — red flag terbesar untuk formasi dosen.",
-        "Mengkritik instansi/dosen sebelumnya atau mengeluh sistem — tunjukkan solusi, bukan keluhan.",
-        "Tahu-n-tahu: mengarang jawaban demi terlihat pintar.",
-        "Bicara lebih dari ±2 menit tanpa terstruktur setelah satu pertanyaan.",
+        "Mengkritik instansi atau dosen sebelumnya, atau mengeluhkan sistem — tunjukkan solusi, bukan keluhan.",
+        "Sikap tahu-n-tahu: mengarang jawaban demi terlihat pintar.",
+        "Bicara lebih dari dua menit tanpa struktur setelah satu pertanyaan.",
         "Datang tanpa riset apa pun tentang instansi."
       ]}
     ]
