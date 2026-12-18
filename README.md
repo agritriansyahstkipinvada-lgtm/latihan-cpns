@@ -46,6 +46,13 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Tips & Trik**: tab SKD (peta tes, pembagian waktu), TWK, TIU, TKP dengan diagram.
   Diperkaya dari koleksi DPP ADAPI 2026: kamus rumus cepat & daftar jebakan umum TIU,
   serta kamus 12 jenis soal TKP beserta cara memilih jawaban bernilai 5.
+- **Latihan fleksibel**: pilih jumlah soal per sesi (10/20/30/Semua) dan filter
+  ★ sering keluar / belum disentuh / ulangi yang salah — tersedia juga di 3 kartu
+  sub-TIU (Verbal · Numerik · Figural) dengan bar akurasi terpisah.
+- **Filter layar review**: setelah sesi, tampilkan semua / hanya salah / hanya yang ditandai ragu.
+- **Backup & restore**: export/import JSON seluruh progres semua profil di halaman Profil.
+- **Pasang di HP & offline**: PWA (manifest + service worker) — app terbuka penuh tanpa internet.
+- **Mode gelap**: tombol 🌙 di menu, pilihan tersimpan per perangkat.
 - **Tab Tips SKB**: bank 18 pertanyaan wawancara formasi dosen dengan arah jawaban
   (klik untuk membuka — latih diri menjawab dulu sebelum mengintip), struktur
   microteaching 10–15 menit, kesan yang dinilai penguji, dan daftar kesalahan
