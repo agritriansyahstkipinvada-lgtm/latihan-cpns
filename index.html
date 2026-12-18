@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="theme-color" content="#1e8e5a" id="metaTheme">
 <title>Latihan CPNS — Trainer SKD</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
@@ -16,6 +19,13 @@
     --shadow:0 1px 2px rgba(32,36,43,.05), 0 4px 14px rgba(32,36,43,.06);
     --shadow-lift:0 2px 4px rgba(32,36,43,.07), 0 10px 28px rgba(32,36,43,.10);
   }
+  html.dark{--bg:#141a21;--card:#1c242d;--card2:#222b35;--border:#2e3945;--border2:#3a4653;--ink:#e8eaed;--muted:#9aa3ad;--soft:#7d868f;--accent:#2fae74;--accent-soft:#1c3329;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.35);--shadow-lift:0 2px 4px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.4)}
+  .optsel,.revfilter{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px}
+  .optsel .lbl,.revfilter .lbl{font-weight:600;color:var(--muted)}
+  .optsel button,.revfilter button{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  .optsel button:hover,.revfilter button:hover{border-color:var(--accent)}
+  .optsel button.on,.revfilter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .revfilter{margin:2px 0 10px}
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
@@ -294,6 +304,7 @@
         <button class="chip chipbtn" id="btnProf">👤 <b id="profName">Saya</b></button>
         <button class="chip chipbtn" id="btnDash">📊 <b>Dashboard</b></button>
         <button class="chip chipbtn" id="btnTips">💡 <b>Tips &amp; trik</b></button>
+        <button class="chip chipbtn" id="btnTheme">🌙 <b>Gelap</b></button>
       </div>
     </div>
 
@@ -302,9 +313,22 @@
         <h2 id="hello">Selamat datang.</h2>
         <p>Pilih kategori untuk latihan bebas dengan pembahasan langsung, atau ambil simulasi berwaktu. Soal yang paling jarang Anda kerjakan selalu dinaikkan ke depan.</p>
         <div class="herostats" id="heroStats"></div>
+        <div class="optsel" id="optSel">
+          <span class="lbl">Jumlah:</span>
+          <button data-len="0" class="on">Semua</button>
+          <button data-len="10">10</button>
+          <button data-len="20">20</button>
+          <button data-len="30">30</button>
+          <span class="lbl" style="margin-left:10px">Filter:</span>
+          <button data-f="all" class="on">Semua soal</button>
+          <button data-f="hot">★ Sering keluar</button>
+          <button data-f="new">Belum disentuh</button>
+          <button data-f="wrong">Ulangi yang salah</button>
+        </div>
       </div>
     </div>
 
+    <div class="catlist" id="subTiuCards"></div>
     <div class="catlist" id="menuCards"></div>
 
     <div class="simrow">
@@ -360,6 +384,11 @@
     <div id="profList"></div>
     <h2 style="margin:24px 0 10px;font-size:17px">Riwayat simulasi SKD <small style="color:var(--muted);font-weight:500">(per nama peserta yang ditulis sebelum simulasi)</small></h2>
     <div id="simArchList"></div>
+    <div class="profadd" style="margin-top:24px">
+      <button class="primary" id="btnExport">&#11015; Export progres (JSON)</button>
+      <button id="btnImport">&#11014; Import progres</button>
+      <input type="file" id="fileImport" accept="application/json,.json" class="hidden">
+    </div>
     <div class="profadd">
       <input id="profNew" maxlength="24" placeholder="Nama teman belajar baru...">
       <button class="primary" id="btnProfAdd">+ Tambah profil</button>
@@ -408,6 +437,12 @@
       </div>
     </div>
     <div class="track" id="track"></div>
+    <div class="revfilter hidden" id="revFilter">
+      <span class="lbl">Tampilkan:</span>
+      <button data-rf="all" class="on">Semua</button>
+      <button data-rf="bad">Hanya yang salah</button>
+      <button data-rf="flag">Ditandai ragu</button>
+    </div>
     <div class="qcard">
       <div class="qmeta"><span class="catchip" id="catchip"></span><span class="qnum" id="qnum"></span></div>
       <div class="qtext" id="qtext"></div>
@@ -460,6 +495,8 @@
 "use strict";
 let BANK = null;
 let SIM_IDS = new Set();
+let sesLen = 0, sesFilter = "all", revFilter = "all";
+const WRONG = new Set();
 const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", skb:"SKB", all:"Campuran"};
 const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", skb:"SKB — Wawasan Bidang (Dosen)", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
 const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", skb:"var(--skb)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
@@ -474,6 +511,75 @@ Promise.all([
   fetch("cpns_bank_g.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>[])
 ]).then(([a,b,c,d,e,f,g])=>{
   BANK = [...a, ...b, ...c, ...d, ...(e||[]), ...(f||[]), ...(g||[])];
+
+  // ---------- pilihan sesi & filter (menu) ----------
+  const optSel = $("optSel");
+  optSel.querySelectorAll("button[data-len]").forEach(b=>{ b.onclick = ()=>{ sesLen = parseInt(b.dataset.len,10); optSel.querySelectorAll("button[data-len]").forEach(x=>x.classList.toggle("on", x===b)); renderMenu(); }; });
+  optSel.querySelectorAll("button[data-f]").forEach(b=>{ b.onclick = ()=>{ sesFilter = b.dataset.f; optSel.querySelectorAll("button[data-f]").forEach(x=>x.classList.toggle("on", x===b)); renderMenu(); }; });
+
+  // ---------- filter layar review ----------
+  $("revFilter").querySelectorAll("button").forEach(b=>{ b.onclick = ()=>{ revFilter = b.dataset.rf; $("revFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); renderTrack(); renderGrid(); }; });
+
+  // ---------- tema gelap ----------
+  const applyTheme = () => {
+    const dark = localStorage.getItem("cpns_theme_v1") === "dark";
+    document.documentElement.classList.toggle("dark", dark);
+    $("btnTheme").innerHTML = dark ? '☀ <b>Terang</b>' : '🌙 <b>Gelap</b>';
+    const mt = $("metaTheme"); if(mt) mt.content = dark ? "#141a21" : "#1e8e5a";
+  };
+  $("btnTheme").onclick = () => { localStorage.setItem("cpns_theme_v1", localStorage.getItem("cpns_theme_v1")==="dark" ? "light" : "dark"); applyTheme(); };
+  applyTheme();
+
+  // ---------- PWA ----------
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+
+  // ---------- backup & restore ----------
+  $("btnExport").onclick = () => {
+    const profiles = jget(PROFS_KEY, '{"list":[],"active":null}');
+    const dump = { app:"latihan-cpns", versi:2, diekspor:new Date().toISOString(), profilAktif:PROFILES.active, profil:profiles.list, data:{} };
+    profiles.list.forEach(p=>{
+      const slug = pslug(p);
+      const d = {};
+      ["progress_v1","seen_v1","streak_v1","log_v1","day_v1","wrong_v1","sims_v1"].forEach(k=>{
+        const v = localStorage.getItem("cpns_"+slug+"_"+k);
+        if(v!==null) d[k] = JSON.parse(v);
+      });
+      dump.data[p] = d;
+    });
+    const blob = new Blob([JSON.stringify(dump, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "latihan-cpns-progres-" + new Date().toISOString().slice(0,10) + ".json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Progres semua profil diekspor. Simpan file-nya, ya.");
+  };
+  $("btnImport").onclick = () => $("fileImport").click();
+  $("fileImport").onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const dump = JSON.parse(rd.result);
+        if(dump.app !== "latihan-cpns" || !dump.data || typeof dump.data !== "object") throw 0;
+        Object.entries(dump.data).forEach(([nama, d])=>{
+          const slug = pslug(nama);
+          Object.entries(d).forEach(([k, v])=>localStorage.setItem("cpns_"+slug+"_"+k, JSON.stringify(v)));
+        });
+        if(Array.isArray(dump.profil) && dump.profil.length){
+          const cur = jget(PROFS_KEY, '{"list":[],"active":null}');
+          const merged = [...new Set([...cur.list, ...dump.profil])].filter(Boolean);
+          localStorage.setItem(PROFS_KEY, JSON.stringify({list:merged, active: dump.profilAktif && merged.includes(dump.profilAktif) ? dump.profilAktif : merged[0]}));
+        }
+        toast("Progres berhasil diimpor — halaman dimuat ulang.");
+        setTimeout(()=>location.reload(), 900);
+      }catch(err){ toast("File tidak dikenali — import dibatalkan."); }
+    };
+    rd.readAsText(f);
+    e.target.value = "";
+  };
 SIM_IDS = new Set((e||[]).filter(q=>q.id.startsWith("TWKX")).map(q=>q.id)); renderMenu();
 }).catch(()=>{
   document.getElementById("fileWarn").classList.remove("hidden");
@@ -569,11 +675,13 @@ function makeStore(){
   return {
     data: jget(PK("progress_v1"),"{}"),
     seen: jget(PK("seen_v1"),"{}"),
+    wrong: jget(PK("wrong_v1"),'{}'),
     streak: jget(PK("streak_v1"),'{"last":null,"count":0}'),
     log: jget(PK("log_v1"),"[]"),
     day: jget(PK("day_v1"),"{}"),
     save(){ localStorage.setItem(PK("progress_v1"), JSON.stringify(this.data)); },
     saveSeen(){ localStorage.setItem(PK("seen_v1"), JSON.stringify(this.seen)); },
+    saveWrong(){ localStorage.setItem(PK("wrong_v1"), JSON.stringify(this.wrong)); },
     record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
     markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); },
     todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
@@ -818,6 +926,7 @@ function greeting(){
 }
 function renderMenu(){
   if(!BANK) return;
+  WRONG.clear(); Object.keys(store.wrong).forEach(id=>WRONG.add(id));
   $("hello").textContent = greeting();
   const st = store.streak.count||0;
   const hotTot = BANK.filter(q=>q.hot).length;
@@ -834,6 +943,12 @@ function renderMenu(){
     const pool = isTiu ? BANK.filter(q=>["verbal","numerik","figural"].includes(q.cat) && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
     const st2 = isTiu ? catStats(["verbal","numerik","figural"]) : catStats([cat]);
     const unseen = pool.filter(q=>!store.seen[q.id]).length;
+    const inFilter = pool.filter(q=>{
+      if(sesFilter==="hot") return !!q.hot;
+      if(sesFilter==="new") return !store.seen[q.id];
+      if(sesFilter==="wrong") return WRONG.has(q.id);
+      return true;
+    });
     const row = document.createElement("div");
     row.className = "catrow";
     row.innerHTML = `
@@ -843,7 +958,7 @@ function renderMenu(){
         <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh`:""}${pool.some(q=>q.hot)? ` · <span class="hotchip">★ ${pool.filter(q=>q.hot).length} sering keluar</span>`:""}</div>
       </div>
       <div class="act">
-        <span class="count">${pool.length} soal</span>
+        <span class="count">${inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
         <button class="primary" data-cat="${cat}">Latihan</button>
       </div>`;
     wrap.appendChild(row);
@@ -858,6 +973,36 @@ function renderMenu(){
       v.style.strokeDashoffset = target;
     }
   });
+  const subw = $("subTiuCards"); subw.innerHTML = "";
+  ["verbal","numerik","figural"].forEach(cat=>{
+    const pool = BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
+    const st2 = catStats([cat]);
+    const unseen = pool.filter(q=>!store.seen[q.id]).length;
+    const inFilter = pool.filter(q=>{
+      if(sesFilter==="hot") return !!q.hot;
+      if(sesFilter==="new") return !store.seen[q.id];
+      if(sesFilter==="wrong") return WRONG.has(q.id);
+      return true;
+    });
+    const row = document.createElement("div");
+    row.className = "catrow";
+    row.innerHTML = `
+      <div class="ring">${ringSVG(CAT_COLOR[cat])}<div class="pct">${st2.pct===null?"–":st2.pct+"%"}</div></div>
+      <div class="info">
+        <h3><span class="dot" style="background:${CAT_COLOR[cat]}"></span>${CAT_FULL[cat]}<span style="font-size:11px;color:var(--muted);font-weight:500;margin-left:6px">bagian TIU</span></h3>
+        <div class="sub">${st2.n? `${st2.ok}/${st2.n} benar sejauh ini` : "Belum pernah dilatih"}${unseen? ` · ${unseen} soal belum disentuh` : ""}</div>
+      </div>
+      <div class="act">
+        <span class="count">${inFilter.length}${inFilter.length!==pool.length ? " dari "+pool.length : ""} soal</span>
+        <button class="primary" data-cat="${cat}">Latihan</button>
+      </div>`;
+    subw.appendChild(row);
+    const v = row.querySelector(".val");
+    const target = (parseFloat(v.dataset.c)*(1-st2.pct/100)).toFixed(1);
+    v.setAttribute("stroke-dashoffset", target);
+  });
+  wrap.querySelectorAll("button[data-cat]").forEach(b=>{ b.onclick = ()=>startQuiz(b.dataset.cat, false); });
+  subw.querySelectorAll("button[data-cat]").forEach(b=>{ b.onclick = ()=>startQuiz(b.dataset.cat, false); });
   wrap.querySelectorAll("button[data-cat]").forEach(b=>{
     b.onclick = ()=>startQuiz(b.dataset.cat, false);
   });
@@ -871,6 +1016,10 @@ function openSession(cfg){
     answers: cfg.questions.map(()=>null),
   }, cfg);
   if(session.timeLeft!=null) session.timerId = setInterval(tick, 1000);
+  revFilter = "all";
+  const rfbar = $("revFilter");
+  rfbar.classList.add("hidden");
+  rfbar.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.rf==="all"));
   show("quiz"); renderQ();
 }
 function startQuiz(cat, sim){
@@ -883,11 +1032,25 @@ function startQuiz(cat, sim){
     // Di dalam TIU, verbal+numerik+figural dicampur seperti paket TIU asli.
     qs = [...pick("TWK"), ...shuffle([...pick("verbal"), ...pick("numerik"), ...pick("figural")]), ...pick("tkp")];
   } else if(cat==="tiu"){
-    const pool = BANK.filter(q=>["verbal","numerik","figural"].includes(q.cat) && !SIM_IDS.has(q.id));
-    qs = pickLeastSeen(pool, pool.length);
+    let pool = BANK.filter(q=>["verbal","numerik","figural"].includes(q.cat) && !SIM_IDS.has(q.id));
+    const pf = pool.filter(q=>{
+      if(sesFilter==="hot") return !!q.hot;
+      if(sesFilter==="new") return !store.seen[q.id];
+      if(sesFilter==="wrong") return WRONG.has(q.id);
+      return true;
+    });
+    if(pf.length) pool = pf;
+    qs = pickLeastSeen(pool, sesLen>0 ? Math.min(sesLen, pool.length) : pool.length);
   } else {
-    const pool = cat==="all" ? BANK.filter(q=>q.cat!=="skb" && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
-    qs = pickLeastSeen(pool, pool.length);
+    let pool = cat==="all" ? BANK.filter(q=>q.cat!=="skb" && !SIM_IDS.has(q.id)) : BANK.filter(q=>q.cat===cat && !SIM_IDS.has(q.id));
+    const pf = pool.filter(q=>{
+      if(sesFilter==="hot") return !!q.hot;
+      if(sesFilter==="new") return !store.seen[q.id];
+      if(sesFilter==="wrong") return WRONG.has(q.id);
+      return true;
+    });
+    if(pf.length) pool = pf;
+    qs = pickLeastSeen(pool, sesLen>0 ? Math.min(sesLen, pool.length) : pool.length);
   }
   qs = qs.map(instance);
   if(!qs.length){ toast("Bank soal untuk kategori ini tidak tersedia. Muat ulang halaman, lalu coba lagi."); return; }
@@ -920,9 +1083,14 @@ function show(id){
 function renderTrack(){
   const t = $("track"); t.innerHTML="";
   session.questions.forEach((q,i)=>{
-    const seg = document.createElement("i");
     const a = session.answers[i];
-    if(a!==null) seg.classList.add(session.review ? ((a===q.a) ? "ok" : "bad") : "done");
+    if(session.review && revFilter==="bad"){
+      const okA = q.w ? (a!==null && q.w[a]===5) : (a===q.a);
+      if(!session.flags[i] && (a===null || okA)) return;
+    }
+    if(session.review && revFilter==="flag" && !session.flags[i]) return;
+    const seg = document.createElement("i");
+    if(a!==null) seg.classList.add(session.review ? ((q.w ? (a!==null && q.w[a]===5) : (a===q.a)) ? "ok" : "bad") : "done");
     if(i===session.idx) seg.classList.add("cur");
     if(session.flags[i]) seg.classList.add("flagdot");
     t.appendChild(seg);
@@ -980,6 +1148,9 @@ function answer(i){
   const isBest = (wSel!==null) ? (wSel===5) : (i===q.a);
   if(!session.review && session.mode!=="sim" && first){
     store.record(q.cat, isBest);
+    if(isBest) delete store.wrong[q.id]; else store.wrong[q.id]=1;
+    store.saveWrong();
+    if(isBest) WRONG.delete(q.id); else WRONG.add(q.id);
     store.markSeen(q.id);
     store.touchStreak();
     store.bumpDay();
@@ -1014,9 +1185,14 @@ function showExplain(q){
 function renderGrid(){
   const g = $("gridNav"); g.innerHTML="";
   session.questions.forEach((q,i)=>{
-    const b = document.createElement("button");
     const a = session.answers[i];
-    b.className = "qbtn" + (a!==null ? (session.review ? (a===q.a?" ans-ok":" ans-bad") : " ans-done") : "") +
+    if(session.review && revFilter==="bad"){
+      const okA = q.w ? (a!==null && q.w[a]===5) : (a===q.a);
+      if(!session.flags[i] && (a===null || okA)) return;
+    }
+    if(session.review && revFilter==="flag" && !session.flags[i]) return;
+    const b = document.createElement("button");
+    b.className = "qbtn" + (a!==null ? (session.review ? ((q.w ? (a!==null && q.w[a]===5) : (a===q.a)) ? " ans-ok" : " ans-bad") : " ans-done") : "") +
       (session.flags[i]?" flag":"") + (i===session.idx?" cur":"");
     b.textContent = i+1;
     b.onclick = ()=>{ session.idx=i; renderQ(); };
@@ -1036,7 +1212,7 @@ function renderDash(){
     {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
     {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
     {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
-    {v: skbStat.pct===null ? "–" : skbStat.pct+"<small>%</small>", k:"Akurasi SKB (dipisah)"},
+    {v: skbStat.pct===null ? "–" : skbStat.pct+"<small>%</small>", k:"Akurasi SKB"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
@@ -1564,6 +1740,7 @@ $("btnFinish").onclick = ()=>{
 $("btnAgain").onclick = ()=>startQuiz(session.catKey, session.catKey===null);
 $("btnReview").onclick = ()=>{
   session.idx = 0; session.review = true;
+  $("revFilter").classList.remove("hidden");
   show("quiz"); renderQ();
 };
 $("gridToggle").onclick = ()=>{
