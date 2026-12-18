@@ -21,8 +21,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
   metodologi penelitian, Kampus Merdeka, dan SINTA. Latihan SKB TIDAK
   dihitung di latihan campuran; akurasinya tampil terpisah di dashboard.
 
-- **Bank 383 soal**: TWK 196 · TIU 100 (verbal 34 + numerik 33 + figural 33) · TKP 62 berbobot 1–5 · SKB dosen 25.
-  Soal figural setingkat ujian: 33 soal — deret polos, analogi dua gambar (A:B :: C:?),
+- **Bank 471 soal**: TWK 196 · TIU 137 (verbal 34 + numerik 58 + figural 58) · TKP 92 berbobot 1–5 · SKB dosen 33.
+  Soal figural setingkat ujian: 58 soal — deret polos, analogi dua gambar (A:B :: C:?),
   matriks 2×2, dan pola dua dimensi (rotasi + arsiran/titik serentak) tanpa petunjuk pola.
   Soal bertanda ★ = pola yang lazim sering keluar (perkiraan, bukan jaminan).
   Soal TWK tambahan dipanen dari koleksi DPP ADAPI 2026, lalu diaudit manual:
@@ -53,6 +53,8 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Backup & restore**: export/import JSON seluruh progres semua profil di halaman Profil.
 - **Pasang di HP & offline**: PWA (manifest + service worker) — app terbuka penuh tanpa internet.
 - **Mode gelap**: tombol 🌙 di menu, pilihan tersimpan per perangkat.
+- **Flashcard wawancara**: di tab Tips SKB — pertanyaan tampil, arah jawaban baru terbuka setelah Anda mencoba menjawab.
+- **Validasi bank otomatis**: `python validate_banks.py` mengecek id duplikat, kunci, bobot TKP 1–5, dan token gambar figural.
 - **Tab Tips SKB**: bank 18 pertanyaan wawancara formasi dosen dengan arah jawaban
   (klik untuk membuka — latih diri menjawab dulu sebelum mengintip), struktur
   microteaching 10–15 menit, kesan yang dinilai penguji, dan daftar kesalahan

@@ -26,6 +26,15 @@
   .optsel button:hover,.revfilter button:hover{border-color:var(--accent)}
   .optsel button.on,.revfilter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
   .revfilter{margin:2px 0 10px}
+  .fcwrap{position:fixed;inset:0;background:rgba(15,20,26,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+  .fccard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lift);max-width:520px;width:100%;padding:22px 24px}
+  .fccard h4{margin:0 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .fcq{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:12px}
+  .fca{border-top:1px dashed var(--border);margin-top:10px;padding-top:12px;font-size:14px;color:var(--muted);line-height:1.6}
+  .fca.hidden{display:none}
+  .fcbtns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .fcbtns button{border:1px solid var(--border);background:var(--card2);border-radius:9px;padding:8px 14px;font-size:13px;cursor:pointer}
+  .fcbtns button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
@@ -370,6 +379,19 @@
     </div>
     <div class="tipintro" id="tipIntro"></div>
     <div class="tipgrid" id="tipGrid"></div>
+    <div style="margin-top:14px"><button id="btnFlash" class="hidden">&#127922; Mode flashcard wawancara</button></div>
+    <div id="flashOverlay" class="fcwrap hidden">
+      <div class="fccard">
+        <h4>Flashcard wawancara &middot; <span id="fcNum"></span></h4>
+        <div class="fcq" id="fcQ"></div>
+        <div class="fca hidden" id="fcA"></div>
+        <div class="fcbtns">
+          <button class="primary" id="fcReveal">Lihat arah jawaban</button>
+          <button id="fcNext">Acak lain &rarr;</button>
+          <button id="fcClose">Tutup</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= PROFIL ================= -->
@@ -530,6 +552,25 @@ Promise.all([
   $("btnTheme").onclick = () => { localStorage.setItem("cpns_theme_v1", localStorage.getItem("cpns_theme_v1")==="dark" ? "light" : "dark"); applyTheme(); };
   applyTheme();
 
+  // ---------- flashcard wawancara ----------
+  const fcPick = () => {
+    const qas = [...document.querySelectorAll("#tipGrid details.qa")];
+    if(!qas.length) return;
+    const el = qas[Math.floor(Math.random()*qas.length)];
+    $("fcNum").textContent = "klik jawaban dulu, jangan mengintip";
+    $("fcQ").textContent = el.querySelector("summary").textContent;
+    const a = $("fcA");
+    a.innerHTML = el.querySelector("div").innerHTML;
+    a.classList.add("hidden");
+    $("fcReveal").textContent = "Lihat arah jawaban";
+    $("flashOverlay").classList.remove("hidden");
+  };
+  $("btnFlash").onclick = fcPick;
+  $("fcReveal").onclick = () => { const a=$("fcA"); a.classList.remove("hidden"); $("fcReveal").textContent = "Sudah dilihat — acak yang lain?"; };
+  $("fcNext").onclick = fcPick;
+  $("fcClose").onclick = () => $("flashOverlay").classList.add("hidden");
+  $("flashOverlay").onclick = e => { if(e.target.id==="flashOverlay") $("flashOverlay").classList.add("hidden"); };
+
   // ---------- PWA ----------
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(()=>{});
@@ -641,7 +682,7 @@ const FIG = {
   LETTER_P_MIR: ()=>S(`<g transform="scale(-1,1) translate(-72,0)">${letterRaw("P")}</g>`),
   LETTER_P_UP: ()=>S(`<g transform="scale(1,-1) translate(0,-72)">${letterRaw("P")}</g>`),
   NEEDLE_0: ()=>needle(0), NEEDLE_45: ()=>needle(45), NEEDLE_90: ()=>needle(90),
-  NEEDLE_135: ()=>needle(135), NEEDLE_180: ()=>needle(180),
+  NEEDLE_135: ()=>needle(135), NEEDLE_180: ()=>needle(180), NEEDLE_225: ()=>needle(225),
 };
 function renderRich(text){
   return String(text).replace(/[A-Z][A-Z0-9_]{3,}/g, tok=>FIG[tok] ? FIG[tok]() : tok);
@@ -1603,6 +1644,7 @@ function renderTips(){
     (c.visual ? `<div class="tipvis">${c.visual}</div>` : "") +
     `<ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`
   ).join("");
+  const bf = $("btnFlash"); if(bf) bf.classList.toggle("hidden", tipTab!=="skb");
 }
 function goTips(){ renderTips(); show("tips"); }
 
