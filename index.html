@@ -1482,7 +1482,7 @@ function finish(){
     });
     simTotal = simTwk*5 + simTiu*5 + simTkpSum;
     const cek = [
-      ["TWK", simTwk*5, 65], ["TIU", simTiu*5, 80], ["TKP", simTkp.s, 166], ["Total", simTotal, 305]
+      ["TWK", simTwk*5, 65], ["TIU", simTiu*5, 80], ["TKP", simTkpSum, 166], ["Total", simTotal, 305]
     ];
     const allPass = cek.every(c=>c[1]>=c[2]);
     celebrate = allPass;
