@@ -553,10 +553,14 @@ Promise.all([
   applyTheme();
 
   // ---------- flashcard wawancara ----------
+  let fcLast = -1;
   const fcPick = () => {
     const qas = [...document.querySelectorAll("#tipGrid details.qa")];
     if(!qas.length) return;
-    const el = qas[Math.floor(Math.random()*qas.length)];
+    let idx = Math.floor(Math.random()*qas.length);
+    if(qas.length > 1 && idx === fcLast) idx = (idx + 1 + Math.floor(Math.random()*(qas.length-1))) % qas.length;
+    fcLast = idx;
+    const el = qas[idx];
     $("fcNum").textContent = "klik jawaban dulu, jangan mengintip";
     $("fcQ").textContent = el.querySelector("summary").textContent;
     const a = $("fcA");
