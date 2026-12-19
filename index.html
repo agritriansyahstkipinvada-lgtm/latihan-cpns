@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <meta name="theme-color" content="#1e8e5a" id="metaTheme">
 <title>Latihan CPNS — Trainer SKD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; connect-src 'self'; font-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'">
 <style>
   :root{
     --bg:#f5f3ec; --card:#ffffff; --card2:#faf9f4; --border:#e2ded2; --border2:#d3cec0;
@@ -608,14 +608,51 @@ Promise.all([
     rd.onload = () => {
       try{
         const dump = JSON.parse(rd.result);
-        if(dump.app !== "latihan-cpns" || !dump.data || typeof dump.data !== "object") throw 0;
+        if(dump.app !== "latihan-cpns" || !dump.data || typeof dump.data !== "object" || Array.isArray(dump.data)) throw 0;
+        const BOLEH = {"progress_v1":1,"seen_v1":1,"streak_v1":1,"log_v1":1,"day_v1":1,"wrong_v1":1,"sims_v1":1};
+        const tipeOK = v => v && typeof v==="object" && !Array.isArray(v);
         Object.entries(dump.data).forEach(([nama, d])=>{
-          const slug = pslug(nama);
-          Object.entries(d).forEach(([k, v])=>localStorage.setItem("cpns_"+slug+"_"+k, JSON.stringify(v)));
+          const clean = sanitizeName(nama); if(!clean) return;
+          const slug = pslug(clean);
+          Object.entries(d).forEach(([k, v])=>{
+            if(!BOLEH[k]) return;
+            let vv = v;
+            try{ vv = JSON.parse(JSON.stringify(v)); }catch(e){ return; }
+            if(k==="sims_v1"){ if(!Array.isArray(vv)) return; vv = vv.filter(x=>x&&typeof x==="object").slice(0,50); }
+            else if(!tipeOK(vv)) return;
+            const key = "cpns_"+slug+"_"+k, lama = localStorage.getItem(key);
+            let final = JSON.stringify(vv);
+            if(lama && lama !== final){
+              let a;
+              try{ a = JSON.parse(lama); }catch(e){ a = null; }
+              const b = vv;
+              if(k==="sims_v1" && Array.isArray(a)){
+                const t = new Set(b.map(x=>x.t));
+                final = JSON.stringify([...b, ...a.filter(x=>!t.has(x.t))].sort((p,q)=>(q.t||0)-(p.t||0)).slice(0,50));
+              } else if(Array.isArray(a) && Array.isArray(b)){
+                const t = new Set(b.map(x=>x.t));
+                final = JSON.stringify([...b, ...a.filter(x=>!t.has(x.t))].slice(-400));
+              } else if(tipeOK(a) && tipeOK(b)){
+                const m = {...a};
+                for(const kk in b){
+                  if(kk==="streak" && tipeOK(a.streak) && tipeOK(b.streak)){ m.streak = {last: b.streak.last||a.streak.last, count: Math.max(num(a.streak.count), num(b.streak.count))}; }
+                  else if(b[kk]!==null && typeof b[kk]==="object" && !Array.isArray(b[kk]) && tipeOK(a[kk])){ m[kk] = {n: Math.max(num(a[kk].n),num(b[kk].n)), ok: Math.max(num(a[kk].ok),num(b[kk].ok))}; }
+                  else m[kk] = b[kk];
+                }
+                final = JSON.stringify(m);
+              }
+            }
+            localStorage.setItem(key, final);
+          });
         });
+        const safeProfiles = arr => {
+          const out = [], slugs = new Set(PROFILES.list.map(pslug));
+          (Array.isArray(arr)?arr:[]).forEach(x=>{ const n = sanitizeName(x); if(n && !slugs.has(pslug(n))){ out.push(n); slugs.add(pslug(n)); } });
+          return out;
+        };
         if(Array.isArray(dump.profil) && dump.profil.length){
           const cur = jget(PROFS_KEY, '{"list":[],"active":null}');
-          const merged = [...new Set([...cur.list, ...dump.profil])].filter(Boolean);
+          const merged = [...new Set([...cur.list, ...safeProfiles(dump.profil)])].filter(Boolean);
           localStorage.setItem(PROFS_KEY, JSON.stringify({list:merged, active: dump.profilAktif && merged.includes(dump.profilAktif) ? dump.profilAktif : merged[0]}));
         }
         toast("Progres berhasil diimpor — halaman dimuat ulang.");
@@ -698,12 +735,26 @@ function escapeHTML(t){
 function sanitizeName(v){
   return String(v||"").replace(/[<>&"']/g, "").trim().replace(/\s+/g, " ").slice(0,24);
 }
-const jget = (k, d) => { const dv = (typeof d==="string") ? d : JSON.stringify(d); try{ return JSON.parse(localStorage.getItem(k)||dv); }catch(e){ try{ return JSON.parse(dv); }catch(e2){ return d; } } };
+function num(v){ const x = Number(v); return isFinite(x) ? x : 0; }
+function escTxt(v){ return escapeHTML(String(v===null||v===undefined ? "" : v)); }
+let quotaToastShown = false;
+function safeSet(k, v){
+  try{ localStorage.setItem(k, v); return true; }
+  catch(e){ if(!quotaToastShown){ quotaToastShown = true; toast("Penyimpanan perangkat penuh — progres tidak tersimpan. Hapus profil yang tidak dipakai di halaman Profil."); } return false; }
+}
+const jget = (k, d) => { const dv = (typeof d==="string") ? d : JSON.stringify(d); let v; try{ v = JSON.parse(localStorage.getItem(k)||dv); }catch(e){ try{ v = JSON.parse(dv); }catch(e2){ v = d; } }
+  if(v && typeof v==="object" && !Array.isArray(v)){
+    if(v.streak && typeof v.streak==="object"){ v.streak.last = typeof v.streak.last==="string" ? v.streak.last : null; v.streak.count = num(v.streak.count); }
+    for(const c in v.progress||{}){ const o=v.progress[c]; if(o&&typeof o==="object"){ o.n=num(o.n); o.ok=num(o.ok); } }
+    if(Array.isArray(v.log)) v.log = v.log.filter(e=>e&&typeof e==="object").slice(0,400);
+    for(const kk in v.day||{}) v.day[kk] = num(v.day[kk]);
+  }
+  return v; };
 
 /* ---------- store ---------- */
 /* ---------- profil multi-pengguna ---------- */
 const PROFS_KEY = "cpns_profiles_v1";
-function pslug(n){ return (n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "aku"; }
+function pslug(n){ return ((n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)) || "aku"; }
 let PROFILES = null;
 try{ PROFILES = JSON.parse(localStorage.getItem(PROFS_KEY)||"null"); }catch(e){ PROFILES = null; }
 if(!PROFILES || !PROFILES.list || !PROFILES.list.length){
@@ -724,9 +775,9 @@ function makeStore(){
     streak: jget(PK("streak_v1"),'{"last":null,"count":0}'),
     log: jget(PK("log_v1"),"[]"),
     day: jget(PK("day_v1"),"{}"),
-    save(){ localStorage.setItem(PK("progress_v1"), JSON.stringify(this.data)); },
-    saveSeen(){ localStorage.setItem(PK("seen_v1"), JSON.stringify(this.seen)); },
-    saveWrong(){ localStorage.setItem(PK("wrong_v1"), JSON.stringify(this.wrong)); },
+    save(){ safeSet(PK("progress_v1"), JSON.stringify(this.data)); },
+    saveSeen(){ safeSet(PK("seen_v1"), JSON.stringify(this.seen)); },
+    saveWrong(){ safeSet(PK("wrong_v1"), JSON.stringify(this.wrong)); },
     record(cat, ok){ const d=this.data[cat]||(this.data[cat]={n:0,ok:0}); d.n++; if(ok)d.ok++; this.save(); },
     markSeen(id){ this.seen[id]=(this.seen[id]||0)+1; this.saveSeen(); },
     todayKey(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; },
@@ -832,7 +883,7 @@ function saveSimArchive(){
     twk:`${groups.TWK.ok}/${groups.TWK.n}`, tiu:`${groups.tiu.ok}/${groups.tiu.n}`,
     tkp:`${groups.tkp.ok}/${groups.tkp.n}`, tkpSum, tkpMax});
   arr = arr.slice(0,50);
-  localStorage.setItem(key, JSON.stringify(arr));
+  safeSet(key, JSON.stringify(arr));
 }
 function renderSimArchive(){
   const box = $("simArchList");
@@ -844,24 +895,29 @@ function renderSimArchive(){
     if(!m) continue;
     try{
       const arr = JSON.parse(localStorage.getItem(k)||"[]");
-      const who = (arr[0] && arr[0].who) || m[1];
+      if(!Array.isArray(arr)) continue;
+      const who = sanitizeName((arr[0] && arr[0].who) || m[1]) || m[1];
       if(!names.some(n=>pslug(n)===m[1])) names.push(who);
     }catch(e){}
   }
   names.forEach(name=>{
     let arr = [];
     try{ arr = JSON.parse(localStorage.getItem("cpns_"+pslug(name)+"_sims_v1")||"[]"); }catch(e){ arr = []; }
+    if(!Array.isArray(arr)) arr = [];
     const rows = arr.slice(0,12).map(x=>{
-      const tgl = new Date(x.t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
-      const pct = x.n? Math.round(x.answered/x.n*100):0;
-      const lulus = x.est>=305 ? ' <span class="hotchip">di atas ambang 305</span>' : "";
-      return `<div class="srow"><b>${x.est}<small>/550</small></b><span>TWK ${x.twk} &middot; TIU ${x.tiu} &middot; TKP ${x.tkpSum}/${x.tkpMax}</span><span class="meta">${tgl} &middot; ${pct}% terjawab${lulus}</span></div>`;
+      if(!x || typeof x!=="object") return "";
+      const est = num(x.est), nn = num(x.n), answered = num(x.answered);
+      const tkpSum = num(x.tkpSum), tkpMax = num(x.tkpMax);
+      const tgl = escTxt(new Date(x.t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}));
+      const pct = nn? Math.round(answered/nn*100):0;
+      const lulus = est>=305 ? ' <span class="hotchip">di atas ambang 305</span>' : "";
+      return `<div class="srow"><b>${est}<small>/550</small></b><span>TWK ${escTxt(x.twk)} &middot; TIU ${escTxt(x.tiu)} &middot; TKP ${tkpSum}/${tkpMax}</span><span class="meta">${tgl} &middot; ${pct}% terjawab${lulus}</span></div>`;
     }).join("");
     const d = document.createElement("div");
     d.className = "simarch";
     d.innerHTML = `<h3>${escapeHTML(name)}${name===PROFILES.active?' <span class="hotchip">aktif</span>':""}</h3>` +
       (arr.length
-        ? `<div class="ssum">${arr.length} simulasi tersimpan &middot; terakhir ${arr[0].est}/550 &middot; terbaik ${Math.max(...arr.map(x=>x.est))}/550</div>${rows}`
+        ? `<div class="ssum">${arr.length} simulasi tersimpan &middot; terakhir ${num(arr[0].est)}/550 &middot; terbaik ${Math.max(...arr.map(x=>num(x.est)))}/550</div>${rows}`
         : `<div class="ssum">Belum ada simulasi tersimpan untuk nama ini.</div>`);
     box.appendChild(d);
   });
@@ -875,7 +931,7 @@ function renderProf(){
   PROFILES.list.forEach(name=>{
     const save = PROFILES.active; PROFILES.active = name;
     const st = catStats(["TWK","verbal","numerik","figural","tkp"]);
-    const streak = jget(PK("streak_v1"),'{"count":0}').count||0;
+    const streak = num(jget(PK("streak_v1"),'{"count":0}').count);
     const logN = jget(PK("log_v1"),"[]").length;
     PROFILES.active = save;
     const active = name === PROFILES.active;
@@ -900,7 +956,7 @@ function renderProf(){
     const name = b.dataset.del;
     if(PROFILES.list.length <= 1){ toast("Minimal satu profil harus tersisa."); return; }
     if(!confirm(`Hapus profil "${name}" beserta seluruh datanya di perangkat ini?`)) return;
-    ["progress_v1","seen_v1","streak_v1","log_v1","day_v1","sims_v1"].forEach(k=>localStorage.removeItem("cpns_"+pslug(name)+"_"+k));
+    ["progress_v1","seen_v1","streak_v1","log_v1","day_v1","wrong_v1","sims_v1"].forEach(k=>localStorage.removeItem("cpns_"+pslug(name)+"_"+k));
     PROFILES.list = PROFILES.list.filter(x=>x!==name);
     if(PROFILES.active === name){
       PROFILES.active = PROFILES.list[0];
@@ -918,6 +974,7 @@ function addProfile(){
   const name = sanitizeName(inp.value);
   if(!name){ toast("Tulis nama dulu, lalu tekan Tambah."); return; }
   if(PROFILES.list.some(x=>x.toLowerCase()===name.toLowerCase())){ toast("Nama profil itu sudah ada."); return; }
+  if(PROFILES.list.some(x=>pslug(x)===pslug(name))){ toast("Nama bentrok dengan profil lain di perangkat ini — pakai nama yang berbeda."); return; }
   PROFILES.list.push(name);
   localStorage.setItem(PROFS_KEY, JSON.stringify(PROFILES));
   inp.value = "";
@@ -949,7 +1006,7 @@ function instance(q){
 }
 function catStats(cats){
   let n=0, ok=0;
-  cats.forEach(c=>{const d=store.data[c]; if(d){n+=d.n; ok+=d.ok;}});
+  cats.forEach(c=>{const d=store.data[c]; if(d){n+=num(d.n); ok+=num(d.ok);}});
   return {n, ok, pct: n? Math.round(ok/n*100) : null};
 }
 function ringSVG(color){
@@ -973,7 +1030,7 @@ function renderMenu(){
   if(!BANK) return;
   WRONG.clear(); Object.keys(store.wrong).forEach(id=>WRONG.add(id));
   $("hello").textContent = greeting();
-  const st = store.streak.count||0;
+  const st = num(store.streak.count);
   const hotTot = BANK.filter(q=>q.hot).length;
   $("heroStats").innerHTML =
     `<span class="hchip"><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--flag)"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.5-.8-2.6-.8-2.6S17 10 17 13.5A5.5 5.5 0 0 1 6 13.5C6 7.5 12 6.5 12 2z"/></svg> <b>${st}</b>&nbsp;hari beruntun</span>` +
@@ -1146,7 +1203,7 @@ function renderQ(){
   const drill = session.mode==="drill";
   $("modePill").textContent = `${session.catLabel} · ${session.idx+1}/${session.questions.length}`;
   const sp = $("streakPill");
-  const sk = store.streak.count||0;
+  const sk = num(store.streak.count);
   sp.textContent = sk ? `${sk} hari beruntun` : "";
   sp.classList.toggle("hidden", !sk);
   const tp = $("timerPill");
@@ -1253,11 +1310,11 @@ function renderDash(){
   const coreBank = BANK.filter(q=>!SIM_IDS.has(q.id));
   const covPct = coreBank.length ? Math.round(Object.keys(store.seen).filter(id=>coreBank.some(q=>q.id===id)).length/coreBank.length*100) : 0;
   const stats = [
-    {v: tot.pct===null ? "–" : tot.pct+"<small>%</small>", k:"Akurasi total latihan"},
-    {v: tot.ok+"<small>/"+tot.n+"</small>", k:"Jawaban benar"},
-    {v: covPct+"<small>%</small>", k:"Bank soal tersentuh"},
-    {v: (store.streak.count||0)+"<small> hari</small>", k:"Streak beruntun"},
-    {v: skbStat.pct===null ? "–" : skbStat.pct+"<small>%</small>", k:"Akurasi SKB"},
+    {v: tot.pct===null ? "–" : num(tot.pct)+"<small>%</small>", k:"Akurasi total latihan"},
+    {v: num(tot.ok)+"<small>/"+num(tot.n)+"</small>", k:"Jawaban benar"},
+    {v: num(covPct)+"<small>%</small>", k:"Bank soal tersentuh"},
+    {v: num(store.streak.count)+"<small> hari</small>", k:"Streak beruntun"},
+    {v: skbStat.pct===null ? "–" : num(skbStat.pct)+"<small>%</small>", k:"Akurasi SKB"},
   ];
   $("statGrid").innerHTML = stats.map(s=>`<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div></div>`).join("");
 
@@ -1265,7 +1322,7 @@ function renderDash(){
     const isTiu = cat==="tiu";
     const st = catStats(isTiu ? ["verbal","numerik","figural"] : [cat]);
     const p = st.pct===null ? 0 : st.pct;
-    const label = st.pct===null ? "belum" : `${st.ok}/${st.n} · ${st.pct}%`;
+    const label = st.pct===null ? "belum" : `${num(st.ok)}/${num(st.n)} · ${num(st.pct)}%`;
     return `<div class="dbar">
       <span><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT_COLOR[cat]};margin-right:8px"></span>${CAT_FULL[cat]}</span>
       <span class="bar"><span style="width:${p}%;background:${CAT_COLOR[cat]}"></span></span>
@@ -1278,15 +1335,16 @@ function renderDash(){
   if(recent.length){
     const maxPct = 100;
     $("dashTrend").innerHTML = recent.map(l=>{
-      const h = Math.round(l.pct/100*88);
-      const good = l.pct>=61;
-      const name = l.mode==="sim" ? "SIM" : (CAT_LABEL[l.cat]||l.cat||"?").slice(0,4).toUpperCase();
-      return `<div class="col" title="${l.ok}/${l.n} benar · ${new Date(l.t).toLocaleString("id-ID")}">
-        <div class="colbar" style="height:${Math.max(h,4)}px;background:${good?"var(--good)":"var(--bad)"}"></div>
-        <div class="collab">${l.pct}%</div>
-        <div class="collab">${name}</div>
-      </div>`;
-    }).join("");
+        const pct = num(l.pct), ok = num(l.ok), nn = num(l.n);
+        const h = Math.round(pct/100*88);
+        const good = pct>=61;
+        const name = l.mode==="sim" ? "SIM" : escTxt((CAT_LABEL[l.cat]||l.cat||"?").slice(0,4).toUpperCase());
+        return `<div class="col" title="${ok}/${nn} benar · ${escTxt(new Date(l.t).toLocaleString("id-ID"))}">
+          <div class="colbar" style="height:${Math.max(h,4)}px;background:${good?"var(--good)":"var(--bad)"}"></div>
+          <div class="collab">${pct}%</div>
+          <div class="collab">${name}</div>
+        </div>`;
+      }).join("");
   } else {
     $("dashTrend").innerHTML = `<div class="empty">Selesaikan satu sesi latihan, lalu trennya muncul di sini.</div>`;
   }
@@ -1299,9 +1357,10 @@ function renderDash(){
     const label = i===0 ? "Hari ini" : d.toLocaleDateString("id-ID",{weekday:"short"});
     days.push({n, label});
   }
+  days.forEach(d=>{ d.n = num(d.n); });
   const maxDay = Math.max(10, ...days.map(d=>d.n));
   $("dashDays").innerHTML = days.map(d=>
-    `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${d.label}</em></div>`
+    `<div class="d" title="${d.n} jawaban"><i style="height:${d.n? Math.round(d.n/maxDay*62)+4 : 3}px;${d.n?"":"opacity:.28"}"></i><em>${escTxt(d.label)}</em></div>`
   ).join("");
 
   const ranked = ["TWK","tiu","tkp","skb"]
