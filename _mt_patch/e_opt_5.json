@@ -1,0 +1,107 @@
+[
+  {
+    "id": "TIU-H01",
+    "e": "Perpustakaan",
+    "alasan": "Relasi orang dan tempat tugas khasnya tidak terpenuhi karena pengawal tidak identik bertugas di perpustakaan (kunci: menara pengawas)."
+  },
+  {
+    "id": "TIU-H02",
+    "e": "Berat",
+    "alasan": "Berat adalah sifat massa yang lawannya ringan, bukan lawan kata gemuk, sehingga jelas salah sebagai antonim (kunci: kurus)."
+  },
+  {
+    "id": "TIU-H03",
+    "e": "Ia praktek bola di lapangan.",
+    "alasan": "Praktek bukan bentuk baku (yang baku praktik), jadi kalimat ini jelas bukan jawaban tepat seperti opsi apotik dan resiko."
+  },
+  {
+    "id": "TIU-H04",
+    "e": "Semua pemakai seragam adalah mahasiswa",
+    "alasan": "Konversi terbalik yang tidak sah: dari semua mahasiswa memakai seragam tidak dapat disimpulkan semua pemakai seragam adalah mahasiswa."
+  },
+  {
+    "id": "TIU-H05",
+    "e": "−2",
+    "alasan": "Hasil salah hitung saat pindah ruas tanpa mengubah tanda (5 − 7 = −2); langkah benar 5 + 7 memberi x = 12."
+  },
+  {
+    "id": "TIU-H06",
+    "e": "26",
+    "alasan": "Hasil salah hitung dari menjumlah keempat bilangan keliru menjadi 44 sehingga 70 − 44 = 26; jumlah benar 54 memberi 16."
+  },
+  {
+    "id": "TIU-H07",
+    "e": "Rp160.000",
+    "alasan": "Hasil salah hitung dari menerapkan faktor 0,8 dua kali (250.000 × 0,8 × 0,8); langkah benar diskon lalu naik 20% menghasilkan Rp240.000."
+  },
+  {
+    "id": "TWKX034",
+    "e": "Kedua",
+    "alasan": "Menurut kunci sumber (DPP ADAPI) rumusan hubungan sosial tersebut dijawab sila ketiga, sehingga sila kedua jelas salah."
+  },
+  {
+    "id": "TWKX038",
+    "e": "Piagam Jakarta",
+    "alasan": "Piagam Jakarta hanyalah rumusan awal yang belum final; rumusan Pancasila yang benar tercantum dalam Pembukaan UUD 1945."
+  },
+  {
+    "id": "AKT01",
+    "e": "Pancasila, UUD 1945, NKRI, dan Wawasan Nusantara",
+    "alasan": "Unsur keempat konsensus kebangsaan adalah Bhinneka Tunggal Ika, bukan Wawasan Nusantara, sehingga kombinasi ini jelas salah."
+  },
+  {
+    "id": "AKT02",
+    "e": "TWK 35, TIU 35, TKP 40 — total 110 soal dalam 105 menit",
+    "alasan": "Komposisi resmi Kepmen PANRB 674/2026 adalah TWK 30, TIU 35, TKP 45 dalam 100 menit, sehingga rincian ini jelas salah."
+  },
+  {
+    "id": "AKT03",
+    "e": "10–28 Maret 2027",
+    "alasan": "SKD berlangsung 2–21 Februari 2027 dan Maret hanya untuk pengumuman hasil 1–7, sehingga rentang ini jelas meleset."
+  },
+  {
+    "id": "AKT04",
+    "e": "Abdurrahman Wahid",
+    "alasan": "PHTC adalah program prioritas Presiden Prabowo Subianto (Kabinet Merah Putih), bukan program era Presiden Abdurrahman Wahid."
+  },
+  {
+    "id": "AKT05",
+    "e": "Kabinet Gotong Royong",
+    "alasan": "Kabinet yang dipimpin Prabowo–Gibran sejak 20 Oktober 2024 bernama Kabinet Merah Putih, bukan Kabinet Gotong Royong."
+  },
+  {
+    "id": "AKT06",
+    "e": "Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan",
+    "alasan": "Pengelola MBG adalah Badan Gizi Nasional; kemenko hanya berperan koordinasi lintas sektor, bukan pengelola program."
+  },
+  {
+    "id": "AKT07",
+    "e": "Lansia penerima bantuan sosial",
+    "alasan": "Sasaran MBG adalah peserta didik, ibu hamil, ibu menyusui, dan balita, sehingga lansia bukan kelompok penerima manfaatnya."
+  },
+  {
+    "id": "AKT08",
+    "e": "Kalimantan Barat",
+    "alasan": "IKN berada di Kabupaten Penajam Paser Utara, Kalimantan Timur, sehingga Kalimantan Barat jelas bukan lokasinya."
+  },
+  {
+    "id": "AKT09",
+    "e": "Menolak ikut, tetapi memberi sumbangan dana kampanye pribadi",
+    "alasan": "Memberi sumbangan dana kampanye tetap merupakan keterlibatan politik praktis yang dilarang bagi ASN, sehingga netralitas tetap terlanggar."
+  },
+  {
+    "id": "AKT10",
+    "e": "Meneruskannya hanya ke grup keluarga agar tidak menyebar luas",
+    "alasan": "Meneruskan tanpa verifikasi tetap menyebarkan informasi yang belum jelas kebenarannya, meskipun hanya ke grup kecil."
+  },
+  {
+    "id": "AKT11",
+    "e": "169 tujuan",
+    "alasan": "169 adalah jumlah target di dalam SDGs, bukan jumlah tujuannya yang tetap 17, sehingga pilihan ini jelas salah."
+  },
+  {
+    "id": "AKT12",
+    "e": "Menutup seluruh PLTU dalam satu tahun tanpa tahapan transisi",
+    "alasan": "Kebijakan resmi adalah dekarbonisasi bertahap sambil menjaga ketahanan energi, bukan penutupan serentak tanpa tahapan."
+  }
+]

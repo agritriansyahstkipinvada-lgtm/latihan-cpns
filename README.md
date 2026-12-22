@@ -54,6 +54,7 @@ TWK, TIU (verbal, numerik, figural), TKP, dan simulasi berwaktu.
 - **Pasang di HP & offline**: PWA (manifest + service worker) — app terbuka penuh tanpa internet.
 - **Mode gelap**: tombol 🌙 di menu, pilihan tersimpan per perangkat.
 - **Flashcard wawancara**: di tab Tips SKB — pertanyaan tampil, arah jawaban baru terbuka setelah Anda mencoba menjawab.
+- **Semua soal beropsi A–E** (471/471): pengecoh kelima ditambah tanpa mengubah kunci jawaban; kunci figural F22 & F45 dikoreksi agar sesuai pembahasannya.
 - **Tag 21 sub-materi**: tiap soal diberi label materi (mis. "TIU · Numerik · Deret Angka") yang tampil sebagai chip di layar soal dan bisa dipakai memfilter latihan lewat dropdown "Materi".
 - **Validasi bank otomatis**: `python validate_banks.py` mengecek id duplikat, kunci, bobot TKP 1–5, dan token gambar figural.
 - **Tab Tips SKB**: bank 18 pertanyaan wawancara formasi dosen dengan arah jawaban

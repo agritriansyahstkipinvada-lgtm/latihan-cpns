@@ -1,5 +1,5 @@
 // Service worker Latihan CPNS — network-first untuk halaman & bank soal (selalu segar saat online), cache-first untuk ikon; tetap 100% offline
-const CACHE = "cpns-v4";
+const CACHE = "cpns-v5";
 const ASSETS = [
   "./", "index.html", "manifest.json",
   "cpns_bank_a.json", "cpns_bank_b.json", "cpns_bank_c.json",
