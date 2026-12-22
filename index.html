@@ -164,11 +164,13 @@
   .hint{font-size:12.5px;color:var(--soft)}
   .hint kbd{border:1px solid var(--border2);border-radius:5px;padding:1px 6px;font-size:11px;background:var(--card)}
 
-  .qgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
-  .gridwrap{margin-top:0;position:sticky;top:74px}
-  .gridtoggle{font-size:13px;color:var(--muted);background:none;border:none;padding:4px 0;display:flex;gap:6px;align-items:center}
+  .qgrid{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:18px;align-items:start}
+  .gridwrap{margin-top:0;position:sticky;top:12px;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+  .gridtoggle{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:10px;display:block}
   .gridtoggle:hover{color:var(--ink)}
-  .grid-nav{display:grid;grid-template-rows:repeat(10,minmax(0,38px));grid-auto-flow:column;grid-auto-columns:minmax(40px,1fr);gap:7px;margin-top:10px;overflow-x:auto}
+  .grid-nav{display:grid;grid-template-rows:repeat(10,38px);grid-auto-flow:column;grid-auto-columns:minmax(42px,1fr);gap:7px;margin-top:0;overflow-x:auto}
   .qbtn{height:38px;padding:0;border-radius:9px;font-size:13px;display:flex;align-items:center;justify-content:center;
     font-variant-numeric:tabular-nums;position:relative}
   .qbtn.ans-ok{background:color-mix(in srgb, var(--good) 16%, var(--card));border-color:var(--good)}
@@ -300,6 +302,7 @@
     main{padding:18px 12px 60px}
     .qgrid{grid-template-columns:minmax(0,1fr)}
     .gridwrap{position:static;margin-top:16px}
+    .grid-nav{grid-template-rows:repeat(10,38px)}
     .qcard{padding:18px 16px}
     .result-hero{padding:20px}
     .chips{margin-left:0;width:100%;order:3;justify-content:flex-start}
