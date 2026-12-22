@@ -166,13 +166,13 @@
 
   .qgrid{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:18px}
   .gridwrap{margin-top:0;position:sticky;top:16px;background:var(--card);border:1px solid var(--border);
-    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;max-height:calc(100vh - 32px);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;
     display:flex;flex-direction:column}
   .gridtoggle{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
     padding-bottom:9px;border-bottom:1px solid var(--border);margin-bottom:10px;display:block}
   .gridtoggle:hover{color:var(--ink)}
-  .grid-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:38px;gap:7px;margin-top:0;overflow:auto;flex:1 1 auto;min-height:0;padding:4px}
-  .qbtn{height:38px;padding:0;border-radius:9px;font-size:13px;display:flex;align-items:center;justify-content:center;
+  .grid-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:var(--qh,38px);gap:7px;margin-top:0;padding:4px}
+  .qbtn{height:var(--qh,38px);padding:0;border-radius:9px;font-size:clamp(9.5px,calc(var(--qh,38px)*.34),13px);display:flex;align-items:center;justify-content:center;
     font-variant-numeric:tabular-nums;position:relative}
   .qbtn.ans-ok{background:color-mix(in srgb, var(--good) 16%, var(--card));border-color:var(--good)}
   .qbtn.ans-bad{background:color-mix(in srgb, var(--bad) 14%, var(--card));border-color:var(--bad)}
@@ -303,7 +303,7 @@
     main{padding:18px 12px 60px}
     .qgrid{grid-template-columns:minmax(0,1fr)}
     .gridwrap{position:static;margin-top:16px;max-height:none}
-    .grid-nav{max-height:420px}
+    .grid-nav{max-height:60vh}
     .qcard{padding:18px 16px}
     .result-hero{padding:20px}
     .chips{margin-left:0;width:100%;order:3;justify-content:flex-start}
@@ -1315,6 +1315,11 @@ function showExplain(q){
 }
 function renderGrid(){
   const g = $("gridNav"); g.innerHTML="";
+  const rows = Math.ceil(session.questions.length/5);
+  const gcs = getComputedStyle(g);
+  const avail = Math.max(120, window.innerHeight - g.getBoundingClientRect().top - 110);
+  const hh = Math.max(18, Math.min(38, Math.floor((avail - 8 - (rows-1)*7)/rows)));
+  g.style.setProperty("--qh", hh + "px");
   session.questions.forEach((q,i)=>{
     const a = session.answers[i];
     if(session.review && revFilter==="bad"){
