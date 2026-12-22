@@ -1,0 +1,442 @@
+[
+ {
+  "id": "N01",
+  "e": "29",
+  "alasan": "Melanjutkan dua langkah deret (19 + 5 + 5) alih-alih satu langkah sehingga diperoleh 29."
+ },
+ {
+  "id": "N02",
+  "e": "72",
+  "alasan": "Mengalikan suku terakhir dengan 3 alih-alih memakai rasio deret geometri 2."
+ },
+ {
+  "id": "N03",
+  "e": "19",
+  "alasan": "Menambahkan selisih +6 karena mengira selisih berlanjut naik 1 setelah +5, padahal selisih berikutnya +8."
+ },
+ {
+  "id": "N04",
+  "e": "Rp350.000",
+  "alasan": "Menambahkan besar diskon Rp100.000 ke harga awal alih-alih mengurangkannya."
+ },
+ {
+  "id": "N05",
+  "e": "Rp4.680.000",
+  "alasan": "Menambahkan iuran Rp180.000 ke gaji pokok alih-alih memotongnya."
+ },
+ {
+  "id": "N06",
+  "e": "Rp120.000",
+  "alasan": "Menghitung selisih uang A dan B (dua bagian) alih-alih bagian A (tiga bagian)."
+ },
+ {
+  "id": "N07",
+  "e": "2 jam 50 menit",
+  "alasan": "Membaca 2,5 jam sebagai 2 jam 50 menit, padahal 0,5 jam = 30 menit."
+ },
+ {
+  "id": "N08",
+  "e": "85,5",
+  "alasan": "Membagi jumlah nilai baru dengan banyak data lama (8) alih-alih 9."
+ },
+ {
+  "id": "N09",
+  "e": "16 hari",
+  "alasan": "Membalik arah perbandingan berbalik nilai dengan mengalikan 12 hari dengan 8/6 padahal lebih banyak pekerja mempersingkat waktu."
+ },
+ {
+  "id": "N10",
+  "e": "30 cm",
+  "alasan": "Menghitung dua kali panjang saja dan melupakan lebar pada rumus keliling persegi panjang."
+ },
+ {
+  "id": "N11",
+  "e": "27",
+  "alasan": "Melanjutkan dua langkah deret (23 + 4) alih-alih satu langkah."
+ },
+ {
+  "id": "N12",
+  "e": "120",
+  "alasan": "Mengalikan suku terakhir dengan 3 alih-alih memakai rasio deret geometri 2."
+ },
+ {
+  "id": "N13",
+  "e": "75",
+  "alasan": "Mengurangi 5 sebanyak dua langkah (85 - 5 - 5) alih-alih satu langkah."
+ },
+ {
+  "id": "N14",
+  "e": "24",
+  "alasan": "Melanjutkan selisih dengan 8 padahal selisih bilangan kuadrat berikutnya adalah 9 sehingga 16 + 9 = 25."
+ },
+ {
+  "id": "N15",
+  "e": "9",
+  "alasan": "Mengalikan suku terakhir dengan 3 alih-alih membaginya sehingga salah arah pola deret."
+ },
+ {
+  "id": "N16",
+  "e": "Rp130.000",
+  "alasan": "Menghitung sisa 65% alih-alih 35% dari harga."
+ },
+ {
+  "id": "N17",
+  "e": "Rp235.000",
+  "alasan": "Salah pengurangan saat memotong diskon Rp75.000 dari Rp300.000 (melenceng Rp10.000)."
+ },
+ {
+  "id": "N18",
+  "e": "Rp2.120.000",
+  "alasan": "Menjawab total tabungan (modal + bunga) padahal yang ditanya besar bunga saja."
+ },
+ {
+  "id": "N19",
+  "e": "Rp140.000",
+  "alasan": "Menghitung bagian D (tujuh bagian) alih-alih bagian C (empat bagian)."
+ },
+ {
+  "id": "N20",
+  "e": "12,5 hari",
+  "alasan": "Membalik arah perbandingan berbalik nilai dengan mengalikan 10 hari dengan 5/4."
+ },
+ {
+  "id": "N21",
+  "e": "120 menit",
+  "alasan": "Membalik rumus menjadi kecepatan dibagi jarak (90 / 45) sehingga memperoleh 2 jam."
+ },
+ {
+  "id": "N22",
+  "e": "68",
+  "alasan": "Membagi jumlah nilai sisa dengan 5 (banyak data semula) alih-alih 4."
+ },
+ {
+  "id": "N23",
+  "e": "12 tahun",
+  "alasan": "Melupakan bahwa umur ayah juga bertambah x tahun sehingga persamaan salah menjadi 36 = 2(6 + x)."
+ },
+ {
+  "id": "N24",
+  "e": "225 m2",
+  "alasan": "Mengira bagian rumah seperempat luas tanah alih-alih sepertiga sehingga sisa dihitung 3/4 x 300."
+ },
+ {
+  "id": "N25",
+  "e": "3 jam 35 menit",
+  "alasan": "Membaca 2,5 jam sebagai 2 jam 50 menit sebelum dijumlahkan dengan 45 menit."
+ },
+ {
+  "id": "N26",
+  "e": "1/4",
+  "alasan": "Mengalikan peluang dua kejadian (1/2 x 1/2) padahal hanya ada satu lemparan dadu."
+ },
+ {
+  "id": "N27",
+  "e": "38",
+  "alasan": "Menggandakan selisih terakhir (8 menjadi 16) alih-alih menambahkannya dengan 2."
+ },
+ {
+  "id": "N28",
+  "e": "Rp24.000",
+  "alasan": "Menambahkan harga satu pensil saja alih-alih tiga pensil tambahan."
+ },
+ {
+  "id": "N29",
+  "e": "Rp1.515.000",
+  "alasan": "Menghitung kenaikan 1% akibat salah desimal alih-alih 10%."
+ },
+ {
+  "id": "N30",
+  "e": "3/5",
+  "alasan": "Terlihat mirip 3/4 tetapi bernilai 0,6 dan jelas lebih kecil dari 4/5."
+ },
+ {
+  "id": "N31",
+  "e": "Rp6.000",
+  "alasan": "Menggabungkan persen secara penjumlahan (turun bersih 40%) alih-alih mengalikan bertahap."
+ },
+ {
+  "id": "N32",
+  "e": "300 menit",
+  "alasan": "Menganggap keran B mengurangi debit sehingga laju efektif hanya 2 liter per menit."
+ },
+ {
+  "id": "N33",
+  "e": "24 hari",
+  "alasan": "Mengira 6 orang setengah dari 8 orang sehingga waktu langsung dikali dua."
+ },
+ {
+  "id": "N34",
+  "e": "56",
+  "alasan": "Menghitung (x + y)(x - y) atau x kuadrat minus y kuadrat alih-alih hasil kali nilai x dan y."
+ },
+ {
+  "id": "N35",
+  "e": "90 km/jam",
+  "alasan": "Membulatkan waktu 2,5 jam menjadi 2 jam saat membagi jarak."
+ },
+ {
+  "id": "N36",
+  "e": "80",
+  "alasan": "Menghitung jumlah nilai awal dengan rata-rata baru (5 x 80) alih-alih rata-rata lama."
+ },
+ {
+  "id": "N37",
+  "e": "Rp80.000",
+  "alasan": "Menghitung selisih uang Ani dan Budi alih-alih uang Budi."
+ },
+ {
+  "id": "N38",
+  "e": "Rp14.580.000",
+  "alasan": "Menghitung tiga tahun depresiasi alih-alih dua tahun (20 juta x 0,9 pangkat 3)."
+ },
+ {
+  "id": "N39",
+  "e": "16",
+  "alasan": "Membalik arah perbandingan berbalik nilai sehingga waktu dikali empat padahal mesin digandakan."
+ },
+ {
+  "id": "N40",
+  "e": "50 derajat C",
+  "alasan": "Menjumlahkan 9 alih-alih mengurangkannya saat menghitung suhu kota B."
+ },
+ {
+  "id": "N41",
+  "e": "36 kg",
+  "alasan": "Menganggap 40 buku hanya 1,5 kali dari 24 buku padahal perbandingannya 5 : 3."
+ },
+ {
+  "id": "N42",
+  "e": "Rp2.800.000",
+  "alasan": "Menyederhanakan diskon ganda 30% + 20% menjadi potongan tunggal 50%."
+ },
+ {
+  "id": "N43",
+  "e": "30 tahun",
+  "alasan": "Menjawab umur ayah lima tahun lagi alih-alih umur anak sekarang."
+ },
+ {
+  "id": "N44",
+  "e": "40 detik",
+  "alasan": "Salah menjumlahkan panjang kereta dan jembatan menjadi 800 m alih-alih 600 m."
+ },
+ {
+  "id": "N45",
+  "e": "80",
+  "alasan": "Membagi 240 dengan 3 alih-alih mengalikannya dengan 25%."
+ },
+ {
+  "id": "N46",
+  "e": "1,6 cm",
+  "alasan": "Mengira 1 km = 10.000 cm saat mengonversi 240 km sehingga jarak peta menjadi 1,6 cm."
+ },
+ {
+  "id": "N47",
+  "e": "13%",
+  "alasan": "Membagi laba dengan harga jual alih-alih harga beli."
+ },
+ {
+  "id": "N48",
+  "e": "sekitar 3,33 jam (3 jam 20 menit)",
+  "alasan": "Melupakan keran C sehingga laju gabungan dihitung 3/10 alih-alih 7/20 kolam per jam."
+ },
+ {
+  "id": "N49",
+  "e": "72 dan 216",
+  "alasan": "Memakai rasio x3 alih-alih x2 pada deret geometri."
+ },
+ {
+  "id": "N50",
+  "e": "30",
+  "alasan": "Menghitung banyak perempuan dengan fraksi 3/4 yang keliru alih-alih 5/8."
+ },
+ {
+  "id": "N51",
+  "e": "7,5 m",
+  "alasan": "Mengalikan tinggi dengan sin 60 alih-alih membaginya dengan sin 60 (salah susunan rumus)."
+ },
+ {
+  "id": "N52",
+  "e": "7 hari",
+  "alasan": "Menjumlahkan 4 hari dengan 3 alih-alih mengalikannya dengan 3."
+ },
+ {
+  "id": "N53",
+  "e": "12,5",
+  "alasan": "Membagi jumlah dua bilangan dengan dua tanpa menggunakan selisihnya."
+ },
+ {
+  "id": "N54",
+  "e": "4 jam",
+  "alasan": "Menjumlahkan laju keran dan bocor (1/6 + 1/12) alih-alih mengurangkannya."
+ },
+ {
+  "id": "N55",
+  "e": "Rp11.050.000",
+  "alasan": "Salah menghitung 1,05 x 1,05 sebagai 1,105 alih-alih 1,1025."
+ },
+ {
+  "id": "SKB01",
+  "e": "UU No. 14 Tahun 2005",
+  "alasan": "UU Guru dan Dosen mengatur kualifikasi dan keprofesian dosen, bukan pedoman pelaksanaan Tri Dharma Perguruan Tinggi."
+ },
+ {
+  "id": "SKB02",
+  "e": "12 sks per semester dengan NPT minimal 24 semester",
+  "alasan": "NPT 24 semester adalah syarat jalur PEP pada pengajuan sertifikasi, bukan syarat awal penerimaan sertifikasi."
+ },
+ {
+  "id": "SKB03",
+  "e": "400",
+  "alasan": "Angka kredit 400 adalah syarat kenaikan jenjang Lektor Kepala, bukan syarat jalur PEP."
+ },
+ {
+  "id": "SKB04",
+  "e": "3 rumpun: SAINTEK, SOSHUM, dan INTERDISIPLIN",
+  "alasan": "SAINTEK dan SOSHUM adalah kategori seleksi pascasarjana, bukan rumpun ilmu menurut Permenristekdikti 51/2018."
+ },
+ {
+  "id": "SKB05",
+  "e": "Asisten Ahli, Lektor Kepala, Lektor, Profesor",
+  "alasan": "Menukar urutan Lektor dan Lektor Kepala pada jenjang jabatan fungsional dosen."
+ },
+ {
+  "id": "SKB06",
+  "e": "Diploma tiga (D3)",
+  "alasan": "D3 berada di bawah kualifikasi akademik minimal dosen yaitu sarjana magister (S2)."
+ },
+ {
+  "id": "SKB07",
+  "e": "10 standar",
+  "alasan": "Menambahkan standar di luar delapan Standar Nasional Pendidikan pada Pasal 53 UU Sisdiknas."
+ },
+ {
+  "id": "SKB08",
+  "e": "144-160 sks dengan mata kuliah minimal 40 sks",
+  "alasan": "Memakai rentang lama SN-Dikti 2016 (144-160 sks), bukan ketentuan Permendikbud 3/2020 yaitu 120-160 sks."
+ },
+ {
+  "id": "SKB09",
+  "e": "Berlaku selama kurikulum program studi tidak berubah",
+  "alasan": "Masa berlaku sertifikat akreditasi BAN-PT tetap lima tahun dan tidak bergantung pada perubahan kurikulum."
+ },
+ {
+  "id": "SKB10",
+  "e": "Analisis, Aksi, dan Akreditasi",
+  "alasan": "Bukan terminologi AAA kesiapan akreditasi yang berdiri di atas Administrasi, Audit, dan Akreditasi."
+ },
+ {
+  "id": "SKB11",
+  "e": "asesmen formatif dan asesmen sumatif saja",
+  "alasan": "Menggunakan klasifikasi fungsi penilaian, bukan tiga tahap asesmen (awal, proses, akhir) menurut SN-Dikti."
+ },
+ {
+  "id": "SKB12",
+  "e": "Capaian Minimum Mata Kuliah",
+  "alasan": "Bukan kepanjangan resmi CPMK yang berarti Capaian Pembelajaran Mata Kuliah."
+ },
+ {
+  "id": "SKB13",
+  "e": "Mengevaluasi",
+  "alasan": "Mengevaluasi adalah jenjang C5 pada taksonomi Bloom revisi, bukan C4."
+ },
+ {
+  "id": "SKB14",
+  "e": "menilai ketercapaian CPMK pada akhir semester untuk menentukan nilai akhir",
+  "alasan": "Itu fungsi penilaian sumatif, bukan formatif."
+ },
+ {
+  "id": "SKB15",
+  "e": "Discovery Learning",
+  "alasan": "Discovery Learning menekankan proses menemukan konsep, bukan menghasilkan produk dari proyek nyata."
+ },
+ {
+  "id": "SKB16",
+  "e": "materi teori disampaikan penuh di kelas, latihan dikerjakan mandiri di rumah",
+  "alasan": "Itu urutan pembelajaran tradisional yang justru dibalik oleh kelas terbalik."
+ },
+ {
+  "id": "SKB17",
+  "e": "1988",
+  "alasan": "1988 adalah tahun EYD III, bukan tahun ditetapkannya EYD edisi kelima."
+ },
+ {
+  "id": "SKB18",
+  "e": "diberi garis bawah",
+  "alasan": "Garis bawah bukan ketentuan EYD untuk penulisan istilah asing dan istilah daerah."
+ },
+ {
+  "id": "SKB19",
+  "e": "praktikabilitas tinggi",
+  "alasan": "Praktikabilitas berkaitan dengan kemudahan penggunaan instrumen, bukan konsistensi hasil pengukuran."
+ },
+ {
+  "id": "SKB20",
+  "e": "menggunakan kuesioner terstandar dengan analisis statistik",
+  "alasan": "Instrumen terstandar dan uji statistik adalah ciri penelitian kuantitatif, bukan kualitatif."
+ },
+ {
+  "id": "SKB21",
+  "e": "2 semester (tanpa semester magang)",
+  "alasan": "Hak belajar di luar prodi mencakup hingga 3 semester, termasuk satu semester magang atau praktik kerja."
+ },
+ {
+  "id": "SKB22",
+  "e": "pendidikan & pengajaran, penelitian, pengabdian, dan kepemimpinan",
+  "alasan": "Kepemimpinan adalah elemen talenta manajerial ASN, bukan unsur penilaian Angka Kredit dosen."
+ },
+ {
+  "id": "SKB23",
+  "e": "30%",
+  "alasan": "Angka ini tidak sesuai ketentuan kontribusi minimal 40% untuk unsur pendidikan dan pengajaran."
+ },
+ {
+  "id": "SKB24",
+  "e": "Garuda",
+  "alasan": "Garuda (Garba Rujukan Digital) adalah portal indeksasi jurnal nasional, bukan indeks sitasi berbasis akreditasi Kemenristekdikti."
+ },
+ {
+  "id": "SKB25",
+  "e": "formal dan nonformal",
+  "alasan": "Formal dan nonformal adalah jalur pendidikan menurut UU Sisdiknas, bukan jenis pendidikan tinggi menurut UU 12/2012."
+ },
+ {
+  "id": "SKB26",
+  "e": "Memilih metode dan media pembelajaran yang menarik",
+  "alasan": "Dalam OBE metode dan media menyusul setelah capaian (CPL-CPMK) dirumuskan."
+ },
+ {
+  "id": "SKB27",
+  "e": "Ujian lisan tertutup buku pada akhir pertemuan",
+  "alasan": "Ujian tertutup konvensional tidak memuat konteks dan kriteria dunia nyata sehingga bukan asesmen otentik."
+ },
+ {
+  "id": "SKB28",
+  "e": "Memberi tugas remedial tambahan tanpa mengevaluasi metode pembelajaran",
+  "alasan": "Remedial tanpa analisis akar masalah tidak menyentuh keselarasan CPMK, metode, dan asesmen."
+ },
+ {
+  "id": "SKB29",
+  "e": "Kuesioner yang jawaban respondennya berubah-ubah setiap kali diisi ulang",
+  "alasan": "Instrumen semacam itu justru tidak reliabel karena hasilnya tidak konsisten."
+ },
+ {
+  "id": "SKB30",
+  "e": "Mengganti metode uji statistik yang lebih longgar agar hipotesis signifikan",
+  "alasan": "Memilih uji statistik demi signifikansi adalah praktik p-hacking yang melanggar integritas riset."
+ },
+ {
+  "id": "SKB31",
+  "e": "Mentransfer pengetahuan satu arah dari dosen sebagai sumber utama",
+  "alasan": "Transfer satu arah adalah pandangan transmisi, bukan konstruktivistik."
+ },
+ {
+  "id": "SKB32",
+  "e": "Orientasi masalah -> ceramah konsep -> kuis -> pembahasan -> penutup",
+  "alasan": "Urutan itu pola kuliah ekspositori, bukan lima fase PBL versi Arends."
+ },
+ {
+  "id": "SKB33",
+  "e": "Menyebut kontributor substantif dalam ucapan terima kasih alih-alih sebagai penulis",
+  "alasan": "Kontributor substantif wajib dicatat sebagai penulis menurut kriteria kepenulisan, bukan cukup diucapkan terima kasih."
+ }
+]

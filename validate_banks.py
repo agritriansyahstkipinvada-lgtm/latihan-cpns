@@ -51,8 +51,8 @@ def main(detail=False):
                 if fld not in q:
                     errs.append(f"{f.name}:{qid} — field '{fld}' hilang")
             opts = q.get("opts") or []
-            if len(opts) < 3:
-                errs.append(f"{f.name}:{qid} — opsi kurang dari 3 ({len(opts)})")
+            if len(opts) < 3 or len(opts) > 5:
+                errs.append(f"{f.name}:{qid} — jumlah opsi di luar 3..5 ({len(opts)})")
             a = q.get("a")
             if not isinstance(a, int) or not (0 <= a < len(opts)):
                 errs.append(f"{f.name}:{qid} — indeks kunci tidak valid: {a!r} (opsi {len(opts)})")

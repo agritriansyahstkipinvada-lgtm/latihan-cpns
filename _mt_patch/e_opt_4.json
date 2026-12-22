@@ -1,0 +1,364 @@
+[
+ {
+  "id": "F01",
+  "e": "ARROW_DOT_90",
+  "alasan": "Panah dengan titik = keluarga beda dari deret panah polos; kelanjutan benar ARROW_270."
+ },
+ {
+  "id": "F02",
+  "e": "HEXAGON",
+  "alasan": "Plan SQUARE_FILLED berarsir -> calon jawaban kedua 'tidak sejenis' (beda dimensi isian dari keempat opsi); diganti HEXAGON polos beraturan, sejenis mayoritas simetris."
+ },
+ {
+  "id": "F03",
+  "e": "TWO_DOTS",
+  "alasan": "Plan DOT5 duplikat opsi B; diganti TWO_DOTS (2 titik vertikal, jelas bukan kelanjutan 1-2-3-4; glyph berbeda dari DOT2)."
+ },
+ {
+  "id": "F04",
+  "e": "INSIDE_SQUARE",
+  "alasan": "Plan INSIDE_CIRCLE menyalin figur acuan yang ditampilkan di soal; diganti INSIDE_SQUARE (salah bangun untuk 'pola sama pada segitiga', jelas bukan jawaban)."
+ },
+ {
+  "id": "F05",
+  "e": "BARS_56_44_32",
+  "alasan": "Plan BARS_20_32_44 identik dengan gambar deret yang sudah ditampilkan; diganti grup tiga batang menurun yang jelas bukan kelanjutan tunggal (benar BAR_56)."
+ },
+ {
+  "id": "F06",
+  "e": "HEPTAGON",
+  "alasan": "Plan TRI_RIGHT polos tak beraturan berisiko jadi kandidat kedua fig-beda; diganti HEPTAGON polos beraturan, sejenis mayoritas bersisi lurus."
+ },
+ {
+  "id": "F07",
+  "e": "CIRCLE",
+  "alasan": "Plan POS_TL duplikat opsi B (semua POS_* terpakai di A-D); diganti CIRCLE yang jelas bukan jawaban posisi 2x2."
+ },
+ {
+  "id": "F08",
+  "e": "LETTER_P_UP",
+  "alasan": "Huruf P sama sekali bukan pencerminan huruf F."
+ },
+ {
+  "id": "F09",
+  "e": "SQUARE_FILLED",
+  "alasan": "Plan SQUARE menyalin suku deret di gambar soal; diganti SQUARE_FILLED (berarsir dan 4 sisi, jelas bukan kelanjutan 3-4-5-6)."
+ },
+ {
+  "id": "F10",
+  "e": "NEEDLE_225",
+  "alasan": "Melompat dua langkah (+90) dari kelanjutan benar NEEDLE_135."
+ },
+ {
+  "id": "F11",
+  "e": "NEEDLE_90",
+  "alasan": "Keluarga jarum, bukan panah; jelas bukan kelanjutan deret panah."
+ },
+ {
+  "id": "F12",
+  "e": "NEEDLE_225",
+  "alasan": "Plan NEEDLE_180 menyalin suku pertama deret di soal; diganti NEEDLE_225 (melompat mundur melewati awal, jelas bukan 45)."
+ },
+ {
+  "id": "F13",
+  "e": "DOT1",
+  "alasan": "Bertentangan dengan pola naik 2-3-4-5; tidak ada di opsi A-D."
+ },
+ {
+  "id": "F14",
+  "e": "TRI_EQUIL",
+  "alasan": "Plan HEPTAGON persis kunci (a=1); diganti TRI_EQUIL (3 sisi, suku sebelum awal deret 4-5-6-7, jelas salah)."
+ },
+ {
+  "id": "F15",
+  "e": "BARS_20_32_44",
+  "alasan": "Plan BAR_44 duplikat opsi B; semua BAR_* tunggal sudah jadi opsi, diganti grup tiga batang naik (beda tipe dari kelanjutan benar BAR_20)."
+ },
+ {
+  "id": "F16",
+  "e": "SQUARE",
+  "alasan": "Plan POS_TL duplikat opsi A; diganti SQUARE yang jelas bukan jawaban posisi 2x2."
+ },
+ {
+  "id": "F17",
+  "e": "LETTER_F",
+  "alasan": "Plan LETTER_B duplikat opsi D; diganti LETTER_F (huruf lain, jelas bukan cermin huruf P)."
+ },
+ {
+  "id": "F18",
+  "e": "INSIDE_CIRCLE",
+  "alasan": "Plan INSIDE_SQUARE menyalin figur acuan soal; diganti INSIDE_CIRCLE (salah bangun untuk 'pola sama pada segitiga')."
+ },
+ {
+  "id": "F19",
+  "e": "HEXAGON",
+  "alasan": "Plan TRI_RIGHT polos tak beraturan berpotensi kandidat kedua fig-beda polos-vs-arsir; diganti HEXAGON polos beraturan, sejenis mayoritas polos."
+ },
+ {
+  "id": "F20",
+  "e": "NEEDLE_0",
+  "alasan": "Keluarga jarum; pola deret panah bolak-balik (benar ARROW_180)."
+ },
+ {
+  "id": "F21",
+  "e": "TRI_RIGHT",
+  "alasan": "Segitiga polos bukan keluarga jawaban (persegi terarsir setengah); tidak duplikat opsi."
+ },
+ {
+  "id": "F22",
+  "e": "DOT4",
+  "alasan": "Figur titik tanpa hubungan dengan operasi huruf; aman pada kunci lama maupun perbaikan kunci (LETTER_F_ROT)."
+ },
+ {
+  "id": "F23",
+  "e": "NEEDLE_0",
+  "alasan": "Jarum tanpa panah dan titik; jelas bukan kelanjutan keluarga ARROW_DOT."
+ },
+ {
+  "id": "F24",
+  "e": "DOT5",
+  "alasan": "Melanggar pola kolom +1 (benar DOT3); tidak ada di opsi A-D."
+ },
+ {
+  "id": "F25",
+  "e": "INSIDE_TRIANGLE",
+  "alasan": "Salah bentuk dan salah posisi (titik dalam segitiga); jawaban benar titik di tepi persegi."
+ },
+ {
+  "id": "F26",
+  "e": "LETTER_F_ROT",
+  "alasan": "Plan LETTER_Q dirender dengan transform SVG yang sama persis dengan LETTER_P_MIR (kunci) -> tampak identik dengan jawaban benar; diganti LETTER_F_ROT (rotasi 90, jelas bukan cermin)."
+ },
+ {
+  "id": "F27",
+  "e": "SQUARE",
+  "alasan": "Polos dan beraturan, sejenis mayoritas polos; odd = TRI_HALF_FILLED sehingga tidak mungkin jadi jawaban."
+ },
+ {
+  "id": "F28",
+  "e": "NEEDLE_225",
+  "alasan": "Melompat +45 ganda dari kelanjutan benar NEEDLE_180."
+ },
+ {
+  "id": "F29",
+  "e": "NEEDLE_180",
+  "alasan": "Keluarga jarum; jelas bukan jawaban matriks panah (benar ARROW_0)."
+ },
+ {
+  "id": "F30",
+  "e": "TWO_DOTS",
+  "alasan": "Plan DOT5 duplikat opsi B; diganti TWO_DOTS (2 titik, melanggar aturan +2 menjadi 4; glyph berbeda dari semua opsi)."
+ },
+ {
+  "id": "F31",
+  "e": "ARROW_90",
+  "alasan": "Keluarga panah dengan putaran seperempat; tidak memenuhi relasi putar-180 pada huruf."
+ },
+ {
+  "id": "F32",
+  "e": "CIRCLE",
+  "alasan": "Lingkaran tanpa sisi; jelas tidak memenuhi aturan +3 sisi (benar 7 sisi)."
+ },
+ {
+  "id": "F33",
+  "e": "NEEDLE_90",
+  "alasan": "Keluarga jarum; deret panah siklus penuh (benar ARROW_0)."
+ },
+ {
+  "id": "F34",
+  "e": "NEEDLE_0",
+  "alasan": "Bukan hasil +45 dari 180 (benar NEEDLE_225); tidak duplikat opsi."
+ },
+ {
+  "id": "F35",
+  "e": "DOT1",
+  "alasan": "Melanggar pola kolom +1 (benar DOT5); tidak ada di opsi A-D."
+ },
+ {
+  "id": "F36",
+  "e": "LETTER_P_UP",
+  "alasan": "Varian huruf P, bukan keluarga huruf F yang ditanya; jelas salah untuk relasi cermin."
+ },
+ {
+  "id": "F37",
+  "e": "DOT1",
+  "alasan": "Plan TWO_DOTS menyalin persis gambar kedua (contoh aturan) di baris soal; diganti DOT1 (1 titik tanpa bangun, jelas melanggar aturan +1 titik di dalam segitiga)."
+ },
+ {
+  "id": "F38",
+  "e": "HALF_SQUARE",
+  "alasan": "Plan PENTAGON polos -> kandidat 'tidak sejenis' kedua karena odd = satu-satunya tanpa arsiran; diganti HALF_SQUARE (berarsir, sejenis mayoritas berarsir)."
+ },
+ {
+  "id": "F39",
+  "e": "NEEDLE_225",
+  "alasan": "Plan ARROW_DOT_90 duplikat opsi C (semua ARROW_DOT_* terpakai); diganti NEEDLE_225 (keluarga jarum, jelas bukan kelanjutan)."
+ },
+ {
+  "id": "F40",
+  "e": "HEXAGON",
+  "alasan": "Plan TRI_EQUIL menyalin gambar ketiga di baris soal; diganti HEXAGON polos (tanpa arsiran dan salah bangun, jelas bukan 'segitiga terarsir setengah')."
+ },
+ {
+  "id": "F41",
+  "e": "DOT5",
+  "alasan": "Melanggar pola +1 (benar DOT4); tidak ada di opsi A-D."
+ },
+ {
+  "id": "F42",
+  "e": "LETTER_F_ROT",
+  "alasan": "Plan LETTER_B duplikat opsi C; diganti LETTER_F_ROT (rotasi 90 pada F, jelas bukan flip vertikal huruf P)."
+ },
+ {
+  "id": "F43",
+  "e": "NEEDLE_45",
+  "alasan": "Keluarga jarum; jawaban benar ARROW_0."
+ },
+ {
+  "id": "F44",
+  "e": "INSIDE_TRIANGLE",
+  "alasan": "Salah bentuk bangun (harus tetap lingkaran); tidak duplikat opsi."
+ },
+ {
+  "id": "F45",
+  "e": "LETTER_F_UP",
+  "alasan": "Plan DOT3 (figur titik) pada soal 'tidak sejenis' berisi 4 huruf justru menjadi kandidat tidak-sejenis kedua; diganti LETTER_F_UP (huruf hasil operasi, sejenis mayoritas; bukan kunci baik a=0 F_ROT maupun a_baru=1 F)."
+ },
+ {
+  "id": "F46",
+  "e": "NEEDLE_225",
+  "alasan": "Berlawanan arah dengan pola mundur -45 (benar NEEDLE_45); tidak duplikat opsi."
+ },
+ {
+  "id": "F47",
+  "e": "DOT5",
+  "alasan": "Melanggar aturan kali-2 (benar DOT2); tidak duplikat opsi."
+ },
+ {
+  "id": "F48",
+  "e": "DOT5",
+  "alasan": "Melanggar pola kolom kali-2 (benar DOT4); tidak ada di opsi A-D."
+ },
+ {
+  "id": "F49",
+  "e": "NEEDLE_180",
+  "alasan": "Keluarga jarum; kelanjutan benar ARROW_0."
+ },
+ {
+  "id": "F50",
+  "e": "SQUARE_FILLED",
+  "alasan": "Bangun geometri berarsir tak berhubungan dengan rotasi huruf."
+ },
+ {
+  "id": "F51",
+  "e": "DOT_ON_EDGE",
+  "alasan": "Titik tepi pada lingkaran: bentuk tidak berganti menjadi persegi (jebakan yang memang ditandai keluarga soal ini); tidak duplikat opsi."
+ },
+ {
+  "id": "F52",
+  "e": "SQUARE_FILLED",
+  "alasan": "Persegi berarsir tanpa titik; jelas bukan 'titik di dalam persegi'."
+ },
+ {
+  "id": "F53",
+  "e": "NEEDLE_0",
+  "alasan": "Plan DOT5 menyalin suku pertama deret di soal; semua DOT lain sudah terpakai di opsi (DOT2 kunci, DOT1/DOT3/DOT4 opsi); diganti NEEDLE_0 (keluarga jarum, jelas bukan kelanjutan turun ke 2 titik)."
+ },
+ {
+  "id": "F54",
+  "e": "LETTER_P_MIR",
+  "alasan": "Huruf; jelas di luar keluarga panah-plus-titik."
+ },
+ {
+  "id": "F55",
+  "e": "TRI_RIGHT",
+  "alasan": "Segitiga tak berhubungan dengan rotasi huruf; tidak duplikat opsi."
+ },
+ {
+  "id": "TIU-H08",
+  "e": "NEEDLE_225",
+  "alasan": "Melompat +45 dari kelanjutan benar NEEDLE_270; tidak duplikat opsi."
+ },
+ {
+  "id": "TIU-H09",
+  "e": "NEEDLE_0",
+  "alasan": "Plan DOT5 duplikat opsi B; TWO_DOTS juga opsi (C) dan DOT1 ada di gambar soal, jadi diganti NEEDLE_0 (keluarga jarum, jelas bukan kelanjutan ke 4 titik)."
+ },
+ {
+  "id": "TIU-H10",
+  "e": "NEEDLE_90",
+  "alasan": "Keluarga jarum (glyph lingkaran dial), berbeda dari panah; kelanjutan benar ARROW_180."
+ },
+ {
+  "id": "AKTKP01",
+  "e": "Menarik diri dari tim dan meminta dipindahkan ke tugas lain agar tidak terlibat perbedaan gaya kerja antarinstansi.",
+  "w_usulan": 1,
+  "alasan": "Pasrah/menghindar: keluar dari tim daripada mengelola perbedaan; jelas lebih buruk dari opsi A-D."
+ },
+ {
+  "id": "AKTKP02",
+  "e": "Menyalahkan pihak sekolah atas keterlambatan lalu menunggu makanan datang tanpa berbuat apa pun.",
+  "w_usulan": 1,
+  "alasan": "Konfrontatif dan pasif: menyalahkan pihak lain tanpa mengelola situasi maupun menjaga layanan."
+ },
+ {
+  "id": "AKTKP03",
+  "e": "Membiarkan lansia itu mencoba sendiri di tempat dan mempersilakan pulang bila gagal.",
+  "w_usulan": 1,
+  "alasan": "Menghindar: menelantarkan pengguna layanan tanpa pendampingan apa pun."
+ },
+ {
+  "id": "AKTKP04",
+  "e": "Membagikan ulang tangkapan layar keliru itu di akun pribadi sambil mengejek warga yang mudah percaya.",
+  "w_usulan": 1,
+  "alasan": "Konfrontatif dan merugikan: menyebarkan misinformasi serta merendahkan warga lewat akun pribadi."
+ },
+ {
+  "id": "AKTKP05",
+  "e": "Menyerahkan seluruh penyusunan laporan kepada rekan dan tidak melakukan apa pun karena khawatir risiko memakai AI.",
+  "w_usulan": 1,
+  "alasan": "Pasrah: membolos tugas dan menggeser beban ke rekan, lebih buruk daripada sekadar menolak AI."
+ },
+ {
+  "id": "AKTKP06",
+  "e": "Menyarankan rekan itu menghapus jejak digitalnya agar tidak ada yang mengetahui kejadian tersebut.",
+  "w_usulan": 1,
+  "alasan": "Menghindar sekaligus menghalangi penanganan: menutupi pelanggaran perlindungan data."
+ },
+ {
+  "id": "AKTKP07",
+  "e": "Menerima ajakan itu dan ikut memasarkan jasa tersebut kepada lebih banyak warga agar keuntungan meningkat.",
+  "w_usulan": 1,
+  "alasan": "Ikut melanggar dan memperluas favoritisme; jelas paling buruk bagi keadilan layanan."
+ },
+ {
+  "id": "AKTKP08",
+  "e": "Mengabaikan program itu dan terus memakai plastik sekali pakai karena merasa penghematan bukan tanggung jawabnya.",
+  "w_usulan": 1,
+  "alasan": "Penghindaran total: menolak berubah dan menyangkal tanggung jawab."
+ },
+ {
+  "id": "AKTKP09",
+  "e": "Mengkritik ketidakmampuan pengelola di depan warga lalu menarik diri dari kegiatan pendampingan.",
+  "w_usulan": 1,
+  "alasan": "Konfrontatif dan menghindar: merendahkan pengelola lalu meninggalkan tugas pendampingan."
+ },
+ {
+  "id": "AKTKP10",
+  "e": "Meninggalkan rapat dan berharap dibicarakan kembali di kesempatan lain tanpa memberi tahu peserta mana pun.",
+  "w_usulan": 1,
+  "alasan": "Menghindar: memutus komunikasi saat masalah harus selesai hari itu."
+ },
+ {
+  "id": "AKTKP11",
+  "e": "Mengabaikan ketentuan baru dan membiarkan tim terus memakai cara lama sampai muncul masalah.",
+  "w_usulan": 1,
+  "alasan": "Pasrah dan lalai: tidak ada upaya adaptasi maupun komunikasi sampai terjadi masalah."
+ },
+ {
+  "id": "AKTKP12",
+  "e": "Menerima tawaran itu demi menyenangkan atasan, kemudian membiarkan akun media tidak pernah dikelola.",
+  "w_usulan": 1,
+  "alasan": "Pasrah dan tidak jujur: menerima amanah tanpa niat mengerjakan, lebih buruk dari opsi lain."
+ }
+]
