@@ -26,6 +26,8 @@
   .optsel button:hover,.revfilter button:hover{border-color:var(--accent)}
   .optsel button.on,.revfilter button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
   .revfilter{margin:2px 0 10px}
+  #mtSel{border:1px solid var(--border);background:var(--card2);border-radius:9px;padding:7px 10px;font-size:13px;color:var(--ink);max-width:280px}
+  .mtchip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;margin-left:4px;vertical-align:1px}
   .fcwrap{position:fixed;inset:0;background:rgba(15,20,26,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
   .fccard{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lift);max-width:520px;width:100%;padding:22px 24px}
   .fccard h4{margin:0 0 10px;font-size:12.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
@@ -333,6 +335,8 @@
           <button data-f="hot">★ Sering keluar</button>
           <button data-f="new">Belum disentuh</button>
           <button data-f="wrong">Ulangi yang salah</button>
+          <span class="lbl" style="margin-left:10px">Materi:</span>
+          <select id="mtSel"></select>
         </div>
       </div>
     </div>
@@ -517,9 +521,15 @@
 "use strict";
 let BANK = null;
 let SIM_IDS = new Set();
-let sesLen = 0, sesFilter = "all", revFilter = "all";
+let sesLen = 0, sesFilter = "all", revFilter = "all", sesMt = "all";
 const WRONG = new Set();
 const CAT_LABEL = {TWK:"TWK", verbal:"Verbal", numerik:"Numerik", figural:"Figural", tiu:"TIU", tkp:"TKP", skb:"SKB", all:"Campuran"};
+const MT_ORDER = ["twk-pancasila","twk-uud","twk-sejarah","twk-belanegara","twk-bahasa","twk-umum",
+  "verb-sinonim","verb-padanan","verb-baku","num-deret","num-rasio","num-arso","num-usaha","num-rata","num-cerita",
+  "fig-analogi","fig-deret","fig-matriks","fig-beda","tkp-layanan","tkp-integritas"];
+const MT_LABEL = {"twk-pancasila":"TWK · Pancasila","twk-uud":"TWK · UUD 1945 & Lembaga","twk-sejarah":"TWK · Sejarah Kebangsaan","twk-belanegara":"TWK · Bela Negara & Wawasan Nusantara","twk-bahasa":"TWK · Bahasa Indonesia","twk-umum":"TWK · Materi Lainnya","verb-sinonim":"TIU · Verbal · Sinonim & Antonim","verb-padanan":"TIU · Verbal · Padanan Relasi Kata","verb-baku":"TIU · Verbal · Kata Baku & Istilah","num-deret":"TIU · Numerik · Deret Angka","num-rasio":"TIU · Numerik · Perbandingan & Rasio","num-arso":"TIU · Numerik · Aritmetika Sosial","num-usaha":"TIU · Numerik · Usaha & Kerja Bersama","num-rata":"TIU · Numerik · Rata-rata & Statistika","num-cerita":"TIU · Numerik · Soal Cerita Lainnya","fig-analogi":"TIU · Figural · Analogi Gambar","fig-deret":"TIU · Figural · Deret Gambar","fig-matriks":"TIU · Figural · Matriks Gambar","fig-beda":"TIU · Figural · Tidak Sejenis","tkp-layanan":"TKP · Pelayanan Publik","tkp-integritas":"TKP · Integritas & Kolaborasi"};
+const MT_COLOR = k => k.startsWith("twk-") ? "var(--twk)" : k.startsWith("verb-") ? "var(--verbal)" : k.startsWith("num-") ? "var(--numerik)" : k.startsWith("fig-") ? "var(--figural)" : "var(--tkp)";
+const filterMt = q => sesMt==="all" || q.mt===sesMt;
 const CAT_FULL  = {TWK:"TWK — Wawasan Kebangsaan", tiu:"TIU — Tes Intelegensia Umum", tkp:"TKP — Karakteristik Pribadi", skb:"SKB — Wawasan Bidang (Dosen)", verbal:"Verbal", numerik:"Numerik", figural:"Figural"};
 const CAT_COLOR = {TWK:"var(--twk)", tiu:"var(--verbal)", tkp:"var(--tkp)", skb:"var(--skb)", verbal:"var(--verbal)", numerik:"var(--numerik)", figural:"var(--figural)"};
 
@@ -538,6 +548,13 @@ Promise.all([
   const optSel = $("optSel");
   optSel.querySelectorAll("button[data-len]").forEach(b=>{ b.onclick = ()=>{ sesLen = parseInt(b.dataset.len,10); optSel.querySelectorAll("button[data-len]").forEach(x=>x.classList.toggle("on", x===b)); renderMenu(); }; });
   optSel.querySelectorAll("button[data-f]").forEach(b=>{ b.onclick = ()=>{ sesFilter = b.dataset.f; optSel.querySelectorAll("button[data-f]").forEach(x=>x.classList.toggle("on", x===b)); renderMenu(); }; });
+  const seedMTSel = () => {
+    const sel = $("mtSel"); if(!sel) return;
+    sel.innerHTML = `<option value="all">Semua materi</option>` + MT_ORDER.filter(k=>BANK.some(q=>q.mt===k)).map(k=>`<option value="${k}">${MT_LABEL[k]}</option>`).join("");
+    sel.value = sesMt; if(sel.value !== sesMt){ sel.value = "all"; sesMt = "all"; }
+    sel.onchange = () => { sesMt = sel.value; renderMenu(); };
+  };
+  seedMTSel();
 
   // ---------- filter layar review ----------
   $("revFilter").querySelectorAll("button").forEach(b=>{ b.onclick = ()=>{ revFilter = b.dataset.rf; $("revFilter").querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b)); renderTrack(); renderGrid(); }; });
@@ -1002,7 +1019,7 @@ function pickLeastSeen(pool, k){
 }
 function instance(q){
   const order = shuffle([...Array(q.opts.length).keys()]);
-  return {id:q.id, cat:q.cat, q:q.q, exp:q.exp, hot:q.hot, w:q.w ? order.map(i=>q.w[i]) : null, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
+  return {id:q.id, cat:q.cat, mt:q.mt, q:q.q, exp:q.exp, hot:q.hot, w:q.w ? order.map(i=>q.w[i]) : null, opts:order.map(i=>q.opts[i]), a:order.indexOf(q.a)};
 }
 function catStats(cats){
   let n=0, ok=0;
@@ -1050,7 +1067,7 @@ function renderMenu(){
       if(sesFilter==="new") return !store.seen[q.id];
       if(sesFilter==="wrong") return WRONG.has(q.id);
       return true;
-    });
+    }).filter(filterMt);
     const row = document.createElement("div");
     row.className = "catrow";
     row.innerHTML = `
@@ -1085,7 +1102,7 @@ function renderMenu(){
       if(sesFilter==="new") return !store.seen[q.id];
       if(sesFilter==="wrong") return WRONG.has(q.id);
       return true;
-    });
+    }).filter(filterMt);
     const row = document.createElement("div");
     row.className = "catrow";
     row.innerHTML = `
@@ -1140,7 +1157,7 @@ function startQuiz(cat, sim){
       if(sesFilter==="new") return !store.seen[q.id];
       if(sesFilter==="wrong") return WRONG.has(q.id);
       return true;
-    });
+    }).filter(filterMt);
     if(pf.length) pool = pf;
     qs = pickLeastSeen(pool, sesLen>0 ? Math.min(sesLen, pool.length) : pool.length);
   } else {
@@ -1150,7 +1167,7 @@ function startQuiz(cat, sim){
       if(sesFilter==="new") return !store.seen[q.id];
       if(sesFilter==="wrong") return WRONG.has(q.id);
       return true;
-    });
+    }).filter(filterMt);
     if(pf.length) pool = pf;
     qs = pickLeastSeen(pool, sesLen>0 ? Math.min(sesLen, pool.length) : pool.length);
   }
@@ -1210,7 +1227,7 @@ function renderQ(){
   if(session.mode==="sim"){ tickLabel(); } else { tp.textContent = "Mode latihan"; tp.classList.remove("low"); }
   $("catchip").textContent = (q.cat==="TWK"||q.cat==="all") ? q.cat.toUpperCase() : ({"verbal":"TIU · Verbal","numerik":"TIU · Numerik","figural":"TIU · Figural"}[q.cat]||q.cat.toUpperCase());
   $("catchip").style.background = CAT_COLOR[q.cat];
-  $("qnum").innerHTML = `Soal ${session.idx+1} dari ${session.questions.length} · #${q.id}` + (q.hot ? ` · <span class="hotchip">★ sering keluar</span>` : "");
+  $("qnum").innerHTML = `Soal ${session.idx+1} dari ${session.questions.length} · #${q.id}` + (q.hot ? ` · <span class="hotchip">★ sering keluar</span>` : "") + (q.mt && MT_LABEL[q.mt] ? ` · <span class="mtchip" style="color:${MT_COLOR(q.mt)};border-color:${MT_COLOR(q.mt)}">${MT_LABEL[q.mt]}</span>` : "");
   $("qtext").innerHTML = renderRich(q.q);
   const opts = $("opts"); opts.innerHTML = "";
   const answered = session.answers[session.idx]!==null;

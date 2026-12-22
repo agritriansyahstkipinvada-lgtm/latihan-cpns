@@ -1,5 +1,5 @@
 // Service worker Latihan CPNS — cache-first untuk aset statis (app 100% offline)
-const CACHE = "cpns-v1";
+const CACHE = "cpns-v2";
 const ASSETS = [
   "./", "index.html", "manifest.json",
   "cpns_bank_a.json", "cpns_bank_b.json", "cpns_bank_c.json",
