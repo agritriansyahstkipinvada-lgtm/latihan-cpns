@@ -84,6 +84,7 @@
   .quick .meta{font-size:13px;color:var(--muted)}
 
   .catlist{display:flex;flex-direction:column;gap:12px}
+  .catlist + .catlist{margin-top:12px}
   .catrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
     padding:14px 18px;box-shadow:var(--shadow);transition:box-shadow .15s ease, transform .15s ease}
@@ -100,7 +101,7 @@
   .catrow .act{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
   .catrow .count{font-size:12.5px;color:var(--soft)}
 
-  .simrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:14px;
+  .simrow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:12px;
     background:linear-gradient(0deg, color-mix(in srgb, var(--flag) 6%, var(--card)), var(--card));
     border:1px solid color-mix(in srgb, var(--flag) 35%, var(--border));border-radius:var(--radius);
     padding:16px 18px;box-shadow:var(--shadow)}
