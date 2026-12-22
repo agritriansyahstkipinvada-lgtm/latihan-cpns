@@ -1,5 +1,5 @@
-// Service worker Latihan CPNS — cache-first untuk aset statis (app 100% offline)
-const CACHE = "cpns-v2";
+// Service worker Latihan CPNS — network-first untuk halaman & bank soal (selalu segar saat online), cache-first untuk ikon; tetap 100% offline
+const CACHE = "cpns-v3";
 const ASSETS = [
   "./", "index.html", "manifest.json",
   "cpns_bank_a.json", "cpns_bank_b.json", "cpns_bank_c.json",
@@ -16,16 +16,31 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request).then(hit => {
-      if (hit) return hit;
-      return fetch(e.request).then(res => {
-        if (res.ok && new URL(e.request.url).origin === location.origin) {
+  let url;
+  try{ url = new URL(e.request.url); }catch(err){ return; }
+  if(url.origin !== location.origin) return;
+  const segar = e.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith(".json");
+  if(segar){
+    // Halaman & bank soal: internet dulu, cache hanya sebagai cadangan offline
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if(res.ok){
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, copy));
         }
         return res;
-      }).catch(() => caches.match("./"));
-    })
-  );
+      }).catch(() => caches.match(e.request).then(hit => hit || caches.match("./")))
+    );
+  } else {
+    // Ikon & aset stabil: cache dulu
+    e.respondWith(
+      caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+        if(res.ok){
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return res;
+      }))
+    );
+  }
 });
