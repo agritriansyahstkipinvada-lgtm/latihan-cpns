@@ -484,7 +484,7 @@
       <button class="primary hidden" id="btnFinish">Selesai &middot; lihat hasil</button>
     </div>
     <div class="gridwrap">
-      <button class="gridtoggle" id="gridToggle">&#9662; Peta soal</button>
+      <div class="gridtoggle" style="cursor:default">Peta soal</div>
       <div class="grid-nav" id="gridNav"></div>
     </div>
   </section>
@@ -1863,11 +1863,6 @@ $("btnReview").onclick = ()=>{
   session.idx = 0; session.review = true;
   $("revFilter").classList.remove("hidden");
   show("quiz"); renderQ();
-};
-$("gridToggle").onclick = ()=>{
-  const g = $("gridNav");
-  g.classList.toggle("hidden");
-  $("gridToggle").innerHTML = g.classList.contains("hidden") ? "&#9656; Peta soal" : "&#9662; Peta soal";
 };
 document.addEventListener("keydown", e=>{
   if(e.target && e.target.id==="simName") return; // sedang mengetik nama: pintasan nonaktif
